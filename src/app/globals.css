@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+/* Design tokens. Each --color-* here becomes Tailwind classes such as
+   bg-brand, text-brand-dark, border-brand/20. */
+@theme {
+  /* Cairo brand teal. Use for backgrounds, accents and large text. */
+  --color-brand: #00a99d;
+  /* Darker teal. Use behind or for small text so it is easy to read
+     (white on #00A99D is too low-contrast for normal-size text). */
+  --color-brand-dark: #00756d;
+
+  --font-sans: var(--font-cairo), system-ui, sans-serif;
+}
+
+body {
+  background: #ffffff;
+  color: #171717;
+}

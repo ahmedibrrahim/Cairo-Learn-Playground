@@ -1,0 +1,18 @@
+{
+  "Metadata": {
+    "title": "Cairo Learn Playground",
+    "description": "Learn coding and robotics with the Cairo Robot Kit."
+  },
+  "SiteHeader": {
+    "brand": "Cairo Learn Playground"
+  },
+  "Home": {
+    "title": "Build it. Code it. Make it move!",
+    "subtitle": "Learn programming step by step with your Cairo Robot Kit, at your own pace.",
+    "cta": "Coming soon"
+  },
+  "LanguageSwitcher": {
+    "label": "Switch to Arabic",
+    "switchTo": "العربية"
+  }
+}
