@@ -11,7 +11,7 @@ in the same tab. Progress, XP, diamonds, badges and levels are saved to their ac
 The project will be published as open source. Write code that a newcomer can read.
 
 ## Who you are working with
-Ahmed, the project owner, is **new to backend and web development**. Always:
+Ahmed, the project owner, is **not a programmer/developer**. Always:
 - Plan before coding. For anything bigger than a small fix, propose a short plan first.
 - Work in **small steps**: one feature or fix at a time, each one testable on its own.
 - After each change, explain **in simple words** what you changed, why, and
