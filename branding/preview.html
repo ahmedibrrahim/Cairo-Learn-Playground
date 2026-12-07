@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cairo Brand Kit · Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  @font-face { font-family:'Inter Variable'; src:url('assets/fonts/inter-latin-wght-normal.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
+  @font-face { font-family:'Space Grotesk Variable'; src:url('assets/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight:300 700; font-display:swap; }
+  @font-face { font-family:'JetBrains Mono Variable'; src:url('assets/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); font-weight:100 800; font-display:swap; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-size:16px; line-height:1.5; }
+  .band { background: radial-gradient(520px 120px at 8% 0%, rgba(0,169,157,.28), transparent 70%), var(--pattern-star), linear-gradient(120deg, var(--c-ink) 0%, var(--c-ink-2) 100%);
+          background-size:auto,44px 44px,auto; color:#fff; }
+  [dir=rtl] .band { background: radial-gradient(520px 120px at 92% 0%, rgba(0,169,157,.28), transparent 70%), var(--pattern-star), linear-gradient(240deg, var(--c-ink) 0%, var(--c-ink-2) 100%); background-size:auto,44px 44px,auto; }
+  header.band { height:64px; display:flex; align-items:center; gap:12px; padding-inline:24px; }
+  header img { width:40px; height:40px; }
+  header .name { font:700 20px var(--font-display); }
+  .beta { display:inline-flex; align-items:center; height:20px; padding:0 9px; border:1px solid rgba(159,227,220,.35); border-radius:999px; background:rgba(159,227,220,.12); color:#9FE3DC; font:700 11px var(--font-ui); letter-spacing:.04em; }
+  header nav { margin-inline-start:auto; display:flex; gap:6px; align-items:center; }
+  header nav a { color:rgba(255,255,255,.88); text-decoration:none; padding:8px 14px; border-radius:999px; font-weight:600; font-size:15px; }
+  header nav a.on { background:rgba(255,255,255,.1); color:#fff; }
+  .stat { display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 12px; border-radius:999px; background:rgba(255,255,255,.1); font:700 15px var(--font-display); font-variant-numeric:tabular-nums; }
+  .gem { width:14px; height:14px; background:var(--gradient-diamond); transform:rotate(45deg); border-radius:3px; }
+  .hero { padding:48px 24px 56px; }
+  .hero h1 { font:700 40px/48px var(--font-display); letter-spacing:-.01em; margin:0 0 8px; }
+  .hero p { margin:0 0 24px; color:rgba(255,255,255,.8); font-size:18px; max-width:60ch; }
+  main { max-width:1200px; margin:0 auto; padding:32px 24px 64px; }
+  h2 { font:700 24px/32px var(--font-display); color:var(--c-ink); margin:40px 0 16px; letter-spacing:-.01em; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+  .sw { border-radius:var(--r-lg); overflow:hidden; border:1px solid var(--c-border); background:#fff; box-shadow:var(--shadow-sm); }
+  .sw div { height:72px; }
+  .sw p { margin:0; padding:10px 12px; font-size:13px; }
+  .sw b { display:block; color:var(--c-ink); font-size:14px; }
+  .sw code { font:500 12px var(--font-mono); color:var(--c-muted); }
+  .row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:44px; padding:0 20px; border-radius:999px; border:1px solid transparent; font:600 16px/1 var(--font-ui); cursor:pointer; transition:background .15s ease, transform .1s ease; }
+  .btn:active { transform:translateY(1px); }
+  .btn:focus-visible { outline:2px solid var(--c-brand); outline-offset:2px; }
+  .btn-primary { background:var(--c-brand-700); color:#fff; box-shadow:var(--shadow-sm); } .btn-primary:hover { background:var(--c-brand-800); }
+  .btn-action { background:var(--c-accent-700); color:#fff; box-shadow:var(--shadow-sm); } .btn-action:hover { background:#A63A16; }
+  .btn-secondary { background:#fff; color:var(--c-brand-700); border-color:var(--c-border); } .btn-secondary:hover { background:var(--c-brand-50); }
+  .btn-ghost { background:transparent; color:var(--c-ink-3); } .btn-ghost:hover { background:var(--c-brand-50); color:var(--c-brand-700); }
+  .btn-dark { background:rgba(255,255,255,.1); color:#fff; } .btn-dark:hover { background:rgba(255,255,255,.2); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; }
+  .card { background:#fff; border:1px solid var(--c-border); border-radius:var(--r-xl); box-shadow:var(--shadow-sm); overflow:hidden; transition:transform .15s ease, box-shadow .15s ease; }
+  .card:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); border-color:var(--c-brand-100); }
+  .card .art { height:120px; display:grid; place-items:center; background:var(--c-brand-50); }
+  .card .art img { width:72px; }
+  .card .body { padding:20px; }
+  .card h3 { font:600 20px/28px var(--font-display); color:var(--c-ink); margin:0 0 4px; }
+  .card p { color:var(--c-muted); margin:0 0 16px; }
+  .meta { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .pill { display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 10px; border-radius:999px; font:700 12.5px var(--font-ui); }
+  .ok { background:var(--c-success-bg); color:var(--c-success); } .warn { background:var(--c-warning-bg); color:var(--c-warning); }
+  .err { background:var(--c-danger-bg); color:var(--c-danger); } .info { background:var(--c-info-bg); color:var(--c-info); }
+  .lvl { background:var(--c-level-100); color:var(--c-level-text); } .xp { background:var(--c-xp); color:var(--c-ink); }
+  .dia { background:var(--c-diamond); color:var(--c-ink); } .lock { background:var(--c-border); color:var(--c-muted); }
+  .bar { height:10px; background:var(--c-brand-50); border-radius:999px; overflow:hidden; margin-top:12px; } .bar i { display:block; height:100%; width:60%; background:var(--c-brand); border-radius:999px; }
+  .type > * { margin:0 0 10px; }
+  .code { background:var(--code-bg); color:var(--code-text); font:500 14px/22px var(--font-mono); padding:16px; border-radius:var(--r-md); direction:ltr; text-align:left; overflow:auto; }
+  .kw { color:var(--code-keyword); } .str { color:var(--code-string); } .num { color:var(--code-number); } .fn { color:var(--code-function); } .cm { color:var(--code-comment); }
+  .badges { display:flex; gap:16px; flex-wrap:wrap; }
+  .badge { width:72px; height:72px; border-radius:50%; display:grid; place-items:center; }
+  .badge svg { width:36px; height:36px; stroke:#fff; stroke-width:2.5; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  .blocks span { display:inline-block; margin:4px; padding:6px 12px; border-radius:10px; color:#fff; font:600 14px var(--font-ui); }
+  .input { height:44px; padding:0 14px; border:1px solid var(--c-border-strong); border-radius:var(--r-sm); font:16px var(--font-ui); width:260px; }
+  .input:focus { outline:none; border-color:var(--c-brand); box-shadow:0 0 0 3px var(--c-brand-100); }
+  .toast { background:var(--c-ink-2); color:#fff; border-radius:var(--r-lg); border-top:4px solid #22C55E; box-shadow:var(--shadow-lg); padding:20px 22px; max-width:380px; }
+  .toast b { font:700 18px var(--font-display); display:block; margin-bottom:4px; } .toast span { color:rgba(255,255,255,.8); }
+  .rtl { margin-top:16px; padding:24px; background:#fff; border:1px solid var(--c-border); border-radius:var(--r-lg); }
+  .switch { position:fixed; inset-block-end:16px; inset-inline-end:16px; }
+</style>
+</head>
+<body>
+<header class="band">
+  <img src="assets/mss-logo-150.png" alt="Make Some Stuff">
+  <span class="name">Cairo Learn</span><span class="beta">BETA</span>
+  <nav>
+    <a class="on" href="#">Lessons</a><a href="#">Badges</a>
+    <span class="stat"><i class="gem"></i>120</span>
+    <span class="stat" style="color:#FFC24B">★ <span style="color:#fff">340</span></span>
+  </nav>
+</header>
+<section class="band hero">
+  <h1>Let's make your robot say hello!</h1>
+  <p>You'll need your Cairo Robot Kit and a USB cable. It takes about 15 minutes.</p>
+  <div class="row"><button class="btn btn-primary">Start lesson</button><button class="btn btn-dark">See what you'll build</button></div>
+</section>
+<main>
+  <h2>Core colours</h2>
+  <div class="grid" id="core"></div>
+  <h2>Neutrals, status and gamification</h2>
+  <div class="grid" id="more"></div>
+
+  <h2>Buttons</h2>
+  <div class="row">
+    <button class="btn btn-primary">Next step</button>
+    <button class="btn btn-action">Claim reward</button>
+    <button class="btn btn-secondary">Back</button>
+    <button class="btn btn-ghost">Hint</button>
+  </div>
+
+  <h2>Lesson cards</h2>
+  <div class="cards">
+    <div class="card"><div class="art"><img src="assets/mss-logo-150.png" alt=""></div><div class="body">
+      <h3>E1 · Hello, Robot!</h3><p>Upload your first program and make the robot blink.</p>
+      <div class="meta"><span class="pill ok">✓ Done</span><span class="pill dia">◆ +20</span><span class="pill info">15 min</span></div></div></div>
+    <div class="card"><div class="art" style="background:#FFE6DD"><img src="assets/mss-logo-150.png" alt=""></div><div class="body">
+      <h3>E2 · Light the LEDs</h3><p>Use the LEDs blocks to make a traffic light.</p>
+      <div class="meta"><span class="pill lvl">Level 2</span><span class="pill xp">★ +30</span></div><div class="bar"><i></i></div></div></div>
+    <div class="card"><div class="art" style="background:var(--c-bg)"><img src="assets/mss-logo-150.png" alt="" style="filter:grayscale(1);opacity:.5"></div><div class="body">
+      <h3>E3 · Robot eyes</h3><p>Measure distance with the ultrasonic sensor.</p>
+      <div class="meta"><span class="pill lock">🔒 Locked</span></div></div></div>
+  </div>
+
+  <h2>Typography</h2>
+  <div class="type">
+    <div style="font:700 40px/48px var(--font-display);color:var(--c-ink);letter-spacing:-.01em">Display · Space Grotesk 700</div>
+    <div style="font:700 24px/32px var(--font-display);color:var(--c-ink)">H2 · Build, test, fix</div>
+    <div style="font:500 18px/28px var(--font-ui)">Body L · Inter 18 px. Plug in your robot with the USB cable, then press Upload.</div>
+    <div style="font:500 14px/20px var(--font-ui);color:var(--c-muted)">Small · Muted text for captions and meta.</div>
+    <div style="font:500 14px var(--font-mono)">JetBrains Mono · Cairo.moveForward(100);</div>
+  </div>
+
+  <h2>Status, badges and blocks</h2>
+  <div class="row" style="margin-bottom:16px"><span class="pill ok">✓ Uploaded</span><span class="pill warn">! Check the cable</span><span class="pill err">✕ Upload failed</span><span class="pill info">i Tip</span></div>
+  <div class="badges">
+    <div class="badge" style="background:var(--c-brand)"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></div>
+    <div class="badge" style="background:var(--c-level)"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6-5.4-3.2L6.6 19.2l1.3-6-4.5-4 6-.6z"/></svg></div>
+    <div class="badge" style="background:var(--c-accent-700)"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/></svg></div>
+    <div class="badge" style="background:var(--c-locked)"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+  </div>
+  <div class="blocks" style="margin-top:16px">
+    <span style="background:#00968B">Motors</span><span style="background:#0B93AE">Servo</span><span style="background:#E5672C">LEDs</span><span style="background:#3D7BE0">Sensors</span><span style="background:#7B5BD1">Time</span><span style="background:#C94A87">Display</span><span style="background:#5A6C7D">Serial Communication</span><span style="background:#5367D6">Logic</span><span style="background:#1E9E6A">Loops</span>
+  </div>
+
+  <h2>Forms, toast and code</h2>
+  <div class="row" style="align-items:flex-start;gap:24px">
+    <div><label style="display:block;font:600 14px var(--font-ui);margin-bottom:6px">Your name</label><input class="input" placeholder="e.g. Malak"></div>
+    <div class="toast"><b>Upload Complete</b><span>Your program is running on the board.</span></div>
+  </div>
+  <pre class="code" style="margin-top:20px"><span class="cm">// Blink the LED on port 1</span>
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  Cairo.<span class="fn">ledOn</span>(<span class="num">1</span>);   <span class="fn">delay</span>(<span class="num">500</span>);
+  Serial.<span class="fn">println</span>(<span class="str">"Hello, Robot!"</span>);
+}</pre>
+
+  <h2>Arabic (RTL)</h2>
+  <div class="rtl" dir="rtl" lang="ar" style="font-family:'IBM Plex Sans Arabic',var(--font-ui)">
+    <div style="font:700 24px/36px 'IBM Plex Sans Arabic';color:var(--c-ink)">هيا نجعل الروبوت يقول مرحبًا!</div>
+    <p style="font-size:18px;line-height:31px;margin:8px 0 16px">ستحتاج إلى مجموعة <b>Cairo Robot Kit</b> وكابل USB.</p>
+    <div class="row"><button class="btn btn-primary">ابدأ الدرس</button><button class="btn btn-secondary">رجوع</button></div>
+  </div>
+</main>
+<script>
+  var core=[['Teal','#00A99D','brand'],['Teal 700','#007A72','brand-700 · buttons, links'],['Teal 800','#00665F','brand-800 · hover'],['Teal 100','#D5F1EE','brand-100'],['Teal 50','#EBF8F7','brand-50'],['Ink','#08282B','ink'],['Ink 2','#0C3A3E','ink-2'],['Ink 3','#12504F','ink-3 · icons'],['Coral','#FF6A3D','accent'],['Coral 700','#C8461C','accent-700 · buttons'],['Coral 100','#FFE6DD','accent-100']];
+  var more=[['Mist','#F3F8F8','bg'],['Surface','#FFFFFF','surface'],['Border','#DAE6E5','border'],['Text','#10292B','text'],['Muted','#5A7274','muted'],['Success','#15803D','success-solid'],['Warning','#B54708','warning-solid'],['Danger','#D92D20','danger-solid'],['Diamond','#4FE0D3','diamond'],['Points','#FFC24B','xp'],['Level','#6D4BC4','level'],['Locked','#C3D6D5','locked']];
+  function fill(id,list){document.getElementById(id).innerHTML=list.map(function(c){return '<div class="sw"><div style="background:'+c[1]+'"></div><p><b>'+c[0]+'</b><code>'+c[1]+'</code><br><code>--c-'+c[2]+'</code></p></div>';}).join('');}
+  fill('core',core);fill('more',more);
+</script>
+</body>
+</html>
