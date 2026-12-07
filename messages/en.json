@@ -4,15 +4,84 @@
     "description": "Learn coding and robotics with the Cairo Robot Kit."
   },
   "SiteHeader": {
-    "brand": "Cairo Learn Playground"
+    "brand": "Cairo Learn Playground",
+    "learn": "Learn"
   },
   "Home": {
     "title": "Build it. Code it. Make it move!",
     "subtitle": "Learn programming step by step with your Cairo Robot Kit, at your own pace.",
-    "cta": "Coming soon"
+    "cta": "Start learning"
   },
   "LanguageSwitcher": {
     "label": "Switch to Arabic",
     "switchTo": "العربية"
+  },
+  "Pathway": {
+    "eyebrow": "Learning pathway · ages {ages}",
+    "minutes": "{minutes} min",
+    "stepsDone": "{done} of {total} steps done",
+    "finished": "Finished ✓",
+    "comingSoon": "Coming soon",
+    "lockedLabel": "Project {code}, coming soon",
+    "pictureComingSoon": "Picture coming soon"
+  },
+  "Project": {
+    "backToPathway": "← All projects",
+    "meta": "{minutes} minutes · {steps} steps",
+    "modulesTitle": "Plug in",
+    "moduleOnPort": "{name} → Port {port}",
+    "start": "Start",
+    "continueAt": "Continue at step {number}",
+    "goToQuiz": "Go to the quiz",
+    "review": "Project finished! Review the steps"
+  },
+  "Lesson": {
+    "testIt": "Test it",
+    "tip": "Tip:",
+    "notWorking": "Not working?",
+    "imagePlaceholder": "Picture coming soon"
+  },
+  "Step": {
+    "stepOf": "Step {number} of {total}",
+    "progressLabel": "Steps",
+    "dot": "Step {number}",
+    "dotDone": "Step {number}, done",
+    "optionalChallenge": "Optional challenge",
+    "downloadProgram": "Download program",
+    "downloadHelp": "Open it in the playground with Load Cairo Code file:",
+    "iDidIt": "I did it!",
+    "done": "Done ✓",
+    "greatJob": "Great job! 🎉",
+    "back": "Back",
+    "next": "Next",
+    "toIntro": "Project start",
+    "toUpgrade": "Upgrade challenge",
+    "toQuiz": "Go to the quiz",
+    "skipToQuiz": "To the quiz"
+  },
+  "Workspace": {
+    "tabsLabel": "Lesson and playground",
+    "stepTab": "Step",
+    "playgroundTab": "Playground",
+    "playgroundTitle": "Cairo Coding Playground",
+    "trouble": "Playground not loading?",
+    "openInNewTab": "Open it in a new tab"
+  },
+  "Quiz": {
+    "title": "Reflect: quick quiz",
+    "intro": "Show what you learned. Pick one answer for each question.",
+    "questionOf": "Question {number} of {total}",
+    "check": "Check",
+    "nextQuestion": "Next question",
+    "seeResult": "See my result",
+    "correct": "Correct! ✅",
+    "notQuite": "Not quite.",
+    "score": "You got {score} of {total} right.",
+    "passedTitle": "You passed!",
+    "passedText": "Amazing work. You finished this project's quiz.",
+    "failedTitle": "Almost there!",
+    "failedText": "You need {passMark} right answers to pass. Read the explanations and try again.",
+    "tryAgain": "Try again",
+    "backToPathway": "Back to all projects"
   }
 }

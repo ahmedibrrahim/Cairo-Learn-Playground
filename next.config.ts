@@ -3,6 +3,11 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // Lesson pictures are read from content/ by src/app/content-files.
+  // Make sure those files are included when the site is deployed.
+  outputFileTracingIncludes: {
+    "/content-files/[...path]": ["./content/**/images/**"],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

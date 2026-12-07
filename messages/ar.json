@@ -4,15 +4,84 @@
     "description": "تعلّم البرمجة والروبوتات مع عُدّة روبوت كايرو."
   },
   "SiteHeader": {
-    "brand": "منصة كايرو للتعلم"
+    "brand": "منصة كايرو للتعلم",
+    "learn": "تعلّم"
   },
   "Home": {
     "title": "ابنِه. برمجه. حرّكه!",
     "subtitle": "تعلّم البرمجة خطوة بخطوة مع عُدّة روبوت كايرو، وبالسرعة التي تناسبك.",
-    "cta": "قريبًا"
+    "cta": "ابدأ التعلّم"
   },
   "LanguageSwitcher": {
     "label": "التبديل إلى الإنجليزية",
     "switchTo": "English"
+  },
+  "Pathway": {
+    "eyebrow": "مسار تعليمي · من عمر {ages}",
+    "minutes": "{minutes} دقيقة",
+    "stepsDone": "أنجزت {done} من {total} خطوات",
+    "finished": "اكتمل ✓",
+    "comingSoon": "قريبًا",
+    "lockedLabel": "المشروع {code}، قريبًا",
+    "pictureComingSoon": "الصورة قريبًا"
+  },
+  "Project": {
+    "backToPathway": "→ كل المشاريع",
+    "meta": "{minutes} دقيقة · {steps} خطوات",
+    "modulesTitle": "وصّل",
+    "moduleOnPort": "{name} ← المنفذ {port}",
+    "start": "ابدأ",
+    "continueAt": "تابع من الخطوة {number}",
+    "goToQuiz": "انتقل إلى الاختبار",
+    "review": "أنهيت المشروع! راجع الخطوات"
+  },
+  "Lesson": {
+    "testIt": "جرّب",
+    "tip": "نصيحة:",
+    "notWorking": "لا يعمل؟",
+    "imagePlaceholder": "الصورة قريبًا"
+  },
+  "Step": {
+    "stepOf": "الخطوة {number} من {total}",
+    "progressLabel": "الخطوات",
+    "dot": "الخطوة {number}",
+    "dotDone": "الخطوة {number}، منجزة",
+    "optionalChallenge": "تحدٍّ اختياري",
+    "downloadProgram": "نزّل البرنامج",
+    "downloadHelp": "افتحه في منصة البرمجة باختيار Load Cairo Code file:",
+    "iDidIt": "أنجزتها!",
+    "done": "تمّت ✓",
+    "greatJob": "عمل رائع! 🎉",
+    "back": "السابق",
+    "next": "التالي",
+    "toIntro": "بداية المشروع",
+    "toUpgrade": "التحدي الإضافي",
+    "toQuiz": "انتقل إلى الاختبار",
+    "skipToQuiz": "إلى الاختبار"
+  },
+  "Workspace": {
+    "tabsLabel": "الدرس ومنصة البرمجة",
+    "stepTab": "الخطوة",
+    "playgroundTab": "منصة البرمجة",
+    "playgroundTitle": "منصة كايرو للبرمجة (Cairo Coding Playground)",
+    "trouble": "منصة البرمجة لا تظهر؟",
+    "openInNewTab": "افتحها في علامة تبويب جديدة"
+  },
+  "Quiz": {
+    "title": "تأمّل: اختبار سريع",
+    "intro": "أظهِر ما تعلّمته. اختر إجابة واحدة لكل سؤال.",
+    "questionOf": "السؤال {number} من {total}",
+    "check": "تحقّق",
+    "nextQuestion": "السؤال التالي",
+    "seeResult": "اعرض نتيجتي",
+    "correct": "إجابة صحيحة! ✅",
+    "notQuite": "ليس تمامًا.",
+    "score": "أجبت إجابة صحيحة عن {score} من {total}.",
+    "passedTitle": "نجحت!",
+    "passedText": "عمل مذهل. أنهيت اختبار هذا المشروع.",
+    "failedTitle": "اقتربت!",
+    "failedText": "تحتاج إلى {passMark} إجابات صحيحة لتنجح. اقرأ الشروح وحاول مرة أخرى.",
+    "tryAgain": "حاول مرة أخرى",
+    "backToPathway": "العودة إلى كل المشاريع"
   }
 }

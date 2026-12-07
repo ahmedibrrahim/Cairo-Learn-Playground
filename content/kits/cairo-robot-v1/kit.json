@@ -1,0 +1,17 @@
+{
+  "id": "cairo-robot-v1",
+  "name": { "en": "Cairo Robot Kit", "ar": "روبوت القاهرة" },
+  "playgroundUrl": "https://code.makesomestuff.org",
+  "playgroundBoard": "Cairo Robot Kit (ESP32-S3)",
+  "ports": [1, 2, 3, 4],
+  "builtIn": [
+    { "id": "motors", "name": { "en": "Two DC motors", "ar": "محركان" } },
+    { "id": "buzzer", "name": { "en": "Buzzer", "ar": "الجرس" } }
+  ],
+  "modules": [
+    { "id": "leds", "name": { "en": "LEDs module", "ar": "وحدة الأضواء" } },
+    { "id": "servo", "name": { "en": "Servo module", "ar": "وحدة السيرفو" } },
+    { "id": "ldr", "name": { "en": "Light sensor (LDR) module", "ar": "وحدة حساس الضوء" } },
+    { "id": "ultrasonic", "name": { "en": "Ultrasonic sensor module", "ar": "وحدة حساس المسافة" } }
+  ]
+}

@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 
 // The home page. It is a server component: it runs on the server and sends
 // plain HTML to the browser, so it loads fast.
@@ -18,14 +19,12 @@ export default async function HomePage() {
           <p className="mt-6 text-lg font-medium text-neutral-800 sm:text-xl">
             {t("subtitle")}
           </p>
-          {/* Disabled until lessons exist. */}
-          <button
-            type="button"
-            disabled
-            className="mt-10 min-h-12 rounded-full bg-brand-dark px-8 text-lg font-bold text-white disabled:cursor-not-allowed"
+          <Link
+            href="/learn/intro"
+            className="mt-10 inline-flex min-h-12 items-center rounded-full bg-brand-dark px-8 text-lg font-bold text-white hover:bg-brand-dark/90"
           >
             {t("cta")}
-          </button>
+          </Link>
         </div>
       </section>
     </main>

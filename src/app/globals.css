@@ -10,6 +10,20 @@
   --color-brand-dark: #00756d;
 
   --font-sans: var(--font-cairo), system-ui, sans-serif;
+
+  /* A small "pop" used for celebrations: class animate-pop. */
+  --animate-pop: pop 0.5s ease-out;
+  @keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    60% { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+}
+
+:root {
+  /* Height of the site header. The lesson workspace fills the rest of the
+     screen, so it needs to know this. Keep in sync with SiteHeader. */
+  --header-height: calc(4.5rem + 1px);
 }
 
 body {

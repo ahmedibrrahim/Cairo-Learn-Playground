@@ -10,14 +10,23 @@ export async function SiteHeader() {
 
   return (
     <header className="border-t-8 border-b border-t-brand border-b-brand/20 bg-white">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-3">
+      {/* Fixed height (h-16): the lesson workspace relies on it (--header-height). */}
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-6">
         <Link
           href="/"
-          className="text-xl font-extrabold text-brand-dark hover:text-brand"
+          className="truncate text-lg font-extrabold text-brand-dark hover:text-brand sm:text-xl"
         >
           {t("brand")}
         </Link>
-        <LanguageSwitcher />
+        <nav className="flex items-center gap-2 sm:gap-4">
+          <Link
+            href="/learn/intro"
+            className="inline-flex min-h-11 items-center rounded-full px-4 font-bold text-neutral-800 hover:bg-brand/10 hover:text-brand-dark"
+          >
+            {t("learn")}
+          </Link>
+          <LanguageSwitcher />
+        </nav>
       </div>
     </header>
   );

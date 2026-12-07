@@ -25,7 +25,8 @@ export function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
   return {
-    title: t("title"),
+    // Pages set their own title; it is shown as "Page title · Cairo Learn Playground".
+    title: { default: t("title"), template: `%s · ${t("title")}` },
     description: t("description"),
   };
 }

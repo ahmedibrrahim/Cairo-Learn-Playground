@@ -1,0 +1,48 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Your LEDs module is plugged into Port 2, but your block says Port 1. What happens when you upload?",
+      "options": [
+        { "id": "a", "text": "The light turns on anyway" },
+        { "id": "b", "text": "The light stays off, because the robot is talking to Port 1" },
+        { "id": "c", "text": "The robot moves forward" }
+      ],
+      "answer": "b",
+      "explanation": "The robot sends the instruction to the port written in the block. Change the block to Port 2, or move the module to Port 1."
+    },
+    {
+      "id": "q2",
+      "prompt": "How long is a Delay of 1000 milliseconds?",
+      "options": [
+        { "id": "a", "text": "1 second" },
+        { "id": "b", "text": "10 seconds" },
+        { "id": "c", "text": "1 minute" }
+      ],
+      "answer": "a",
+      "explanation": "1000 milliseconds make 1 second, so 500 milliseconds is half a second."
+    },
+    {
+      "id": "q3",
+      "prompt": "Your program has LED On, Delay 500, LED Off, but the light looks like it never turns off. What is missing?",
+      "options": [
+        { "id": "a", "text": "A second LEDs module" },
+        { "id": "b", "text": "A higher intensity" },
+        { "id": "c", "text": "A Delay block after LED Off" }
+      ],
+      "answer": "c",
+      "explanation": "Without a delay after Off, the program starts again and turns the light back on straight away, too fast for your eyes to see it go off."
+    },
+    {
+      "id": "q4",
+      "prompt": "What does your robot do when it reaches the last block of your program?",
+      "options": [
+        { "id": "a", "text": "It stops and switches off" },
+        { "id": "b", "text": "It goes back to the first block and starts again" },
+        { "id": "c", "text": "It waits for you to press a button" }
+      ],
+      "answer": "b",
+      "explanation": "Your robot repeats your program forever, in a loop, until you upload a new program or unplug it."
+    }
+  ]
+}

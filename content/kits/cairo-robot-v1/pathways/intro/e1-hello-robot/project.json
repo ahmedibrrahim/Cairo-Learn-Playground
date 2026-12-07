@@ -1,0 +1,19 @@
+{
+  "id": "e1-hello-robot",
+  "order": 1,
+  "category": "explore",
+  "minutes": 45,
+  "difficulty": 1,
+  "concepts": ["kit-ports-upload", "leds-output", "sequence-timing", "program-loop"],
+  "modules": [{ "module": "leds", "port": 1 }],
+  "steps": ["step-1", "step-2", "step-3", "step-4", "step-5"],
+  "hasUpgrade": true,
+  "rewards": {
+    "xpPerStep": 20,
+    "quizXp": 30,
+    "quizDiamondsFirstPass": 10,
+    "upgradeDiamonds": 15
+  },
+  "badgesOnComplete": ["first-light"],
+  "unlocks": "e2-robot-on-the-move"
+}
