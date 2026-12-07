@@ -23,7 +23,8 @@ Ahmed, the project owner, is **not a programmer/developer**. Always:
 
 ## Tech stack
 - **Next.js (App Router) + TypeScript** — the web app. Code lives in `src/`.
-- **Tailwind CSS** — all styling. Brand colour: `#00A99D`.
+- **Tailwind CSS** — all styling, using only the brand tokens in `branding/BRAND-KIT.md` (section 12.2).
+- **lucide-react** — icons.
 - **next-intl** — English/Arabic routing (`/en/...`, `/ar/...`) and interface text.
 - **MDX** — lesson content, stored as files in `content/`.
 - **Supabase** — Auth (parent accounts), Postgres database, Storage. Use `@supabase/ssr`.
@@ -67,6 +68,17 @@ scripts/                 small Node scripts such as content:sync
 - Pictures of the robot turning left or right are **never** mirrored.
 - Every lesson step must exist in both languages. `content:sync` and the build should
   fail if an Arabic file is missing.
+
+## Brand and design
+- The brand kit in `branding/` is the source of truth for every visual and wording
+  decision. Detailed rules are in `.claude/rules/brand-ui.md`, which loads when you
+  work on UI or content files.
+- In short: Teal #00A99D brand, Ink #08282B header bands with the Cairo star lattice,
+  Mist #F3F8F8 page background, one Coral moment per screen; white text only on
+  Teal 700 or Coral 700; Space Grotesk / Inter / JetBrains Mono / IBM Plex Sans Arabic;
+  rounded everywhere; a kind, short voice.
+- If the brand kit disagrees with older code or framework defaults, the brand kit wins.
+  Ask before changing anything in `branding/`.
 
 ## Security and data rules (very important — children's data)
 - Parents own accounts. Children are **profiles** under a parent (nickname, avatar,
