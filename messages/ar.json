@@ -114,5 +114,22 @@
     "failedText": "تحتاج إلى {passMark} إجابات صحيحة لتنجح. اقرأ الشروح وحاول مرة أخرى.",
     "tryAgain": "حاول مرة أخرى",
     "backToMissions": "العودة إلى مهماتي"
+  },
+  "Rewards": {
+    "levelChip": "مستوى {level} · {xp} نقطة",
+    "levelChipShort": "مستوى {level}",
+    "levelChipLabel": "المستوى {level}، {name}، {xp} نقطة خبرة",
+    "levelUpTitle": "مستوى جديد!",
+    "levelUpText": "وصلت إلى المستوى {level}: {name}.",
+    "close": "إغلاق",
+    "levels": {
+      "spark": "شرارة",
+      "tinkerer": "مُجرِّب",
+      "builder": "بانٍ",
+      "fixer": "مُصلِح",
+      "engineer": "مهندس",
+      "innovator": "مبتكر",
+      "masterMaker": "صانع محترف"
+    }
   }
 }

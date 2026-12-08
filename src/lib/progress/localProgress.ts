@@ -7,6 +7,13 @@ import { useCallback, useMemo, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "cairo-learn.progress.v1";
 
+// Answers to tap questions are saved as the position of the chosen option
+// (0 = first), not its text, so the Maker Journal can show them in whichever
+// language the page is in.
+
+/** "Was your guess right?": "yes" (Yes!), "notQuite" or "else" (something else happened). */
+export type GuessCheck = "yes" | "notQuite" | "else";
+
 export type ProjectProgress = {
   /** Ids of steps marked "I did it!", e.g. ["step-1", "step-2"]. */
   steps: string[];
@@ -14,15 +21,30 @@ export type ProjectProgress = {
   quizPassed: boolean;
   /** Best quiz score so far (number of correct answers). */
   quizBest: number;
+  /** When the learner first did anything in this mission (ISO date), for the journal's order. */
+  startedAt?: string;
+  /** The story's tap question: which option was chosen, and when. */
+  story?: { answer: number; at: string };
+  /** "My guess" cards, by step id: the guess, the "Was your guess right?" answer, and when. */
+  guesses: Record<string, { guess: number; check?: GuessCheck; at: string }>;
+  /** Steps where the learner opened "Not working?". */
+  helpOpened: string[];
+  /** Steps finished after opening "Not working?" ("I fixed it!"). */
+  fixed: string[];
+  /** Reflection answers by question id (an option position, or a short text), and when. */
+  reflection?: { answers: Record<string, number | string>; at: string };
 };
 
-type AllProgress = Record<string, ProjectProgress>;
+export type AllProgress = Record<string, ProjectProgress>;
 
 const EMPTY: ProjectProgress = {
   steps: [],
   upgradeDone: false,
   quizPassed: false,
   quizBest: 0,
+  guesses: {},
+  helpOpened: [],
+  fixed: [],
 };
 
 // --- Reading and writing localStorage --------------------------------------
@@ -64,7 +86,9 @@ function parse(raw: string | null): AllProgress {
 
 function update(projectId: string, change: (p: ProjectProgress) => ProjectProgress) {
   const all = parse(readRaw());
-  all[projectId] = change({ ...EMPTY, ...all[projectId] });
+  const before = { ...EMPTY, ...all[projectId] };
+  // The first change to a mission remembers when it was started.
+  all[projectId] = { ...change(before), startedAt: before.startedAt ?? new Date().toISOString() };
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
   } catch {
@@ -117,6 +141,8 @@ export function useProjectProgress(projectId: string) {
     [raw, projectId],
   );
 
+  // Marking a step done after opening "Not working?" also counts as
+  // "I fixed it!". Un-marking the step takes both back.
   const setStepDone = useCallback(
     (stepId: string, done: boolean) =>
       update(projectId, (p) => ({
@@ -124,7 +150,57 @@ export function useProjectProgress(projectId: string) {
         steps: done
           ? Array.from(new Set([...p.steps, stepId]))
           : p.steps.filter((s) => s !== stepId),
+        fixed:
+          done && p.helpOpened.includes(stepId)
+            ? Array.from(new Set([...p.fixed, stepId]))
+            : done
+              ? p.fixed
+              : p.fixed.filter((s) => s !== stepId),
       })),
+    [projectId],
+  );
+
+  /** The learner tapped an answer to the story question. */
+  const answerStory = useCallback(
+    (answer: number) =>
+      update(projectId, (p) => ({ ...p, story: { answer, at: new Date().toISOString() } })),
+    [projectId],
+  );
+
+  /** The learner tapped a "My guess" option (it can change until it is checked). */
+  const setGuess = useCallback(
+    (stepId: string, guess: number) =>
+      update(projectId, (p) => ({
+        ...p,
+        guesses: { ...p.guesses, [stepId]: { guess, at: new Date().toISOString() } },
+      })),
+    [projectId],
+  );
+
+  /** The learner answered "Was your guess right?". */
+  const checkGuess = useCallback(
+    (stepId: string, check: GuessCheck) =>
+      update(projectId, (p) => {
+        const guess = p.guesses[stepId];
+        if (!guess) return p; // no guess was made, so there is nothing to check
+        return { ...p, guesses: { ...p.guesses, [stepId]: { ...guess, check } } };
+      }),
+    [projectId],
+  );
+
+  /** The learner opened "Not working?" on a step. */
+  const markHelpOpened = useCallback(
+    (stepId: string) =>
+      update(projectId, (p) =>
+        p.helpOpened.includes(stepId) ? p : { ...p, helpOpened: [...p.helpOpened, stepId] },
+      ),
+    [projectId],
+  );
+
+  /** The learner finished the reflection. */
+  const saveReflection = useCallback(
+    (answers: Record<string, number | string>) =>
+      update(projectId, (p) => ({ ...p, reflection: { answers, at: new Date().toISOString() } })),
     [projectId],
   );
 
@@ -143,5 +219,15 @@ export function useProjectProgress(projectId: string) {
     [projectId],
   );
 
-  return { progress, setStepDone, setUpgradeDone, recordQuiz };
+  return {
+    progress,
+    setStepDone,
+    setUpgradeDone,
+    recordQuiz,
+    answerStory,
+    setGuess,
+    checkGuess,
+    markHelpOpened,
+    saveReflection,
+  };
 }
