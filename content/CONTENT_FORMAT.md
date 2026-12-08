@@ -3,6 +3,10 @@
 This file explains how lesson content is organised, so the platform can render it.
 All lesson content lives in `content/`. Learners never see this file.
 
+**How learners learn** (the story, guesses, reflection, XP, levels, badges and the
+Maker Journal) is described in [docs/LEARNING-DESIGN.md](../docs/LEARNING-DESIGN.md).
+This file only says which files hold it. If the two disagree, LEARNING-DESIGN.md wins.
+
 **Words:** learners see things like in a game, so the interface uses different words
 from the files. Folder and field names keep the left-hand words.
 
@@ -27,12 +31,14 @@ content/
         intro/
           pathway.json                  <- the pathway: title, categories, project order, badges
           e1-hello-robot/
-            project.json                <- project settings: category, time, concepts, steps, rewards
+            project.json                <- project settings: category, time, concepts, friend, steps
             en/                         <- English files
+              story.json                <- the friend and their need, before the intro (optional)
               intro.md                  <- project start page
-              step-1.md ... step-5.md   <- one file per step
+              step-1.md ... step-5.md   <- one file per step (a step may have a "guess")
               upgrade.md                <- optional extra challenge after the last step
-              quiz.json                 <- the "Reflect" quiz
+              reflect.json              <- short reflection questions before the quiz (optional)
+              quiz.json                 <- the quiz
             ar/                         <- Arabic files, same names as en/
             images/                     <- pictures and GIFs, shared by both languages
             starters/                   <- .cairo files learners open in the playground
@@ -129,11 +135,20 @@ list exactly the folders in `pathways/`.
 | `difficulty` | 1 (easiest) to 3 |
 | `concepts` | Ids of concepts the project introduces |
 | `modules` | Modules needed and the port each one uses |
+| `character` | Optional. The id of the friend the mission helps, e.g. `laila`. Must match `story.json` → `character.id` |
 | `steps` | Step file names in order, without `.md` |
+| `hasStory` | `true` if `story.json` exists (in every language). Explore missions need one |
+| `hasReflect` | `true` if `reflect.json` exists (in every language). Every category needs one |
+| `hasThink` | `true` if `think.json` exists (Design and Invent; not shown yet) |
 | `hasUpgrade` | `true` if `upgrade.md` exists |
-| `rewards` | XP and diamonds for steps, quiz and upgrade (moved to the database later) |
-| `badgesOnComplete` | Badge ids awarded when the project is finished |
+| `badgesOnComplete` | Badge ids awarded when the project is finished, e.g. `first-light` |
 | `unlocks` | The project id that opens when this one is finished. Keep it matching the order in `pathway.json`: the site unlocks missions in that order (see "Order and unlocking") |
+
+There is no `rewards` field: XP amounts are the same for every mission
+(LEARNING-DESIGN.md section 6). There are no diamonds.
+
+The build fails if a `has...` switch is `true` but its file is missing in a language,
+or if the file exists but its switch isn't `true` (it would never be shown).
 
 ## Markdown files (intro, steps, upgrade)
 
@@ -147,6 +162,23 @@ Front matter fields:
 | `summary` | intro | One-line description for the mission's card |
 | `image` | all, optional | Main picture for the page or step (file in `images/`) |
 | `starter` | step, optional | A `.cairo` file in `starters/`; show a "Download program" button |
+| `guess` | step, optional | A "My guess" card shown at the top of the step (see below) |
+
+**The `guess` block** (Explore steps, before an upload). It is the only indented part
+of a front matter header: a `prompt`, then 2 to 4 `options`, each on a `- ` line:
+
+```yaml
+guess:
+  prompt: "Before you upload: what do you think the light will do?"
+  options:
+    - Turn on and stay on
+    - Blink once, then stop
+    - Blink again and again
+```
+
+There is no right answer to store: the robot shows what happens. After "I did it!" the
+learner is asked "Was your guess right?". The Arabic file must have a `guess` too, with
+the same number of options, in the same order.
 
 Writing conventions the renderer must support:
 
@@ -171,6 +203,62 @@ Writing conventions the renderer must support:
   - write "your robot" as **الروبوت الخاص بك** (not "روبوتك"),
     e.g. "وصّل الروبوت الخاص بك بمنصة البرمجة";
   - keep block and button names in English, as inline code (see above).
+
+## story.json
+
+The friend and their need, shown before the mission intro (LEARNING-DESIGN.md 5.1).
+
+```json
+{
+  "character": { "id": "laila", "name": "Laila", "avatar": "char-laila.png" },
+  "cards": [
+    { "text": "Meet Laila. She is 11 and loves the sea.", "image": "e1-story-1.png" }
+  ],
+  "question": {
+    "prompt": "How should a lighthouse say hello?",
+    "options": ["Blink on and off", "Stay on all the time", "Change colours"],
+    "response": "All great ideas! Let's find out which one works best."
+  },
+  "mission": "Help Laila turn her robot into a tiny lighthouse."
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `character` | The friend: `id` (same in every language), `name` and `avatar` (a picture in `images/`) |
+| `cards` | One card per screen: `text` and an optional `image` from `images/`. Keep each text to one or two short sentences |
+| `question` | One tap question: `prompt`, 2 to 4 `options`, and the friend's `response` after any answer. No answer is wrong |
+| `mission` | The mission in one line, shown with the "Let's build!" button |
+
+Every language must have the same friend id, the same number of cards and the same
+number of options, in the same order (the learner's answer is saved by its position).
+
+## reflect.json
+
+A few short questions after the last step (and the Upgrade), before the quiz
+(LEARNING-DESIGN.md 5.4).
+
+```json
+{
+  "questions": [
+    { "id": "feel", "type": "emoji", "prompt": "How did this mission feel?", "options": ["😄", "🙂", "😕"] },
+    { "id": "helped", "type": "choice", "prompt": "Did your robot help Laila?", "options": ["Yes!", "Almost", "Not yet"] },
+    { "id": "next", "type": "text", "prompt": "One thing you'd add next time (optional)", "maxChars": 80, "optional": true }
+  ]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `id` | A short id, unique in the file and the same in every language |
+| `type` | `emoji` (big emoji buttons), `choice` (tap one) or `text` (one short line) |
+| `prompt` | The question |
+| `options` | 2 to 4 choices, for `emoji` and `choice` |
+| `maxChars` | For `text`: the longest answer, 80 in Explore and Design |
+| `optional` | `true` to show "Skip for now" |
+
+Every language must have the same questions, types and number of options, in the same
+order. There are no right or wrong answers here: the quiz is the only place with those.
 
 ## quiz.json
 

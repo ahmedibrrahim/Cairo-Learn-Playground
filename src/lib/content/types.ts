@@ -45,17 +45,22 @@ export type ProjectConfig = {
   difficulty: number;
   concepts: string[];
   modules: { module: string; port: number }[];
+  /** The friend this mission helps, e.g. "laila" (see story.json). */
+  character?: string;
   steps: string[];
+  /** true if en/story.json and ar/story.json exist (shown before the intro). */
+  hasStory?: boolean;
+  /** true if en/reflect.json and ar/reflect.json exist (shown before the quiz). */
+  hasReflect?: boolean;
+  /** true if en/think.json and ar/think.json exist (Design and Invent, later). */
+  hasThink?: boolean;
   hasUpgrade: boolean;
-  rewards: {
-    xpPerStep: number;
-    quizXp: number;
-    quizDiamondsFirstPass: number;
-    upgradeDiamonds: number;
-  };
+  /** Badge ids earned when the mission is finished, e.g. ["first-light"]. */
   badgesOnComplete: string[];
   unlocks: string | null;
 };
+// XP amounts are not here: every mission rewards the same actions the same
+// way (docs/LEARNING-DESIGN.md section 6, src/lib/rewards/rules.ts).
 
 /** One Markdown file (intro, step or upgrade) after reading its front matter. */
 export type LessonPage = {
@@ -63,8 +68,59 @@ export type LessonPage = {
   summary?: string;
   image?: string;
   starter?: string;
+  /** A "My guess" card shown at the top of a step (Explore), if the step has one. */
+  guess?: Guess;
   /** The Markdown text after the front matter. */
   body: string;
+};
+
+/**
+ * A "My guess" card from a step's front matter. There is no right answer
+ * stored: the robot shows what happens (docs/LEARNING-DESIGN.md section 5.2).
+ */
+export type Guess = {
+  prompt: string;
+  /** 2 to 4 choices the learner can tap. */
+  options: string[];
+};
+
+/** story.json: the friend and their need, shown before the mission intro. */
+export type Story = {
+  character: {
+    id: string;
+    name: string;
+    /** A picture file in the mission's images/ folder. */
+    avatar: string;
+  };
+  /** One card per screen: a short text and a picture. */
+  cards: { text: string; image?: string }[];
+  /** One tap question. Every answer is a good one: none is marked wrong. */
+  question: StoryQuestion;
+  /** The mission in one line, e.g. "Help Laila turn her robot into a tiny lighthouse." */
+  mission: string;
+};
+
+export type StoryQuestion = {
+  prompt: string;
+  options: string[];
+  /** What the friend says after any answer. */
+  response: string;
+};
+
+/** reflect.json: a few short questions after the last step, before the quiz. */
+export type Reflection = { questions: ReflectQuestion[] };
+
+export type ReflectQuestion = {
+  id: string;
+  /** emoji: big emoji buttons; choice: tap one; text: one short line. */
+  type: "emoji" | "choice" | "text";
+  prompt: string;
+  /** The choices, for emoji and choice questions. */
+  options?: string[];
+  /** The longest answer allowed, for text questions (80 in Explore and Design). */
+  maxChars?: number;
+  /** true if the learner may skip it ("Skip for now"). */
+  optional?: boolean;
 };
 
 export type QuizQuestion = {

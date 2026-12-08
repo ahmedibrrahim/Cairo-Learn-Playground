@@ -3,7 +3,7 @@ import path from "node:path";
 import { routing } from "@/i18n/routing";
 import { parseFrontMatter } from "./frontMatter";
 import { kitDir, listFolders, pathwayDir, readJson, relative } from "./paths";
-import type { KitConfig, PathwayConfig, ProjectConfig, Quiz } from "./types";
+import type { KitConfig, PathwayConfig, ProjectConfig, Quiz, Reflection, Story } from "./types";
 
 // Checks kit.json. Like validateProject below, any problem throws an error
 // and stops `npm run build`.
@@ -78,6 +78,9 @@ export function validateProject(dir: string, project: ProjectConfig): void {
     "intro.md",
     ...project.steps.map((step) => `${step}.md`),
     ...(project.hasUpgrade ? ["upgrade.md"] : []),
+    ...(project.hasStory ? ["story.json"] : []),
+    ...(project.hasReflect ? ["reflect.json"] : []),
+    ...(project.hasThink ? ["think.json"] : []),
     "quiz.json",
   ];
   for (const locale of routing.locales) {
@@ -104,21 +107,60 @@ export function validateProject(dir: string, project: ProjectConfig): void {
     }
   }
 
+  // A story, reflection or Think file without its switch in project.json
+  // would never be shown, so ask the writer to switch it on.
+  const firstFiles = filesIn(first);
+  const switches = { "story.json": "hasStory", "reflect.json": "hasReflect", "think.json": "hasThink" } as const;
+  for (const [file, flag] of Object.entries(switches)) {
+    if (!project[flag] && firstFiles.includes(file)) {
+      problems.push(`${first}/${file} exists, but project.json doesn't set "${flag}": true`);
+    }
+  }
+
   // Stop here if files are missing: the checks below need them.
   if (problems.length === 0) {
-    // 3. Every Markdown file has a title, and starter programs exist.
+    // 3. Every Markdown file has a title, starter programs exist, and a
+    //    "guess:" block has a prompt and 2 to 4 options.
+    const guessShapes: Record<string, string> = {}; // "en/step-3.md" -> "3 options"
     for (const locale of routing.locales) {
       for (const file of required.filter((f) => f.endsWith(".md"))) {
         const filePath = path.join(dir, locale, file);
-        const { data } = parseFrontMatter(fs.readFileSync(filePath, "utf8"), relative(filePath));
+        const { data, blocks } = parseFrontMatter(fs.readFileSync(filePath, "utf8"), relative(filePath));
         if (!data.title) problems.push(`${locale}/${file} has no title`);
         if (data.starter && !fs.existsSync(path.join(dir, "starters", data.starter))) {
           problems.push(`${locale}/${file} uses starter "${data.starter}", but starters/${data.starter} is missing`);
         }
+        for (const name of Object.keys(blocks)) {
+          if (name !== "guess") problems.push(`${locale}/${file} has an unknown front matter block "${name}:"`);
+        }
+        const guess = blocks.guess;
+        if (guess) {
+          if (typeof guess.prompt !== "string" || guess.prompt === "") {
+            problems.push(`${locale}/${file}: "guess:" needs a "prompt:" line`);
+          }
+          const options = Array.isArray(guess.options) ? guess.options : [];
+          if (options.length < 2 || options.length > 4) {
+            problems.push(`${locale}/${file}: "guess:" needs 2 to 4 "options:" (it has ${options.length})`);
+          }
+        }
+        guessShapes[`${locale}/${file}`] = guess
+          ? `a guess with ${Array.isArray(guess.options) ? guess.options.length : 0} options`
+          : "no guess";
+      }
+    }
+    for (const locale of others) {
+      for (const file of required.filter((f) => f.endsWith(".md"))) {
+        const a = guessShapes[`${first}/${file}`];
+        const b = guessShapes[`${locale}/${file}`];
+        if (a !== b) problems.push(`${file}: ${first}/ has ${a}, but ${locale}/ has ${b}`);
       }
     }
 
-    // 4. Quiz questions, options and answers match between languages.
+    // 4. story.json and reflect.json are complete and match between languages.
+    if (project.hasStory) checkStory(dir, project, problems);
+    if (project.hasReflect) checkReflection(dir, problems);
+
+    // 5. Quiz questions, options and answers match between languages.
     const shape = (locale: string) => {
       const quiz = readJson<Quiz>(path.join(dir, locale, "quiz.json"));
       return JSON.stringify(
@@ -136,5 +178,70 @@ export function validateProject(dir: string, project: ProjectConfig): void {
     throw new Error(
       `Content error in ${relative(dir)}:\n- ${[...new Set(problems)].join("\n- ")}`,
     );
+  }
+}
+
+// story.json (docs/LEARNING-DESIGN.md section 5.1): a friend, story cards,
+// one tap question with 2 to 4 answers, and the mission line. The languages
+// must have the same friend, number of cards and number of answers.
+function checkStory(dir: string, project: ProjectConfig, problems: string[]): void {
+  const shapes = routing.locales.map((locale) => {
+    const story = readJson<Story>(path.join(dir, locale, "story.json"));
+    const where = `${locale}/story.json`;
+    if (!story.character?.id || !story.character?.name) problems.push(`${where} needs a "character" with an "id" and a "name"`);
+    if (project.character && story.character?.id !== project.character) {
+      problems.push(`${where} has character "${story.character?.id}", but project.json says "${project.character}"`);
+    }
+    if (!Array.isArray(story.cards) || story.cards.length === 0) problems.push(`${where} needs at least one card`);
+    story.cards?.forEach((card, i) => {
+      if (!card.text) problems.push(`${where}: card ${i + 1} has no "text"`);
+    });
+    const options = story.question?.options ?? [];
+    if (!story.question?.prompt) problems.push(`${where}: "question" needs a "prompt"`);
+    if (options.length < 2 || options.length > 4) problems.push(`${where}: "question" needs 2 to 4 "options" (it has ${options.length})`);
+    if (!story.question?.response) problems.push(`${where}: "question" needs a "response"`);
+    if (!story.mission) problems.push(`${where} needs a "mission" line`);
+    return { locale, shape: `friend "${story.character?.id}", ${story.cards?.length ?? 0} cards, ${options.length} answers` };
+  });
+  compareShapes("story.json", shapes, problems);
+}
+
+// reflect.json (section 5.4): questions with unique ids. emoji and choice
+// questions need 2 to 4 options; text questions are one short line. The
+// languages must have the same questions in the same order.
+function checkReflection(dir: string, problems: string[]): void {
+  const shapes = routing.locales.map((locale) => {
+    const reflection = readJson<Reflection>(path.join(dir, locale, "reflect.json"));
+    const where = `${locale}/reflect.json`;
+    const questions = Array.isArray(reflection.questions) ? reflection.questions : [];
+    if (questions.length === 0) problems.push(`${where} needs at least one question`);
+    const ids = new Set<string>();
+    for (const q of questions) {
+      if (!q.id) problems.push(`${where}: every question needs an "id"`);
+      if (ids.has(q.id)) problems.push(`${where}: the id "${q.id}" is used twice`);
+      ids.add(q.id);
+      if (!q.prompt) problems.push(`${where}: question "${q.id}" has no "prompt"`);
+      if (q.type === "emoji" || q.type === "choice") {
+        const count = q.options?.length ?? 0;
+        if (count < 2 || count > 4) problems.push(`${where}: question "${q.id}" needs 2 to 4 "options" (it has ${count})`);
+      } else if (q.type !== "text") {
+        problems.push(`${where}: question "${q.id}" has type "${q.type}"; use "emoji", "choice" or "text"`);
+      }
+    }
+    const shape = questions
+      .map((q) => `${q.id} (${q.type}${q.options ? `, ${q.options.length} options` : ""}${q.optional ? ", optional" : ""})`)
+      .join(", ");
+    return { locale, shape };
+  });
+  compareShapes("reflect.json", shapes, problems);
+}
+
+/** Adds a problem when a file's shape differs between the first language and another. */
+function compareShapes(file: string, shapes: { locale: string; shape: string }[], problems: string[]): void {
+  const [first, ...others] = shapes;
+  for (const other of others) {
+    if (other.shape !== first.shape) {
+      problems.push(`${file} differs between languages: ${first.locale}/ has ${first.shape}, but ${other.locale}/ has ${other.shape}`);
+    }
   }
 }

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { cache } from "react";
 import type { Locale } from "@/i18n/routing";
-import { parseFrontMatter } from "./frontMatter";
+import { parseFrontMatter, type FrontMatterBlock } from "./frontMatter";
 import {
   KITS_DIR,
   kitDir,
@@ -19,6 +19,8 @@ import type {
   PathwayConfig,
   ProjectConfig,
   Quiz,
+  Reflection,
+  Story,
 } from "./types";
 import { validateKit, validateProject, validateUniqueProjectIds } from "./validate";
 
@@ -148,7 +150,7 @@ export const getLessonPage = cache(
       locale,
       `${page}.md`,
     );
-    const { data, body } = parseFrontMatter(
+    const { data, blocks, body } = parseFrontMatter(
       fs.readFileSync(filePath, "utf8"),
       relative(filePath),
     );
@@ -157,10 +159,33 @@ export const getLessonPage = cache(
       summary: data.summary,
       image: data.image,
       starter: data.starter,
+      guess: toGuess(blocks.guess),
       body,
     };
   },
 );
+
+/**
+ * Turns a "guess:" front matter block into a Guess, or undefined if the step
+ * has none. validateProject has already checked its shape, so this only
+ * picks out the two fields.
+ */
+export function toGuess(block: FrontMatterBlock | undefined): LessonPage["guess"] {
+  if (!block || typeof block.prompt !== "string" || !Array.isArray(block.options)) return undefined;
+  return { prompt: block.prompt, options: block.options };
+}
+
+/** Reads story.json (the friend and their need), or null if the mission has none. */
+export const getStory = cache((ref: ProjectRef, locale: Locale): Story | null => {
+  const filePath = path.join(projectDir(ref.kitId, ref.pathwayId, ref.projectId), locale, "story.json");
+  return fs.existsSync(filePath) ? readJson<Story>(filePath) : null;
+});
+
+/** Reads reflect.json (the questions before the quiz), or null if the mission has none. */
+export const getReflection = cache((ref: ProjectRef, locale: Locale): Reflection | null => {
+  const filePath = path.join(projectDir(ref.kitId, ref.pathwayId, ref.projectId), locale, "reflect.json");
+  return fs.existsSync(filePath) ? readJson<Reflection>(filePath) : null;
+});
 
 export const getQuiz = cache((ref: ProjectRef, locale: Locale): Quiz => {
   return readJson<Quiz>(
