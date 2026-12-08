@@ -22,8 +22,7 @@
     "stepsDone": "أنجزت {done} من {total} خطوات",
     "finished": "اكتمل",
     "comingSoon": "قريبًا",
-    "lockedLabel": "المشروع {code}، قريبًا",
-    "pictureComingSoon": "الصورة قريبًا"
+    "cardTitle": "{code} · {title}"
   },
   "Project": {
     "backToPathway": "كل المشاريع",
