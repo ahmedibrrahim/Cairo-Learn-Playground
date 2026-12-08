@@ -37,7 +37,7 @@ export async function LessonStep({ projectRef, project, locale, pageId }: Props)
 
   const page = getLessonPage(projectRef, locale, pageId);
   const parts = splitStep(page.body);
-  const flow = getFlow(projectRef.pathwayId, project);
+  const flow = getFlow(projectRef.kitId, project);
   const { previous, next } = getNeighbours(flow, pageId);
   const steps = flow.filter((p) => p.kind === "step");
   const stepNumber = steps.findIndex((p) => p.id === pageId) + 1;

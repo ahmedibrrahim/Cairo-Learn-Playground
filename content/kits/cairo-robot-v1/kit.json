@@ -1,6 +1,11 @@
 {
   "id": "cairo-robot-v1",
   "name": { "en": "Cairo Robot Kit", "ar": "روبوت كايرو" },
+  "tagline": {
+    "en": "A robot car you build, wire and code.",
+    "ar": "سيارة روبوت تبنيها وتوصّلها وتبرمجها."
+  },
+  "pathways": ["intro"],
   "playgroundUrl": "https://code.makesomestuff.org",
   "playgroundBoard": "Cairo Robot Kit (ESP32-S3)",
   "ports": [1, 2, 3, 4],

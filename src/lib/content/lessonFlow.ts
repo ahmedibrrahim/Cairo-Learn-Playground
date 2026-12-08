@@ -10,13 +10,23 @@ export type FlowPage = {
   href: string;
 };
 
-/** The web address of a project, without the language prefix. */
-export function projectHref(pathwayId: string, projectId: string) {
-  return `/learn/${pathwayId}/${projectId}`;
+// Web addresses (without the language prefix):
+//   /learn                                   choose your robot (kit)
+//   /learn/cairo-robot-v1                    the kit's missions
+//   /learn/cairo-robot-v1/e1-hello-robot     one mission (project)
+
+/** The web address of a kit's missions page. */
+export function kitHref(kitId: string) {
+  return `/learn/${kitId}`;
 }
 
-export function getFlow(pathwayId: string, project: ProjectConfig): FlowPage[] {
-  const base = projectHref(pathwayId, project.id);
+/** The web address of a project, without the language prefix. */
+export function projectHref(kitId: string, projectId: string) {
+  return `${kitHref(kitId)}/${projectId}`;
+}
+
+export function getFlow(kitId: string, project: ProjectConfig): FlowPage[] {
+  const base = projectHref(kitId, project.id);
   return [
     { id: "intro", kind: "intro", href: base },
     ...project.steps.map((step) => ({

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { IMAGE_EXTENSIONS, listExistingProjects, listImages, listPathways } from "@/lib/content/loadContent";
+import { IMAGE_EXTENSIONS, listAllProjectRefs, listImages } from "@/lib/content/loadContent";
 import { projectDir } from "@/lib/content/paths";
 
 // Serves lesson pictures from content/, at
@@ -21,12 +21,10 @@ const SAFE_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
 // Build every existing picture ahead of time.
 export function generateStaticParams() {
-  return listPathways().flatMap(({ kitId, pathwayId }) =>
-    listExistingProjects(pathwayId).flatMap((projectId) =>
-      listImages({ kitId, pathwayId, projectId }).map((file) => ({
-        path: [kitId, pathwayId, projectId, "images", file],
-      })),
-    ),
+  return listAllProjectRefs().flatMap((ref) =>
+    listImages(ref).map((file) => ({
+      path: [ref.kitId, ref.pathwayId, ref.projectId, "images", file],
+    })),
   );
 }
 

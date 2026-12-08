@@ -17,7 +17,7 @@ export default async function HomePage() {
           {/* Display size: 40 px, or 32 px on phones (brand kit section 4.2). */}
           <h1 className="max-w-3xl text-h1 font-bold text-white sm:text-display">{t("title")}</h1>
           <p className="mt-3 max-w-[60ch] text-lg text-white/80">{t("subtitle")}</p>
-          <Link href="/learn/intro" className={buttonClasses({ size: "lg", className: "mt-8" })}>
+          <Link href="/learn" className={buttonClasses({ size: "lg", className: "mt-8" })}>
             {t("cta")}
           </Link>
         </div>

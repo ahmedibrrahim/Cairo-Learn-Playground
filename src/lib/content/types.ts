@@ -8,7 +8,12 @@ export type LocalizedText = Record<Locale, string>;
 
 export type KitConfig = {
   id: string;
+  /** Shown on the "Choose your robot" card and the missions page. */
   name: LocalizedText;
+  /** One short line about the kit, shown under its name. */
+  tagline: LocalizedText;
+  /** The kit's pathway folders, in the order learners meet them. */
+  pathways: string[];
   playgroundUrl: string;
   playgroundBoard: string;
   ports: number[];

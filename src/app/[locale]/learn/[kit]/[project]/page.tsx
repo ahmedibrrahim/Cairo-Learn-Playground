@@ -9,9 +9,8 @@ import { Markdown } from "@/components/lesson/Markdown";
 import { buttonClasses } from "@/components/ui/buttonClasses";
 import { cardClasses } from "@/components/ui/cardClasses";
 import { Chip } from "@/components/ui/Chip";
-import { getFlow, projectCode } from "@/lib/content/lessonFlow";
+import { getFlow, kitHref, projectCode } from "@/lib/content/lessonFlow";
 import {
-  getKit,
   getLessonPage,
   getProject,
   listImages,
@@ -19,16 +18,16 @@ import {
 } from "@/lib/content/loadContent";
 import { imageBaseUrl } from "@/lib/content/urls";
 
-// Build one intro page per written project, e.g. /en/learn/intro/e1-hello-robot.
+// Build one intro page per written project, e.g. /en/learn/cairo-robot-v1/e1-hello-robot.
 export function generateStaticParams() {
   return listProjectParams();
 }
 
 export async function generateMetadata({
   params,
-}: PageProps<"/[locale]/learn/[pathway]/[project]">): Promise<Metadata> {
-  const { pathway, project } = await params;
-  const loaded = getProject(pathway, project);
+}: PageProps<"/[locale]/learn/[kit]/[project]">): Promise<Metadata> {
+  const { kit, project } = await params;
+  const loaded = getProject(kit, project);
   if (!loaded) return {};
   return { title: getLessonPage(loaded.ref, await currentLocale(), "intro").title };
 }
@@ -36,18 +35,17 @@ export async function generateMetadata({
 // The project's start page: what you'll make, learn and need.
 export default async function ProjectIntroPage({
   params,
-}: PageProps<"/[locale]/learn/[pathway]/[project]">) {
-  const { pathway: pathwayId, project: projectId } = await params;
-  const loaded = getProject(pathwayId, projectId);
+}: PageProps<"/[locale]/learn/[kit]/[project]">) {
+  const { kit: kitId, project: projectId } = await params;
+  const loaded = getProject(kitId, projectId);
   if (!loaded) notFound();
 
   const locale = await currentLocale();
   const t = await getTranslations("Project");
   const tLesson = await getTranslations("Lesson");
-  const { ref, project } = loaded;
+  const { ref, project, kit } = loaded;
   const intro = getLessonPage(ref, locale, "intro");
-  const kit = getKit(ref.kitId);
-  const flow = getFlow(pathwayId, project);
+  const flow = getFlow(kitId, project);
 
   return (
     <main className="flex-1">
@@ -55,7 +53,7 @@ export default async function ProjectIntroPage({
         {/* "Back" is a secondary button (brand kit section 7.1), 44 px tall so
             it is easy to tap. The arrow is mirrored in Arabic, where "back"
             points right. */}
-        <Link href={`/learn/${pathwayId}`} className={buttonClasses({ variant: "secondary" })}>
+        <Link href={kitHref(kitId)} className={buttonClasses({ variant: "secondary" })}>
           <ArrowLeft className="size-5 rtl:-scale-x-100" />
           {t("backToPathway")}
         </Link>

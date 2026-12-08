@@ -13,9 +13,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<"/[locale]/learn/[pathway]/[project]/upgrade">): Promise<Metadata> {
-  const { pathway, project } = await params;
-  const loaded = getProject(pathway, project);
+}: PageProps<"/[locale]/learn/[kit]/[project]/upgrade">): Promise<Metadata> {
+  const { kit, project } = await params;
+  const loaded = getProject(kit, project);
   if (!loaded?.project.hasUpgrade) return {};
   return { title: getLessonPage(loaded.ref, await currentLocale(), "upgrade").title };
 }
@@ -23,9 +23,9 @@ export async function generateMetadata({
 // The optional extra challenge after the last step, with the playground.
 export default async function UpgradePage({
   params,
-}: PageProps<"/[locale]/learn/[pathway]/[project]/upgrade">) {
-  const { pathway, project } = await params;
-  const loaded = getProject(pathway, project);
+}: PageProps<"/[locale]/learn/[kit]/[project]/upgrade">) {
+  const { kit, project } = await params;
+  const loaded = getProject(kit, project);
   if (!loaded?.project.hasUpgrade) notFound();
 
   return (
