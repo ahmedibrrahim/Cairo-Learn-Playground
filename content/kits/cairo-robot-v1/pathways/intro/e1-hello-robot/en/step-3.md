@@ -1,6 +1,12 @@
 ---
 title: Turn on a light
 image: e1-step-3-blocks.png
+guess:
+  prompt: "Before you upload: what do you think your robot will do?"
+  options:
+    - The red light turns on
+    - The robot starts to move
+    - Nothing happens yet
 ---
 
 Time for your first program: one block that turns on the red light.

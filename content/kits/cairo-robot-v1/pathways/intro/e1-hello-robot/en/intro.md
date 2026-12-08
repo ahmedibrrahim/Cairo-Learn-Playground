@@ -4,7 +4,7 @@ summary: Make your robot blink hello with its lights, then invent a light patter
 image: e1-final.gif
 ---
 
-Every robot needs a way to talk to people. Your first job is to give your Cairo Robot a voice made of light. By the end of this project, your robot will blink hello and play a light pattern that you designed yourself.
+Laila needs a tiny lighthouse, and your Cairo Robot is perfect for the job. Your first job is to give it a voice made of light. By the end of this mission, your robot will blink hello and play a lighthouse signal that you designed yourself.
 
 ![Cairo Robot blinking its red and green lights](images/e1-final.gif)
 

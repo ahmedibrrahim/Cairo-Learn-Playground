@@ -2,6 +2,12 @@
 title: Make it blink
 image: e1-step-4-blocks.png
 starter: e1-blink.cairo
+guess:
+  prompt: "Before you upload: your program blinks the light once. What will the robot do after that?"
+  options:
+    - Blink once, then stop
+    - Blink again and again
+    - Stay on forever
 ---
 
 A program is a list of instructions. Your robot follows them **in order**, from the top block to the bottom block. This order is called a **sequence**.

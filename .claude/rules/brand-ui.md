@@ -62,8 +62,9 @@ These override the brand kit for this project. Don't "fix" them back.
 - **Coding blocks:** when a lesson names or shows a block, use the Playground's
   category colour from section 3.6 (for example LEDs `#E5672C`, Time `#7B5BD1`),
   as a chip with the block name, always `dir="ltr"`.
-- **Gamification:** diamonds, XP, levels, streaks and locked items use the colours in
-  section 3.4. Badges are solid circles with a white line icon.
+- **Gamification:** XP, levels, streaks and locked items use the colours in
+  section 3.4. Badges are solid circles with a white line icon. There are no diamonds:
+  `docs/LEARNING-DESIGN.md` wins over the brand kit on rewards.
 - **Components:** build the section 7 recipes once as shared components in
   `src/components/ui/` (Button, Card, Chip, StatChip, ProgressBar, Steps, Dialog,
   Toast) and reuse them. Don't restyle one-off copies.

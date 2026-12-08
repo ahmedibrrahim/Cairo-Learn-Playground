@@ -1,0 +1,29 @@
+{
+  "questions": [
+    {
+      "id": "feel",
+      "type": "emoji",
+      "prompt": "How did this mission feel?",
+      "options": ["😄", "🙂", "😕"]
+    },
+    {
+      "id": "helped",
+      "type": "choice",
+      "prompt": "Is your robot ready to be Laila's lighthouse?",
+      "options": ["Yes!", "Almost", "Not yet"]
+    },
+    {
+      "id": "tricky",
+      "type": "choice",
+      "prompt": "What was the trickiest part?",
+      "options": ["Connecting the robot", "Getting the blink right", "Designing my pattern", "Nothing, it was fun"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "prompt": "One thing you'd add to the lighthouse next time (optional)",
+      "maxChars": 80,
+      "optional": true
+    }
+  ]
+}

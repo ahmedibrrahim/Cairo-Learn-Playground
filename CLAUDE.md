@@ -6,7 +6,9 @@ learn programming and hardware with the **Cairo Robot Kit** (ESP32-S3 robot car 
 4 ports for modules: LEDs, servo, LDR, ultrasonic; built-in buzzer and two DC motors).
 Learners study self-paced at home, with no mentor. Each lesson page embeds the
 **Cairo Coding Playground** (code.makesomestuff.org) so they read a step and code it
-in the same tab. Progress, XP, diamonds, badges and levels are saved to their account.
+in the same tab. Every mission is human-centred: learners meet a friend with a need,
+then think, guess, build, test and reflect. Progress, XP, levels, badges and their
+Maker Journal (a personal portfolio) are saved to their account.
 
 The project will be published as open source. Write code that a newcomer can read.
 
@@ -43,7 +45,7 @@ Ahmed, the project owner, is **not a programmer/developer**. Always:
 ```
 src/app/[locale]/        pages for /en and /ar
     learn/                       "Choose your robot" (one card per kit)
-    learn/[kit]/                 "Choose a theme": current theme in a spotlight + a list
+    learn/[kit]/                 "Choose a theme": the kit's pathways, as a trail
     learn/[kit]/[pathway]/       one theme's missions, as a trail that unlocks in order
     learn/[kit]/[pathway]/[project]/...   a mission: intro, steps, upgrade, quiz
 src/components/          React components (kits/, themes/, missions/, trail/, lesson/, ui/)
@@ -55,8 +57,10 @@ messages/ar.json         Arabic interface text
 content/kits/<kit>/pathways/<pathway>/<project>/
     project.json         category, minutes, concepts, rewards, unlocks, checklist
     en/intro.md, en/step-1.md ...   English lesson files (front matter + Markdown)
-    ar/intro.md, ar/step-1.md ...   Arabic lesson files
-    images/  starters/   block pictures and .cairo starter programs
+    en/story.json, en/think.json, en/reflect.json   story, Think cards, reflection
+    ar/...                          the same files in Arabic
+    images/  starters/   block pictures, story pictures and .cairo starter programs
+docs/LEARNING-DESIGN.md  the learning approach, content files for it, and rewards
 supabase/migrations/     every database change, as SQL files
 scripts/                 small Node scripts such as content:sync
 ```
@@ -90,10 +94,10 @@ scripts/                 small Node scripts such as content:sync
   4-digit PIN stored hashed). Never collect a child's email or real name.
 - **Row Level Security is on for every table.** A parent can only read their own
   children's data. Write the RLS policy in the same migration that creates the table.
-- Points, diamonds, badges, step completions and unlocks are written **only by Postgres
-  functions** (for example `complete_step`, `submit_quiz`, `buy_item`), called from
-  server actions. The browser must never insert into `reward_ledger`,
-  `step_completions` or `learner_badges` directly.
+- XP, badges, step completions, journal entries and unlocks are written **only by Postgres
+  functions** (for example `complete_step`, `submit_quiz`, `save_journal_entry`), called
+  from server actions. The browser must never insert into `reward_ledger`,
+  `step_completions`, `journal_entries` or `learner_badges` directly.
 - The Supabase **service role key** is secret: only in server code and environment
   variables, never in client components, never in the repo, never in logs.
   Only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` may be public.
@@ -118,12 +122,21 @@ scripts/                 small Node scripts such as content:sync
   "bridge" (postMessage events) is planned for later; keep the lesson page and
   `activity_log` table easy to extend for it.
 
-## Gamification (summary)
-- XP and levels for every step and quiz; diamonds for first-time quiz passes and
-  Upgrade challenges; badges for finishing Explore / Design / Invent and special feats;
-  projects unlock in pathway order; a gentle weekly streak (a missed week pauses it).
+## Learning approach and rewards (summary)
+- Full details: `docs/LEARNING-DESIGN.md` (rules in `.claude/rules/learning-design.md`
+  load when you work on lessons, missions, progress or rewards).
+- Every mission follows **Story → Think → Guess → Build → Test → Reflect**, with more
+  thinking in each category: Explore = a story with a friend + guess cards + guided steps;
+  Design = 4 Think cards (Who, Need, Idea, My guess) before a semi-guided build;
+  Invent = all 7 Think cards, including testing with a real person.
+- Learners tap more than they type: text is optional and one short line.
+- Rewards: XP and levels for steps, guesses, Think cards, reflections, fixing after a
+  failed test, quizzes and upgrades; badges for categories and good habits (Good Guesser,
+  Great Debugger, Deep Thinker...). A gentle weekly streak. **No diamonds, shop,
+  leaderboards or comparisons.**
+- The Maker Journal collects each learner's story answers, guesses, Think cards, photos,
+  reflections and badges across all missions and kits.
 - Learners mark steps done themselves with "I did it!" (until the bridge exists).
-- Rewards are fun but honest: reward building and finishing, never just logging in.
 
 ## Coding conventions
 - TypeScript everywhere, no `any` unless explained.
