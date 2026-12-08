@@ -26,6 +26,9 @@
   },
   "ThemeMap": {
     "title": "Choose a theme",
+    "yourTheme": "Your theme",
+    "moreThemes": "More themes",
+    "allThemes": "All themes",
     "backToRobots": "All robots",
     "backToThemes": "All themes",
     "themeNumber": "Theme {number}",
@@ -34,6 +37,7 @@
     "start": "Start",
     "continue": "Continue",
     "review": "Review",
+    "finished": "Finished",
     "locked": "Locked",
     "comingSoon": "Coming soon",
     "unlockHint": "Finish Theme {number} to unlock it.",

@@ -15,8 +15,8 @@ type Props = {
 };
 
 // One stop on a trail: an item of an ordered list (<ol>) with the round
-// stop, the card beside it, and the path down to the next stop. Used by both
-// the theme trail and the mission trail, so they look the same.
+// stop, the card beside it, and the path down to the next stop. Used by the
+// mission trail.
 export function TrailStop({ status, label, isNext, isLast, children }: Props) {
   return (
     <li className={`relative flex gap-3 sm:gap-5 ${isLast ? "" : "pb-6"}`}>

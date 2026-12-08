@@ -26,6 +26,9 @@
   },
   "ThemeMap": {
     "title": "اختر موضوعًا",
+    "yourTheme": "موضوعك الحالي",
+    "moreThemes": "موضوعات أخرى",
+    "allThemes": "كل الموضوعات",
     "backToRobots": "كل الروبوتات",
     "backToThemes": "كل الموضوعات",
     "themeNumber": "الموضوع {number}",
@@ -34,6 +37,7 @@
     "start": "ابدأ",
     "continue": "تابع",
     "review": "راجع",
+    "finished": "اكتمل",
     "locked": "مقفل",
     "comingSoon": "قريبًا",
     "unlockHint": "أنهِ الموضوع {number} لفتحه.",

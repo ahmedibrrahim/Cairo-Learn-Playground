@@ -4,14 +4,14 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { currentLocale } from "@/i18n/currentLocale";
 import { Link } from "@/i18n/navigation";
-import { ThemeTrail } from "@/components/themes/ThemeTrail";
-import type { TrailTheme } from "@/components/themes/themeTypes";
+import { ThemeChooser } from "@/components/themes/ThemeChooser";
+import type { ThemeInfo } from "@/components/themes/themeTypes";
 import { MissionsProgress } from "@/components/trail/MissionsProgress";
 import { buttonClasses } from "@/components/ui/buttonClasses";
 import { pathwayHref } from "@/lib/content/lessonFlow";
 import { getKit, getKitPathways, listKits, listPathwayProjectSteps } from "@/lib/content/loadContent";
 
-/** How many grey "New theme · Coming soon" stops to show after the real themes. */
+/** How many grey "New theme · Coming soon" rows to show after the real themes. */
 const COMING_SOON_THEMES = 2;
 
 // Build one themes page per kit, e.g. /en/learn/cairo-robot-v1.
@@ -27,10 +27,11 @@ export async function generateMetadata({
   return kit ? { title: kit.name[await currentLocale()] } : {};
 }
 
-// "Choose a theme": a kit's themes (pathways in the content files) as a
-// trail. Finishing every mission of a theme unlocks the next one. This part
-// runs on the server and reads the content files; the trail itself runs in
-// the browser to read the learner's progress.
+// "Choose a theme": a kit's themes (pathways in the content files), with
+// the learner's current theme in a big spotlight card and the others in a
+// list. Finishing every mission of a theme unlocks the next one. This part
+// runs on the server and reads the content files; ThemeChooser runs in the
+// browser to read the learner's progress.
 export default async function KitThemesPage({ params }: PageProps<"/[locale]/learn/[kit]">) {
   const { kit: kitId } = await params;
   const kit = getKit(kitId);
@@ -39,7 +40,7 @@ export default async function KitThemesPage({ params }: PageProps<"/[locale]/lea
   const locale = await currentLocale();
   const t = await getTranslations("ThemeMap");
 
-  const themes: TrailTheme[] = getKitPathways(kitId).map((pathway, index) => ({
+  const themes: ThemeInfo[] = getKitPathways(kitId).map((pathway, index) => ({
     pathwayId: pathway.id,
     number: index + 1,
     title: pathway.title[locale],
@@ -76,10 +77,10 @@ export default async function KitThemesPage({ params }: PageProps<"/[locale]/lea
         </div>
       </section>
 
-      {/* The trail lines up with the band's text and stays at a readable width. */}
+      {/* Lines up with the band's text and stays at a comfortable width. */}
       <div className="mx-auto w-full max-w-page px-4 py-10 sm:px-6">
-        <div className="max-w-3xl">
-          <ThemeTrail themes={themes} comingSoonCount={COMING_SOON_THEMES} />
+        <div className="max-w-4xl">
+          <ThemeChooser themes={themes} comingSoonCount={COMING_SOON_THEMES} />
         </div>
       </div>
     </main>

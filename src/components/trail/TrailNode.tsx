@@ -9,9 +9,10 @@ type Props = {
   isNext: boolean;
 };
 
-// The round stop on a trail (themes or missions). It follows the brand kit's
-// "Steps" recipe (section 7.7), made bigger (48 px) because it is the main
-// shape of the trail:
+// The round stop on the mission trail, also used as the badge on each row of
+// the "More themes" list, so a check or a lock means the same everywhere.
+// It follows the brand kit's "Steps" recipe (section 7.7), made bigger
+// (48 px) because it is the main shape of the trail:
 // - done: filled Teal 700 with a white check (5.2:1, easy to see),
 // - open (ready or in progress): white with a Teal 700 border and the label,
 // - locked or coming soon: the "locked" colour with a white lock.
