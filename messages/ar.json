@@ -25,14 +25,19 @@
     "newRobot": "روبوت جديد",
     "comingSoon": "قريبًا"
   },
-  "Pathway": {
-    "eyebrow": "مسار تعليمي · من عمر {ages}",
+  "MissionMap": {
+    "title": "مهماتك",
+    "backToRobots": "كل الروبوتات",
+    "zoneDone": "المنجزة: {done} من {total}",
+    "next": "مهمتك التالية",
+    "locked": "مقفلة",
+    "unlockHint": "أنهِ {code} لفتحها.",
+    "comingSoon": "قريبًا",
     "minutes": "{minutes} دقيقة",
     "stepsDone": "أنجزت {done} من {total} خطوات",
-    "finished": "اكتمل",
-    "comingSoon": "قريبًا",
-    "cardTitle": "{code} · {title}",
-    "backToRobots": "كل الروبوتات"
+    "quizNext": "التالي: الاختبار",
+    "finished": "اكتملت",
+    "cardTitle": "{code} · {title}"
   },
   "Project": {
     "backToPathway": "كل المشاريع",

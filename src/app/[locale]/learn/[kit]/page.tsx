@@ -4,9 +4,11 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { currentLocale } from "@/i18n/currentLocale";
 import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
+import { KitProgress } from "@/components/kits/KitProgress";
+import { MissionTrail } from "@/components/missions/MissionTrail";
+import type { TrailMission, TrailZone } from "@/components/missions/trailTypes";
 import { buttonClasses } from "@/components/ui/buttonClasses";
-import { LockedProjectCard } from "@/components/lesson/LockedProjectCard";
-import { ProjectCard } from "@/components/lesson/ProjectCard";
 import { projectCode, projectHref } from "@/lib/content/lessonFlow";
 import {
   getKit,
@@ -31,72 +33,88 @@ export async function generateMetadata({
   return kit ? { title: kit.name[await currentLocale()] } : {};
 }
 
-// A kit's missions page: every project of the kit's pathways, grouped into
-// Explore, Design and Invent.
+// Everything the trail needs to show one mission, read from its content files.
+function toTrailMission(kitId: string, projectId: string, locale: Locale): TrailMission {
+  const base = { projectId, code: projectCode(projectId), href: projectHref(kitId, projectId) };
+  const loaded = getProject(kitId, projectId);
+  if (!loaded) {
+    // Not written yet: learners see it as "Coming soon".
+    return { ...base, exists: false, title: null, summary: "", minutes: 0, imageUrl: null, stepIds: [] };
+  }
+  const intro = getLessonPage(loaded.ref, locale, "intro");
+  const hasImage = intro.image && listImages(loaded.ref).includes(intro.image);
+  return {
+    ...base,
+    exists: true,
+    title: intro.title,
+    summary: intro.summary ?? "",
+    minutes: loaded.project.minutes,
+    imageUrl: hasImage ? `${imageBaseUrl(loaded.ref)}/${intro.image}` : null,
+    stepIds: loaded.project.steps,
+  };
+}
+
+// A kit's missions page: the Ink band with the kit's name and progress, then
+// the mission trail. This part runs on the server and reads the content
+// files; the trail itself runs in the browser to read the learner's progress.
 export default async function KitMissionsPage({
   params,
 }: PageProps<"/[locale]/learn/[kit]">) {
   const { kit: kitId } = await params;
-  if (!getKit(kitId)) notFound();
+  const kit = getKit(kitId);
+  if (!kit) notFound();
 
   const locale = await currentLocale();
-  const t = await getTranslations("Pathway");
+  const t = await getTranslations("MissionMap");
+  const pathways = getKitPathways(kitId);
+  const showPathwayTitles = pathways.length > 1;
+
+  const zones: TrailZone[] = pathways.flatMap((pathway) =>
+    pathway.categories.map((category, index) => ({
+      key: `${pathway.id}-${category.id}`,
+      pathwayTitle: showPathwayTitles && index === 0 ? pathway.title[locale] : null,
+      title: category.title[locale],
+      missions: category.projects.map((projectId) => toTrailMission(kitId, projectId, locale)),
+    })),
+  );
+  const missions = zones.flatMap((zone) => zone.missions);
 
   return (
-    // No background here: the page shows the Mist colour set on <body>.
-    <main className="flex-1">
-      <div className="mx-auto max-w-page px-4 py-10 sm:px-6">
-        {/* Back to "Choose your robot": a secondary button (brand kit section
-            7.1). The arrow is mirrored in Arabic, where "back" points right. */}
-        <Link href="/learn" className={buttonClasses({ variant: "secondary" })}>
-          <ArrowLeft className="size-5 rtl:-scale-x-100" />
-          {t("backToRobots")}
-        </Link>
+    <main className="flex flex-1 flex-col">
+      {/* The Ink brand band (section 6.1), carrying on from the header. */}
+      <section className="brand-band brand-band-under-header">
+        <div className="mx-auto max-w-page px-4 pb-10 pt-6 sm:px-6 sm:pb-14 sm:pt-8">
+          {/* Back to "Choose your robot". On the dark band, buttons use the
+              white outline style (section 7.1). The arrow is mirrored in
+              Arabic, where "back" points right. */}
+          <Link href="/learn" className={buttonClasses({ variant: "onDark" })}>
+            <ArrowLeft className="size-5 rtl:-scale-x-100" />
+            {t("backToRobots")}
+          </Link>
 
-        {getKitPathways(kitId).map((pathway) => (
-          <div key={pathway.id} className="mt-8">
-            <p className="font-semibold text-brand-700">{t("eyebrow", { ages: pathway.ages })}</p>
-            <h1 className="mt-1 text-h1-mobile font-bold sm:text-h1">{pathway.title[locale]}</h1>
-            <p className="mt-3 max-w-[68ch] text-lg text-muted">{pathway.summary[locale]}</p>
-
-            {pathway.categories.map((category) => (
-              <section key={category.id} className="mt-10" aria-labelledby={`cat-${category.id}`}>
-                <h2 id={`cat-${category.id}`} className="text-2xl font-bold">
-                  {category.title[locale]}
-                </h2>
-                {/* A list, so screen readers say how many projects there are. */}
-                <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {category.projects.map((projectId) => {
-                    const loaded = getProject(kitId, projectId);
-                    if (!loaded) {
-                      return (
-                        <li key={projectId}>
-                          <LockedProjectCard code={projectCode(projectId)} />
-                        </li>
-                      );
-                    }
-                    const intro = getLessonPage(loaded.ref, locale, "intro");
-                    const hasImage = intro.image && listImages(loaded.ref).includes(intro.image);
-                    return (
-                      <li key={projectId}>
-                        <ProjectCard
-                          projectId={projectId}
-                          code={projectCode(projectId)}
-                          href={projectHref(kitId, projectId)}
-                          title={intro.title}
-                          summary={intro.summary ?? ""}
-                          minutes={loaded.project.minutes}
-                          stepIds={loaded.project.steps}
-                          imageUrl={hasImage ? `${imageBaseUrl(loaded.ref)}/${intro.image}` : null}
-                        />
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            ))}
+          <p className="mt-8 font-semibold text-brand-100">{kit.name[locale]}</p>
+          <h1 className="mt-1 text-h1-mobile font-bold text-white sm:text-h1">{t("title")}</h1>
+          <p className="mt-3 max-w-[60ch] text-lg text-white/80">
+            {pathways.length === 1 ? pathways[0].summary[locale] : kit.tagline[locale]}
+          </p>
+          <div className="mt-6 max-w-md">
+            <KitProgress
+              missions={missions
+                .filter((m) => m.exists)
+                .map(({ projectId, stepIds }) => ({ projectId, stepIds }))}
+              total={missions.length}
+              onDark
+              alwaysShow
+            />
           </div>
-        ))}
+        </div>
+      </section>
+
+      {/* The trail lines up with the band's text and stays at a readable width. */}
+      <div className="mx-auto w-full max-w-page px-4 py-10 sm:px-6">
+        <div className="max-w-3xl">
+          <MissionTrail zones={zones} showPathwayTitles={showPathwayTitles} />
+        </div>
       </div>
     </main>
   );

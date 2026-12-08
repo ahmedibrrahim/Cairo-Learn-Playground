@@ -25,14 +25,19 @@
     "newRobot": "New robot",
     "comingSoon": "Coming soon"
   },
-  "Pathway": {
-    "eyebrow": "Learning pathway · ages {ages}",
+  "MissionMap": {
+    "title": "Your missions",
+    "backToRobots": "All robots",
+    "zoneDone": "{done} of {total} done",
+    "next": "Your next mission",
+    "locked": "Locked",
+    "unlockHint": "Finish {code} to unlock it.",
+    "comingSoon": "Coming soon",
     "minutes": "{minutes} min",
     "stepsDone": "{done} of {total} steps done",
+    "quizNext": "Next: the quiz",
     "finished": "Finished",
-    "comingSoon": "Coming soon",
-    "cardTitle": "{code} · {title}",
-    "backToRobots": "All robots"
+    "cardTitle": "{code} · {title}"
   },
   "Project": {
     "backToPathway": "All projects",
