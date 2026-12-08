@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { LevelChip } from "./rewards/LevelChip";
 import { NavLink } from "./NavLink";
 
 // The bar at the top of every page: the brand's dark "Ink" band (brand kit
@@ -38,6 +39,7 @@ export async function SiteHeader() {
           <NavLink href="/learn" section="/learn">
             {t("learn")}
           </NavLink>
+          <LevelChip />
           <LanguageSwitcher />
         </nav>
       </div>

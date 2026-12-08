@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
 import { SiteHeader } from "@/components/SiteHeader";
+import { LevelUpCelebration } from "@/components/rewards/LevelUpCelebration";
 import { getDirection, routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -85,6 +86,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <SiteHeader />
           {children}
+          <LevelUpCelebration />
         </NextIntlClientProvider>
       </body>
     </html>
