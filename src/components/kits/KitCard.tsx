@@ -1,15 +1,17 @@
-import { ArrowRight, Bot, Flag } from "lucide-react";
+import { ArrowRight, Bot, Map as MapIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/buttonClasses";
 import { cardClasses } from "@/components/ui/cardClasses";
 import { Chip } from "@/components/ui/Chip";
-import { KitProgress } from "./KitProgress";
+import { MissionsProgress } from "@/components/trail/MissionsProgress";
 
 type Props = {
   href: string;
   name: string;
   tagline: string;
+  /** How many themes the kit has. */
+  themeCount: number;
   /** How many missions the kit has in all, "Coming soon" ones included. */
   missionCount: number;
   /** The kit's written missions, for the progress bar. */
@@ -19,7 +21,7 @@ type Props = {
 // One robot on the "Choose your robot" screen, like a character card in a
 // game. It is a clickable lesson-style card (brand kit section 7.2): a
 // picture area on Teal 50, the name, one line about the kit, then a row
-// with the number of missions and the learner's progress.
+// with the number of themes and the learner's progress over all missions.
 export async function KitCard(props: Props) {
   const t = await getTranslations("KitSelect");
 
@@ -48,8 +50,8 @@ export async function KitCard(props: Props) {
 
         {/* mt-auto pushes the rest to the bottom, so cards side by side line up. */}
         <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-3 pt-4">
-          <Chip icon={<Flag />}>{t("missionsCount", { count: props.missionCount })}</Chip>
-          <KitProgress missions={props.missions} total={props.missionCount} />
+          <Chip icon={<MapIcon />}>{t("themesCount", { count: props.themeCount })}</Chip>
+          <MissionsProgress missions={props.missions} total={props.missionCount} />
         </div>
 
         {/* Looks like a Primary button, so it is clear what to do, but the

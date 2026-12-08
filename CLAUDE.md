@@ -43,10 +43,11 @@ Ahmed, the project owner, is **not a programmer/developer**. Always:
 ```
 src/app/[locale]/        pages for /en and /ar
     learn/                       "Choose your robot" (one card per kit)
-    learn/[kit]/                 the kit's missions, as a trail that unlocks in order
-    learn/[kit]/[project]/...    a mission: intro, steps, upgrade, quiz
-src/components/          React components (kits/, missions/, lesson/, ui/)
-src/lib/progress/        learner progress (browser-only for now) and mission unlock rules
+    learn/[kit]/                 "Choose a theme": the kit's pathways, as a trail
+    learn/[kit]/[pathway]/       one theme's missions, as a trail that unlocks in order
+    learn/[kit]/[pathway]/[project]/...   a mission: intro, steps, upgrade, quiz
+src/components/          React components (kits/, themes/, missions/, trail/, lesson/, ui/)
+src/lib/progress/        learner progress (browser-only for now) and theme/mission unlock rules
 src/lib/supabase/        Supabase clients (browser + server)
 src/lib/content/         reading MDX lessons from content/
 messages/en.json         English interface text

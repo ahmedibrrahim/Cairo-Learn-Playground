@@ -18,16 +18,28 @@
   },
   "KitSelect": {
     "title": "Choose your robot",
-    "subtitle": "Pick the robot you're building with. Each robot has its own missions.",
-    "missionsCount": "{count, plural, one {# mission} other {# missions}}",
-    "missionsDone": "{done} of {total} missions done",
+    "subtitle": "Pick the robot you're building with. Each robot has its own themes and missions.",
+    "themesCount": "{count, plural, one {# theme} other {# themes}}",
     "choose": "Choose",
     "newRobot": "New robot",
     "comingSoon": "Coming soon"
   },
-  "MissionMap": {
-    "title": "Your missions",
+  "ThemeMap": {
+    "title": "Choose a theme",
     "backToRobots": "All robots",
+    "backToThemes": "All themes",
+    "themeNumber": "Theme {number}",
+    "newTheme": "New theme",
+    "missionsCount": "{count, plural, one {# mission} other {# missions}}",
+    "start": "Start",
+    "continue": "Continue",
+    "review": "Review",
+    "locked": "Locked",
+    "comingSoon": "Coming soon",
+    "unlockHint": "Finish Theme {number} to unlock it.",
+    "lockedNotice": "This theme is still locked. Finish Theme {number} to unlock it."
+  },
+  "MissionMap": {
     "zoneDone": "{done} of {total} done",
     "next": "Your next mission",
     "locked": "Locked",
@@ -37,7 +49,8 @@
     "stepsDone": "{done} of {total} steps done",
     "quizNext": "Next: the quiz",
     "finished": "Finished",
-    "cardTitle": "{code} · {title}"
+    "cardTitle": "{code} · {title}",
+    "missionsDone": "{done} of {total} missions done"
   },
   "Project": {
     "backToMissions": "All missions",

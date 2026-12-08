@@ -11,22 +11,28 @@ export type FlowPage = {
 };
 
 // Web addresses (without the language prefix):
-//   /learn                                   choose your robot (kit)
-//   /learn/cairo-robot-v1                    the kit's missions
-//   /learn/cairo-robot-v1/e1-hello-robot     one mission (project)
+//   /learn                                          choose your robot (kit)
+//   /learn/cairo-robot-v1                           the kit's themes (pathways)
+//   /learn/cairo-robot-v1/intro                     one theme's missions
+//   /learn/cairo-robot-v1/intro/e1-hello-robot      one mission (project)
 
-/** The web address of a kit's missions page. */
+/** The web address of a kit's themes page. */
 export function kitHref(kitId: string) {
   return `/learn/${kitId}`;
 }
 
-/** The web address of a project, without the language prefix. */
-export function projectHref(kitId: string, projectId: string) {
-  return `${kitHref(kitId)}/${projectId}`;
+/** The web address of a pathway's (theme's) missions page. */
+export function pathwayHref(kitId: string, pathwayId: string) {
+  return `${kitHref(kitId)}/${pathwayId}`;
 }
 
-export function getFlow(kitId: string, project: ProjectConfig): FlowPage[] {
-  const base = projectHref(kitId, project.id);
+/** The web address of a project, without the language prefix. */
+export function projectHref(kitId: string, pathwayId: string, projectId: string) {
+  return `${pathwayHref(kitId, pathwayId)}/${projectId}`;
+}
+
+export function getFlow(kitId: string, pathwayId: string, project: ProjectConfig): FlowPage[] {
+  const base = projectHref(kitId, pathwayId, project.id);
   return [
     { id: "intro", kind: "intro", href: base },
     ...project.steps.map((step) => ({

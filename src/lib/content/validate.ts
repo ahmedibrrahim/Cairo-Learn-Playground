@@ -28,11 +28,17 @@ export function validateKit(kitId: string, kit: KitConfig): void {
     if (!listed.includes(id)) problems.push(`pathways/${id}/ exists, but "pathways" doesn't list it`);
   }
 
-  // 3. Each pathway.json says it belongs to this kit, under its own folder name.
+  // 3. Each pathway.json says it belongs to this kit, under its own folder name,
+  //    and has its title and summary in every language (learners see a pathway
+  //    as a "theme" card on the "Choose a theme" screen).
   for (const id of listed.filter((id) => folders.includes(id))) {
     const pathway = readJson<PathwayConfig>(path.join(pathwayDir(kitId, id), "pathway.json"));
     if (pathway.id !== id) problems.push(`pathways/${id}/pathway.json has "id": "${pathway.id}"`);
     if (pathway.kit !== kitId) problems.push(`pathways/${id}/pathway.json has "kit": "${pathway.kit}"`);
+    for (const locale of routing.locales) {
+      if (!pathway.title?.[locale]) problems.push(`pathways/${id}/pathway.json "title" has no ${locale} text`);
+      if (!pathway.summary?.[locale]) problems.push(`pathways/${id}/pathway.json "summary" has no ${locale} text`);
+    }
   }
 
   if (problems.length > 0) {
