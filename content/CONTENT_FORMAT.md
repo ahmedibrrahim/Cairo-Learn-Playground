@@ -75,9 +75,13 @@ Writing conventions the renderer must support:
 - Images of block programs are screenshots from the playground in English. Show them
   left-to-right on both language pages. Never mirror pictures of the robot.
 - **Arabic wording**: in lesson text, titles, quizzes and picture descriptions alike:
-  - write "Cairo Robot" as **روبوت كايرو** (not "روبوت القاهرة");
+  - write "Cairo Robot" and "Cairo Robot Kit" as **روبوت كايرو**
+    (not "روبوت القاهرة", and without "عُدّة");
+  - write "Cairo Coding Playground" as **منصة كايرو للبرمجة**, with no English name
+    in brackets. Later on the same page, the short form **منصة البرمجة** is fine;
   - write "your robot" as **الروبوت الخاص بك** (not "روبوتك"),
-    e.g. "وصّل الروبوت الخاص بك بمنصة البرمجة".
+    e.g. "وصّل الروبوت الخاص بك بمنصة البرمجة";
+  - keep block and button names in English, as inline code (see above).
 
 ## quiz.json
 

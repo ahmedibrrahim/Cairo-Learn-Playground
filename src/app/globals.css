@@ -6,12 +6,20 @@
    Each variable here becomes Tailwind classes. For example
    --color-brand-700 gives bg-brand-700, text-brand-700, border-brand-700,
    and --radius-lg gives rounded-lg. Use only these names in components:
-   no raw hex colours, and no Tailwind default greys (gray, slate, neutral).
+   no raw hex colours, and no Tailwind default colours (they are switched
+   off at the top of the block below).
 
    "static" means every token is always written into the page as a CSS
    variable (e.g. var(--color-mist)), even if no class uses it yet.
    ------------------------------------------------------------------ */
 @theme static {
+  /* Switch off all of Tailwind's built-in colours (gray, red, amber ...),
+     so only the brand colours below exist. A class like bg-gray-100 then
+     does nothing, so off-brand colours can't sneak in. White is added back
+     for text and icons on dark Ink bands and on Teal 700 / Coral 700. */
+  --color-*: initial;
+  --color-white: #FFFFFF;
+
   /* Brand teal. Bright #00A99D is for fills, icons and progress, never
      behind white text. Teal 700 is for buttons, links and teal text. */
   --color-brand: #00A99D;
@@ -53,11 +61,6 @@
   --color-level: #6D4BC4;
   --color-level-100: #EFEAFB;
   --color-locked: #C3D6D5;
-
-  /* TEMPORARY: the old name for dark teal, now pointing at Teal 700.
-     It keeps current pages working until they move to brand-700.
-     Removed in the last clean-up step of the brand work. */
-  --color-brand-dark: #007A72;
 
   /* Fonts (section 4). --font-inter and the others are created by next/font
      in src/app/[locale]/layout.tsx. font-sans is the default for all text,

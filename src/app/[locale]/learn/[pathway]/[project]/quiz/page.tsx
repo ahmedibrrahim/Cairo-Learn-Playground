@@ -38,10 +38,11 @@ export default async function QuizPage({
 
   return (
     <main className="flex-1">
-      <div className="mx-auto max-w-2xl px-6 py-10">
-        <p className="font-bold text-brand-dark">{intro.title}</p>
-        <h1 className="mt-1 text-4xl font-bold text-neutral-900">{t("title")}</h1>
-        <p className="mt-2 mb-8 text-lg text-neutral-700">{t("intro")}</p>
+      <div className="mx-auto max-w-reading px-4 py-10 sm:px-6">
+        {/* The project's name, then the page title and a muted intro line. */}
+        <p className="font-semibold text-brand-700">{intro.title}</p>
+        <h1 className="mt-1 text-h1-mobile font-bold sm:text-h1">{t("title")}</h1>
+        <p className="mt-2 mb-8 text-lg text-muted">{t("intro")}</p>
 
         <Quiz
           projectId={loaded.project.id}
