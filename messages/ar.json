@@ -40,14 +40,14 @@
     "cardTitle": "{code} · {title}"
   },
   "Project": {
-    "backToPathway": "كل المشاريع",
+    "backToMissions": "كل المهمات",
     "meta": "{minutes} دقيقة · {steps} خطوات",
     "modulesTitle": "وصّل",
     "moduleOnPort": "{name} ← المنفذ {port}",
     "start": "ابدأ",
     "continueAt": "تابع من الخطوة {number}",
     "goToQuiz": "انتقل إلى الاختبار",
-    "review": "أنهيت المشروع! راجع الخطوات"
+    "review": "أنهيت المهمة! راجع الخطوات"
   },
   "Lesson": {
     "testIt": "جرّب",
@@ -68,7 +68,7 @@
     "greatJob": "عمل رائع!",
     "back": "السابق",
     "next": "التالي",
-    "toIntro": "بداية المشروع",
+    "toIntro": "بداية المهمة",
     "toUpgrade": "التحدي الإضافي",
     "toQuiz": "انتقل إلى الاختبار",
     "skipToQuiz": "إلى الاختبار"
@@ -92,10 +92,10 @@
     "notQuite": "ليس تمامًا.",
     "score": "أجبت إجابة صحيحة عن {score} من {total}.",
     "passedTitle": "نجحت!",
-    "passedText": "عمل مذهل. أنهيت اختبار هذا المشروع. ارجع إلى كل المشاريع لترى ما ينتظرك.",
+    "passedText": "عمل مذهل. أنهيت هذه المهمة. ارجع إلى مهماتك لترى ما ينتظرك.",
     "failedTitle": "اقتربت!",
     "failedText": "تحتاج إلى {passMark} إجابات صحيحة لتنجح. اقرأ الشروح وحاول مرة أخرى.",
     "tryAgain": "حاول مرة أخرى",
-    "backToPathway": "العودة إلى كل المشاريع"
+    "backToMissions": "العودة إلى مهماتي"
   }
 }

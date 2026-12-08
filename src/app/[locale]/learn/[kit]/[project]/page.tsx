@@ -55,7 +55,7 @@ export default async function ProjectIntroPage({
             points right. */}
         <Link href={kitHref(kitId)} className={buttonClasses({ variant: "secondary" })}>
           <ArrowLeft className="size-5 rtl:-scale-x-100" />
-          {t("backToPathway")}
+          {t("backToMissions")}
         </Link>
 
         {/* The project code, then the time and number of steps in muted text. */}
