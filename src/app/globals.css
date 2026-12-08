@@ -1,15 +1,91 @@
 @import "tailwindcss";
 
-/* Design tokens. Each --color-* here becomes Tailwind classes such as
-   bg-brand, text-brand-dark, border-brand/20. */
-@theme {
-  /* Cairo brand teal. Use for backgrounds, accents and large text. */
-  --color-brand: #00a99d;
-  /* Darker teal. Use behind or for small text so it is easy to read
-     (white on #00A99D is too low-contrast for normal-size text). */
-  --color-brand-dark: #00756d;
+/* ------------------------------------------------------------------
+   Design tokens from the brand kit (branding/BRAND-KIT.md, section 12.2).
 
-  --font-sans: var(--font-cairo), system-ui, sans-serif;
+   Each variable here becomes Tailwind classes. For example
+   --color-brand-700 gives bg-brand-700, text-brand-700, border-brand-700,
+   and --radius-lg gives rounded-lg. Use only these names in components:
+   no raw hex colours, and no Tailwind default greys (gray, slate, neutral).
+
+   "static" means every token is always written into the page as a CSS
+   variable (e.g. var(--color-mist)), even if no class uses it yet.
+   ------------------------------------------------------------------ */
+@theme static {
+  /* Brand teal. Bright #00A99D is for fills, icons and progress, never
+     behind white text. Teal 700 is for buttons, links and teal text. */
+  --color-brand: #00A99D;
+  --color-brand-50: #EBF8F7;   /* hover backgrounds, soft panels */
+  --color-brand-100: #D5F1EE;  /* selected backgrounds, focus halo */
+  --color-brand-600: #008F85;  /* hover on bright teal */
+  --color-brand-700: #007A72;  /* primary buttons, links (white text OK) */
+  --color-brand-800: #00665F;  /* primary button hover */
+
+  /* Ink: dark header bands, headings. */
+  --color-ink: #08282B;
+  --color-ink-2: #0C3A3E;
+  --color-ink-3: #12504F;      /* icons on light backgrounds */
+
+  /* Coral: the ONE main action per screen. Coral 700 is for buttons
+     with white text; bright coral only with dark text. */
+  --color-coral: #FF6A3D;
+  --color-coral-100: #FFE6DD;
+  --color-coral-600: #EA5528;
+  --color-coral-700: #C8461C;
+
+  /* Neutrals (all lightly teal-tinted). */
+  --color-mist: #F3F8F8;       /* page background */
+  --color-surface: #FFFFFF;    /* cards, panels, inputs */
+  --color-line: #DAE6E5;       /* borders and dividers */
+  --color-line-strong: #C3D6D5;
+  --color-text: #10292B;       /* body text */
+  --color-muted: #5A7274;      /* secondary text (don't go lighter) */
+
+  /* Status: text colour / soft background / solid fill (white text). */
+  --color-success: #166534;  --color-success-bg: #E7F6EC;  --color-success-solid: #15803D;
+  --color-warning: #93370D;  --color-warning-bg: #FFF4E5;  --color-warning-solid: #B54708;
+  --color-danger: #B42318;   --color-danger-bg: #FDECEA;   --color-danger-solid: #D92D20;
+
+  /* Gamification. */
+  --color-diamond: #4FE0D3;
+  --color-xp: #FFC24B;
+  --color-level: #6D4BC4;
+  --color-level-100: #EFEAFB;
+  --color-locked: #C3D6D5;
+
+  /* TEMPORARY: the old name for dark teal, now pointing at Teal 700.
+     It keeps current pages working until they move to brand-700.
+     Removed in the last clean-up step of the brand work. */
+  --color-brand-dark: #007A72;
+
+  /* Fonts (section 4). --font-inter and the others are created by next/font
+     in src/app/[locale]/layout.tsx. font-sans is the default for all text,
+     font-display is for headings, font-mono is for code. Arabic pages put
+     IBM Plex Sans Arabic first (see the Arabic rules further down). */
+  --font-sans: var(--font-inter), var(--font-plex-arabic), "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-plex-arabic), var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, Menlo, Consolas, monospace;
+
+  /* Type sizes the kit adds to Tailwind's scale (section 4.2).
+     text-h1 = page titles, text-display = hero titles. */
+  --text-h1: 2rem;           --text-h1--line-height: 2.5rem;       /* 32 / 40 */
+  --text-display: 2.5rem;    --text-display--line-height: 3rem;    /* 40 / 48 */
+
+  /* Layout widths (section 5.2): max-w-page for the whole page content,
+     max-w-reading for a comfortable column of text. */
+  --container-page: 75rem;     /* 1200 px */
+  --container-reading: 45rem;  /* 720 px */
+
+  /* Rounded corners (section 5.1). Use rounded-full for pill buttons. */
+  --radius-sm: 8px;   /* small buttons, inputs */
+  --radius-md: 12px;  /* menus, small cards, code blocks */
+  --radius-lg: 16px;  /* cards, dialogs, panels */
+  --radius-xl: 24px;  /* lesson cards, celebration modals */
+
+  /* Shadows are tinted with Ink, never pure black (section 5.3). */
+  --shadow-sm: 0 1px 2px rgba(8, 40, 43, 0.08);
+  --shadow-md: 0 8px 24px rgba(8, 40, 43, 0.12);
+  --shadow-lg: 0 20px 50px rgba(8, 40, 43, 0.22);
 
   /* A small "pop" used for celebrations: class animate-pop. */
   --animate-pop: pop 0.5s ease-out;
@@ -18,15 +94,141 @@
     60% { transform: scale(1.15); opacity: 1; }
     100% { transform: scale(1); }
   }
+
+  /* The brand's soft pop-in for menus, dialogs and cards:
+     class animate-cairo-pop (section 5.4). */
+  --animate-cairo-pop: cairo-pop 170ms ease-out;
+  @keyframes cairo-pop {
+    from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
 }
 
+/* Brand values that are not Tailwind classes. Use them in CSS with var(). */
 :root {
   /* Height of the site header. The lesson workspace fills the rest of the
      screen, so it needs to know this. Keep in sync with SiteHeader. */
-  --header-height: calc(4.5rem + 1px);
+  --header-height: 4rem;
+
+  /* The Cairo star lattice, for dark Ink bands only (section 6.1). */
+  --pattern-star: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><g fill='none' stroke='%2300A99D' stroke-opacity='.16' stroke-width='1'><path d='M11 11H33V33H11Z'/><path d='M22 3L41 22L22 41L3 22Z'/></g></svg>");
+
+  /* Diamonds (the reward currency). */
+  --gradient-diamond: linear-gradient(135deg, #4FE0D3 0%, #00A99D 100%);
+
+  /* Behind dialogs. */
+  --backdrop: rgba(8, 40, 43, 0.28);
+
+  /* Code blocks (section 3.5). */
+  --code-bg: #0A2326;
+  --code-gutter: #08282B;
+  --code-text: #DDEEEC;
+  --code-line-number: #5F8B8D;
+  --code-active-line: #11393D;
+  --code-selection: #1D5C60;
+  --code-cursor: #2DE3D3;
+  --code-keyword: #4FE0D3;
+  --code-string: #FFD479;
+  --code-number: #FF9E7A;
+  --code-function: #8EC5FF;
+  --code-comment: #5E8B8E;
 }
 
-body {
-  background: #ffffff;
-  color: #171717;
+/* The brand's signature dark band (section 6.1), for the site header and hero
+   sections: class brand-band. It layers three backgrounds: a soft teal glow in
+   the top "start" corner, the faint Cairo star lattice, and an Ink gradient.
+   Text inside is white. In Arabic the page starts on the right, so the glow
+   moves to the top-right. */
+@utility brand-band {
+  --band-glow-at: 8% 0%;
+  background:
+    radial-gradient(520px 120px at var(--band-glow-at), rgba(0, 169, 157, 0.28), transparent 70%),
+    var(--pattern-star),
+    linear-gradient(120deg, var(--color-ink) 0%, var(--color-ink-2) 100%);
+  background-size: auto, 44px 44px, auto;
+  color: white;
+
+  /* Arabic (right-to-left) pages: glow on the right. */
+  &:where([dir="rtl"], [dir="rtl"] *) {
+    --band-glow-at: 92% 0%;
+  }
+
+  /* Focus rings are white on dark backgrounds (section 7.8). */
+  & :focus-visible {
+    outline-color: white;
+  }
+}
+
+/* Page-wide basics. They sit in the "base" layer, so a Tailwind class on
+   an element can still override them. */
+@layer base {
+  body {
+    background: var(--color-mist);
+    color: var(--color-text);
+  }
+
+  ::selection {
+    background: var(--color-brand-100);
+    color: var(--color-ink);
+  }
+
+  /* A visible ring on whatever the keyboard is on (section 7.8, a MUST).
+     :focus-visible shows it for keyboard users, not on mouse clicks. */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  /* Headings use the display font (Space Grotesk) in Ink (section 4.3).
+     Size and weight come from classes on each heading. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+  }
+
+  /* Big headings get slightly tighter letters, but never in Arabic:
+     Arabic letters join up, so spacing them apart breaks the words. */
+  h1,
+  h2 {
+    letter-spacing: -0.01em;
+  }
+  html[lang="ar"] :is(h1, h2) {
+    letter-spacing: normal;
+  }
+
+  /* Arabic pages (section 4): IBM Plex Sans Arabic comes first in every font
+     list, and lines get about 10% taller because Arabic letters are taller.
+     Font sizes stay the same, e.g. 18 px text sits on 31 px lines, not 28 px. */
+  html[lang="ar"] {
+    --font-sans: var(--font-plex-arabic), var(--font-inter), Tahoma, system-ui, sans-serif;
+    --font-display: var(--font-plex-arabic), var(--font-space-grotesk), system-ui, sans-serif;
+
+    line-height: 1.65;                    /* page default: 1.5 + 10% */
+    --text-xs--line-height: 1.125rem;     /* 12 px text: 16 → 18 px lines */
+    --text-sm--line-height: 1.375rem;     /* 14 px text: 20 → 22 px */
+    --text-base--line-height: 1.625rem;   /* 16 px text: 24 → 26 px */
+    --text-lg--line-height: 1.9375rem;    /* 18 px text: 28 → 31 px */
+    --text-xl--line-height: 1.9375rem;    /* 20 px text: 28 → 31 px */
+    --text-2xl--line-height: 2.1875rem;   /* 24 px text: 32 → 35 px */
+    --text-3xl--line-height: 2.5rem;      /* 30 px text: 36 → 40 px */
+    --text-4xl--line-height: 2.75rem;     /* 36 px text: 40 → 44 px */
+    --text-5xl--line-height: 3.3rem;      /* 48 px text: 48 → 53 px */
+    --text-h1--line-height: 2.75rem;      /* 32 px text: 40 → 44 px */
+    --text-display--line-height: 3.3rem;  /* 40 px text: 48 → 53 px */
+    --leading-tight: 1.375;               /* 1.25 + 10% */
+    --leading-relaxed: 1.79;              /* 1.625 + 10% */
+  }
+}
+
+/* People can ask their computer for less motion (an accessibility setting).
+   Then animations and transitions finish instantly (section 5.4, a MUST). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
 }

@@ -21,6 +21,21 @@ text or lesson content.
   **the brand kit wins**. Point out the conflict when you find one.
 - Never edit files in `branding/` without asking Ahmed first.
 
+## Project decisions (exceptions Ahmed chose, 2026-12-08)
+These override the brand kit for this project. Don't "fix" them back.
+- **Site name:** "Cairo Learn Playground" in English and "منصة كايرو للتعلم" in Arabic
+  (the kit says "Cairo Learn").
+- **Arabic product names:** Arabic pages use one Arabic name per product, the same
+  everywhere (the kit says keep product names in English). Confirmed so far:
+  "Cairo Robot" is always **روبوت كايرو**, never "روبوت القاهرة"
+  (e.g. "مقدمة إلى روبوت كايرو"). Confirm any other product name with Ahmed
+  before using it.
+- **Arabic "your robot":** write **الروبوت الخاص بك**, never "روبوتك"
+  (e.g. "وصّل الروبوت الخاص بك بمنصة البرمجة"). Also listed in
+  `content/CONTENT_FORMAT.md` for lesson writers.
+- **Coral:** the one Coral action per screen is "I did it!" on step pages and the
+  finish button after passing a quiz. Start and Next buttons stay Teal 700.
+
 ## Hard rules (summary of the kit)
 - **Tokens only:** use the Tailwind theme names from BRAND-KIT section 12.2
   (`bg-mist`, `bg-surface`, `bg-brand-700`, `text-ink`, `text-muted`, `border-line`,

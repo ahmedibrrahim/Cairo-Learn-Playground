@@ -21,7 +21,7 @@ type Props = {
 export function Markdown({ source, imageBase, availableImages, labels }: Props) {
   const components: Components = {
     h2: ({ children }) => (
-      <h2 className="mt-8 mb-3 text-2xl font-extrabold text-brand-dark">{children}</h2>
+      <h2 className="mt-8 mb-3 text-2xl font-bold text-brand-dark">{children}</h2>
     ),
     h3: ({ children }) => (
       <h3 className="mt-6 mb-2 text-xl font-bold text-brand-dark">{children}</h3>

@@ -60,7 +60,7 @@ export default async function ProjectIntroPage({
             {t("meta", { minutes: project.minutes, steps: project.steps.length })}
           </span>
         </p>
-        <h1 className="mt-2 text-4xl font-extrabold text-neutral-900">{intro.title}</h1>
+        <h1 className="mt-2 text-4xl font-bold text-neutral-900">{intro.title}</h1>
 
         <div className="mt-4 text-lg text-neutral-900">
           <Markdown
@@ -73,7 +73,7 @@ export default async function ProjectIntroPage({
 
         {/* Modules and ports, with names from kit.json. */}
         <section className="mt-8 rounded-2xl bg-brand/10 p-5">
-          <h2 className="text-xl font-extrabold text-brand-dark">{t("modulesTitle")}</h2>
+          <h2 className="text-xl font-bold text-brand-dark">{t("modulesTitle")}</h2>
           <ul className="mt-2 space-y-1 text-lg">
             {project.modules.map(({ module, port }) => {
               const name = kit.modules.find((m) => m.id === module)?.name[locale] ?? module;

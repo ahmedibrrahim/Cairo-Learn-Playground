@@ -21,7 +21,10 @@ export function LanguageSwitcher() {
       locale={otherLocale}
       hrefLang={otherLocale}
       aria-label={t("label")}
-      className="inline-flex min-h-11 items-center rounded-full border-2 border-brand-dark px-5 font-bold text-brand-dark hover:bg-brand-dark hover:text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-dark"
+      // The "on dark" button style for the Ink header band (brand kit 7.1):
+      // a thin white outline that fills in softly on hover. The white focus
+      // ring comes from the band itself (brand-band in globals.css).
+      className="inline-flex min-h-11 items-center rounded-full border border-white/35 px-4 font-semibold text-white transition-colors hover:bg-white/10"
     >
       {/* The language name is written in its own language. */}
       <span lang={otherLocale}>{t("switchTo")}</span>

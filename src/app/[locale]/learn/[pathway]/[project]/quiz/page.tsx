@@ -40,7 +40,7 @@ export default async function QuizPage({
     <main className="flex-1">
       <div className="mx-auto max-w-2xl px-6 py-10">
         <p className="font-bold text-brand-dark">{intro.title}</p>
-        <h1 className="mt-1 text-4xl font-extrabold text-neutral-900">{t("title")}</h1>
+        <h1 className="mt-1 text-4xl font-bold text-neutral-900">{t("title")}</h1>
         <p className="mt-2 mb-8 text-lg text-neutral-700">{t("intro")}</p>
 
         <Quiz

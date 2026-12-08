@@ -12,7 +12,7 @@ export default async function HomePage() {
           to read (white text on #00A99D does not have enough contrast). */}
       <section className="bg-brand/10 px-6 py-20 text-center sm:py-28">
         <div className="mx-auto max-w-2xl">
-          <h1 className="text-4xl font-extrabold leading-tight text-brand-dark sm:text-5xl">
+          <h1 className="text-4xl font-bold leading-tight text-brand-dark sm:text-5xl">
             {t("title")}
           </h1>
           <div className="mx-auto mt-6 h-1.5 w-24 rounded-full bg-brand" />

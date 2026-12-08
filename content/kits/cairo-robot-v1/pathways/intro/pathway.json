@@ -1,10 +1,10 @@
 {
   "id": "intro",
   "kit": "cairo-robot-v1",
-  "title": { "en": "Intro to Cairo Robot Kit", "ar": "مقدمة إلى روبوت القاهرة" },
+  "title": { "en": "Intro to Cairo Robot Kit", "ar": "مقدمة إلى روبوت كايرو" },
   "summary": {
     "en": "Bring your robot to life: lights, movement, sensors, and finally a robot of your own design.",
-    "ar": "أعطِ روبوتك الحياة: أضواء وحركة وحساسات، ثم روبوت من تصميمك أنت."
+    "ar": "أعطِ الروبوت الخاص بك الحياة: أضواء وحركة وحساسات، ثم روبوت من تصميمك أنت."
   },
   "ages": "10-12",
   "categories": [

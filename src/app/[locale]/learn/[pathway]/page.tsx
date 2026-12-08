@@ -43,12 +43,12 @@ export default async function PathwayPage({
     <main className="flex-1 bg-brand/5">
       <div className="mx-auto max-w-5xl px-6 py-10">
         <p className="font-bold text-brand-dark">{t("eyebrow", { ages: pathway.ages })}</p>
-        <h1 className="mt-1 text-4xl font-extrabold text-neutral-900">{pathway.title[locale]}</h1>
+        <h1 className="mt-1 text-4xl font-bold text-neutral-900">{pathway.title[locale]}</h1>
         <p className="mt-3 max-w-2xl text-lg text-neutral-700">{pathway.summary[locale]}</p>
 
         {pathway.categories.map((category) => (
           <section key={category.id} className="mt-10" aria-labelledby={`cat-${category.id}`}>
-            <h2 id={`cat-${category.id}`} className="text-2xl font-extrabold text-brand-dark">
+            <h2 id={`cat-${category.id}`} className="text-2xl font-bold text-brand-dark">
               {category.title[locale]}
             </h2>
             <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

@@ -40,7 +40,7 @@ export async function ProjectCard(props: Props) {
           <span className="text-sm text-neutral-600">{t("minutes", { minutes: props.minutes })}</span>
           <ProjectProgressBadge projectId={props.projectId} stepIds={props.stepIds} />
         </span>
-        <span className="text-2xl font-extrabold text-neutral-900 group-hover:text-brand-dark">
+        <span className="font-display text-2xl font-bold text-neutral-900 group-hover:text-brand-dark">
           {props.title}
         </span>
         <span className="text-neutral-700">{props.summary}</span>

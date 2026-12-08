@@ -77,7 +77,7 @@ export async function LessonStep({ projectRef, project, locale, pageId }: Props)
         </div>
       )}
 
-      <h1 className="mt-3 text-3xl font-extrabold text-neutral-900">{page.title}</h1>
+      <h1 className="mt-3 text-3xl font-bold text-neutral-900">{page.title}</h1>
 
       {page.starter && (
         <DownloadStarterButton fileName={page.starter} content={getStarter(projectRef, page.starter)} />
