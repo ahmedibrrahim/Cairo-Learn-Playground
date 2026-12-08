@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Chip } from "@/components/ui/Chip";
 import { ProgressBar } from "@/components/ui/ProgressBar";
-import { useProjectProgress } from "@/lib/progress/localProgress";
+import { isProjectFinished, useProjectProgress } from "@/lib/progress/localProgress";
 
 // The progress part of a project card. It shows:
 // - nothing, before the learner starts the project;
@@ -22,7 +22,7 @@ export function ProjectProgress({ projectId, stepIds }: { projectId: string; ste
   const done = stepIds.filter((id) => progress.steps.includes(id)).length;
   if (done === 0 && !progress.quizPassed) return null;
 
-  if (done === stepIds.length && progress.quizPassed) {
+  if (isProjectFinished(progress, stepIds)) {
     return (
       <Chip tone="success" icon={<Check />}>
         {t("finished")}

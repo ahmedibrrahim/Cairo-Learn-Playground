@@ -16,13 +16,23 @@
     "label": "Switch to Arabic",
     "switchTo": "العربية"
   },
+  "KitSelect": {
+    "title": "Choose your robot",
+    "subtitle": "Pick the robot you're building with. Each robot has its own missions.",
+    "missionsCount": "{count, plural, one {# mission} other {# missions}}",
+    "missionsDone": "{done} of {total} missions done",
+    "choose": "Choose",
+    "newRobot": "New robot",
+    "comingSoon": "Coming soon"
+  },
   "Pathway": {
     "eyebrow": "Learning pathway · ages {ages}",
     "minutes": "{minutes} min",
     "stepsDone": "{done} of {total} steps done",
     "finished": "Finished",
     "comingSoon": "Coming soon",
-    "cardTitle": "{code} · {title}"
+    "cardTitle": "{code} · {title}",
+    "backToRobots": "All robots"
   },
   "Project": {
     "backToPathway": "All projects",

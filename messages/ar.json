@@ -16,13 +16,23 @@
     "label": "التبديل إلى الإنجليزية",
     "switchTo": "English"
   },
+  "KitSelect": {
+    "title": "اختر الروبوت الخاص بك",
+    "subtitle": "اختر الروبوت الذي تبنيه. لكل روبوت مهماته الخاصة.",
+    "missionsCount": "عدد المهمات: {count}",
+    "missionsDone": "المهمات المنجزة: {done} من {total}",
+    "choose": "اختر",
+    "newRobot": "روبوت جديد",
+    "comingSoon": "قريبًا"
+  },
   "Pathway": {
     "eyebrow": "مسار تعليمي · من عمر {ages}",
     "minutes": "{minutes} دقيقة",
     "stepsDone": "أنجزت {done} من {total} خطوات",
     "finished": "اكتمل",
     "comingSoon": "قريبًا",
-    "cardTitle": "{code} · {title}"
+    "cardTitle": "{code} · {title}",
+    "backToRobots": "كل الروبوتات"
   },
   "Project": {
     "backToPathway": "كل المشاريع",

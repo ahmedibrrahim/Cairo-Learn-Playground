@@ -73,7 +73,37 @@ function update(projectId: string, change: (p: ProjectProgress) => ProjectProgre
   listeners.forEach((listener) => listener());
 }
 
-// --- The hook components use ------------------------------------------------
+// --- Rules ------------------------------------------------------------------
+
+/**
+ * A project (mission) is finished when every step is marked done and its
+ * quiz is passed. The Upgrade challenge is an optional bonus. This one rule
+ * is used for the "Finished" chip, the mission counts, and (later) for
+ * unlocking the next mission.
+ */
+export function isProjectFinished(progress: ProjectProgress, stepIds: string[]): boolean {
+  return progress.quizPassed && stepIds.every((id) => progress.steps.includes(id));
+}
+
+// --- The hooks components use -----------------------------------------------
+
+/**
+ * Progress for every project at once (read only), e.g. to count how many
+ * missions of a kit are finished. Like useProjectProgress, it is empty on
+ * the server and fills in once the page runs in the browser.
+ */
+export function useAllProgress() {
+  const raw = useSyncExternalStore(subscribe, readRaw, () => null);
+  return useMemo(() => {
+    const all = parse(raw);
+    // Fill in missing fields, so every entry has the full shape.
+    const filled: AllProgress = {};
+    for (const [projectId, progress] of Object.entries(all)) {
+      filled[projectId] = { ...EMPTY, ...progress };
+    }
+    return filled;
+  }, [raw]);
+}
 
 /**
  * Progress for one project, plus functions to change it.
