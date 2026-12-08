@@ -1,40 +1,30 @@
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { buttonClasses } from "@/components/ui/buttonClasses";
 
 type NavLink = { href: string; label: string } | null;
 
-// Back and Next buttons at the bottom of a lesson page. The arrows flip in
-// Arabic (rtl:) because "forward" points left in a right-to-left page.
+// Back and Next buttons at the bottom of a lesson page.
+// The arrows are mirrored in Arabic (rtl:-scale-x-100) because "forward"
+// points left on a right-to-left page. Lucide icons are hidden from screen
+// readers automatically, so only the button's words are read out.
 export function StepNav({ previous, next }: { previous: NavLink; next: NavLink }) {
   return (
     <nav className="mt-10 flex items-center justify-between gap-4 border-t border-neutral-200 pt-6">
       {previous ? (
-        <Link
-          href={previous.href}
-          className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-brand-dark px-5 font-bold text-brand-dark hover:bg-brand/10"
-        >
-          <Arrow className="rotate-180 rtl:rotate-0" />
+        <Link href={previous.href} className={buttonClasses({ variant: "secondary" })}>
+          <ArrowLeft className="size-5 rtl:-scale-x-100" />
           {previous.label}
         </Link>
       ) : (
         <span />
       )}
       {next && (
-        <Link
-          href={next.href}
-          className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-dark px-6 font-bold text-white hover:bg-brand-dark/90"
-        >
+        <Link href={next.href} className={buttonClasses()}>
           {next.label}
-          <Arrow className="rtl:rotate-180" />
+          <ArrowRight className="size-5 rtl:-scale-x-100" />
         </Link>
       )}
     </nav>
-  );
-}
-
-function Arrow({ className }: { className: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className={`size-5 ${className}`}>
-      <path d="M7.3 4.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4L11.6 10 7.3 5.7a1 1 0 0 1 0-1.4Z" />
-    </svg>
   );
 }

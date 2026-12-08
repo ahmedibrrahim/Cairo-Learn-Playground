@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useProjectProgress } from "@/lib/progress/localProgress";
 
@@ -14,7 +15,8 @@ export function ProjectProgressBadge({ projectId, stepIds }: { projectId: string
   if (done === 0 && !progress.quizPassed) return null;
 
   return (
-    <span className="inline-flex items-center rounded-full bg-brand-dark px-3 py-1 text-sm font-bold text-white">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-dark px-3 py-1 text-sm font-bold text-white">
+      {finished && <Check className="size-4" />}
       {finished ? t("finished") : t("stepsDone", { done, total: stepIds.length })}
     </span>
   );

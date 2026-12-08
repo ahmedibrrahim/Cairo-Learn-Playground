@@ -1,3 +1,4 @@
+import { Lightbulb } from "lucide-react";
 import type { ReactNode } from "react";
 import ReactMarkdown, { type Components, type ExtraProps } from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -29,7 +30,8 @@ export function Markdown({ source, imageBase, availableImages, labels }: Props) 
     p: ({ node, children }) =>
       isTip(node) ? (
         <div className="my-4 flex gap-3 rounded-2xl bg-amber-50 p-4 text-neutral-900 ring-1 ring-amber-200">
-          <span aria-hidden="true">💡</span>
+          {/* mt-1 lines the icon up with the first line of text. */}
+          <Lightbulb className="mt-1 size-5 shrink-0 text-ink-3" />
           <div>
             <strong>{labels.tip}</strong> {dropFirst(children)}
           </div>

@@ -6,6 +6,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
+import { buttonClasses } from "@/components/ui/buttonClasses";
 
 export function LanguageSwitcher() {
   const t = useTranslations("LanguageSwitcher");
@@ -21,10 +22,9 @@ export function LanguageSwitcher() {
       locale={otherLocale}
       hrefLang={otherLocale}
       aria-label={t("label")}
-      // The "on dark" button style for the Ink header band (brand kit 7.1):
-      // a thin white outline that fills in softly on hover. The white focus
+      // The "on dark" button style for the Ink header band. The white focus
       // ring comes from the band itself (brand-band in globals.css).
-      className="inline-flex min-h-11 items-center rounded-full border border-white/35 px-4 font-semibold text-white transition-colors hover:bg-white/10"
+      className={buttonClasses({ variant: "onDark" })}
     >
       {/* The language name is written in its own language. */}
       <span lang={otherLocale}>{t("switchTo")}</span>

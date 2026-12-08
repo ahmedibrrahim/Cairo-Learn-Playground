@@ -1,6 +1,8 @@
 "use client";
 
+import { Download } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { buttonClasses } from "@/components/ui/buttonClasses";
 
 type Props = {
   fileName: string;
@@ -25,12 +27,8 @@ export function DownloadStarterButton({ fileName, content }: Props) {
 
   return (
     <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border-2 border-dashed border-brand/50 p-4">
-      <button
-        type="button"
-        onClick={download}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-dark px-5 font-bold text-white hover:bg-brand-dark/90"
-      >
-        <span aria-hidden="true">⬇</span>
+      <button type="button" onClick={download} className={buttonClasses({ variant: "secondary" })}>
+        <Download className="size-5" />
         {t("downloadProgram")}
       </button>
       <span className="text-sm text-neutral-700">
