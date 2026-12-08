@@ -68,7 +68,10 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, Menlo, Consolas, monospace;
 
   /* Type sizes the kit adds to Tailwind's scale (section 4.2).
-     text-h1 = page titles, text-display = hero titles. */
+     text-h1 = page titles, text-display = hero titles.
+     On phones the kit makes titles smaller: page titles use text-h1-mobile,
+     hero titles use text-h1 (e.g. "text-h1-mobile sm:text-h1"). */
+  --text-h1-mobile: 1.75rem; --text-h1-mobile--line-height: 2.25rem; /* 28 / 36 */
   --text-h1: 2rem;           --text-h1--line-height: 2.5rem;       /* 32 / 40 */
   --text-display: 2.5rem;    --text-display--line-height: 3rem;    /* 40 / 48 */
 
@@ -144,25 +147,36 @@
    sections: class brand-band. It layers three backgrounds: a soft teal glow in
    the top "start" corner, the faint Cairo star lattice, and an Ink gradient.
    Text inside is white. In Arabic the page starts on the right, so the glow
-   moves to the top-right. */
+   moves to the top-right and the gradient is mirrored. */
 @utility brand-band {
-  --band-glow-at: 8% 0%;
+  --band-glow-x: 8%;
+  --band-angle: 120deg;
   background:
-    radial-gradient(520px 120px at var(--band-glow-at), rgba(0, 169, 157, 0.28), transparent 70%),
+    radial-gradient(520px 120px at var(--band-glow-x) calc(-1 * var(--band-top, 0px)), rgba(0, 169, 157, 0.28), transparent 70%),
     var(--pattern-star),
-    linear-gradient(120deg, var(--color-ink) 0%, var(--color-ink-2) 100%);
+    linear-gradient(var(--band-angle), var(--color-ink) 0%, var(--color-ink-2) 100%);
   background-size: auto, 44px 44px, auto;
+  background-position: 0 0, 0 calc(-1 * var(--band-top, 0px)), 0 0;
   color: white;
 
-  /* Arabic (right-to-left) pages: glow on the right. */
+  /* Arabic (right-to-left) pages: glow on the right, gradient mirrored. */
   &:where([dir="rtl"], [dir="rtl"] *) {
-    --band-glow-at: 92% 0%;
+    --band-glow-x: 92%;
+    --band-angle: 240deg;
   }
 
   /* Focus rings are white on dark backgrounds (section 7.8). */
   & :focus-visible {
     outline-color: white;
   }
+}
+
+/* Add to a band that sits right under the header (like the home page hero):
+   "brand-band brand-band-under-header". The band then carries on the header's
+   glow and star lattice from where the header ends, so the two look like one
+   band with no visible line between them. */
+@utility brand-band-under-header {
+  --band-top: var(--header-height);
 }
 
 /* Page-wide basics. They sit in the "base" layer, so a Tailwind class on
@@ -221,6 +235,7 @@
     --text-3xl--line-height: 2.5rem;      /* 30 px text: 36 → 40 px */
     --text-4xl--line-height: 2.75rem;     /* 36 px text: 40 → 44 px */
     --text-5xl--line-height: 3.3rem;      /* 48 px text: 48 → 53 px */
+    --text-h1-mobile--line-height: 2.5rem; /* 28 px text: 36 → 40 px */
     --text-h1--line-height: 2.75rem;      /* 32 px text: 40 → 44 px */
     --text-display--line-height: 3.3rem;  /* 40 px text: 48 → 53 px */
     --leading-tight: 1.375;               /* 1.25 + 10% */

@@ -22,8 +22,7 @@
     "stepsDone": "{done} of {total} steps done",
     "finished": "Finished",
     "comingSoon": "Coming soon",
-    "lockedLabel": "Project {code}, coming soon",
-    "pictureComingSoon": "Picture coming soon"
+    "cardTitle": "{code} · {title}"
   },
   "Project": {
     "backToPathway": "All projects",

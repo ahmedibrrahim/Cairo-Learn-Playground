@@ -9,18 +9,15 @@ export default async function HomePage() {
 
   return (
     <main className="flex flex-1 flex-col">
-      {/* A light tint of the brand colour behind dark text keeps the text easy
-          to read (white text on #00A99D does not have enough contrast). */}
-      <section className="bg-brand/10 px-6 py-20 text-center sm:py-28">
-        <div className="mx-auto max-w-2xl">
-          <h1 className="text-4xl font-bold leading-tight text-brand-dark sm:text-5xl">
-            {t("title")}
-          </h1>
-          <div className="mx-auto mt-6 h-1.5 w-24 rounded-full bg-brand" />
-          <p className="mt-6 text-lg font-medium text-neutral-800 sm:text-xl">
-            {t("subtitle")}
-          </p>
-          <Link href="/learn/intro" className={buttonClasses({ size: "lg", className: "mt-10" })}>
+      {/* The hero sits on the Ink brand band and carries on the header's band
+          (brand kit section 6.1). Text on the band is white: the title fully,
+          the subtitle at 80%. The content lines up with the logo above it. */}
+      <section className="brand-band brand-band-under-header">
+        <div className="mx-auto max-w-page px-4 pb-14 pt-12 sm:px-6 sm:pb-24 sm:pt-20">
+          {/* Display size: 40 px, or 32 px on phones (brand kit section 4.2). */}
+          <h1 className="max-w-3xl text-h1 font-bold text-white sm:text-display">{t("title")}</h1>
+          <p className="mt-3 max-w-[60ch] text-lg text-white/80">{t("subtitle")}</p>
+          <Link href="/learn/intro" className={buttonClasses({ size: "lg", className: "mt-8" })}>
             {t("cta")}
           </Link>
         </div>
