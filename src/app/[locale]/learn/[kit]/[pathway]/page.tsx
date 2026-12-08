@@ -9,7 +9,7 @@ import { MissionTrail } from "@/components/missions/MissionTrail";
 import type { TrailMission, TrailZone } from "@/components/missions/trailTypes";
 import { MissionsProgress } from "@/components/trail/MissionsProgress";
 import { buttonClasses } from "@/components/ui/buttonClasses";
-import { kitHref, projectCode, projectHref } from "@/lib/content/lessonFlow";
+import { kitHref, missionStartHref, projectCode, projectHref } from "@/lib/content/lessonFlow";
 import {
   getKit,
   getLessonPage,
@@ -55,6 +55,8 @@ function toTrailMission(
   const hasImage = intro.image && listImages(loaded.ref).includes(intro.image);
   return {
     ...base,
+    // Written missions open on their story, if they have one.
+    href: missionStartHref(kitId, pathwayId, loaded.project),
     exists: true,
     title: intro.title,
     summary: intro.summary ?? "",

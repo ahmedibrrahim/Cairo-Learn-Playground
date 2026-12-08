@@ -1,12 +1,12 @@
 import type { ProjectConfig } from "./types";
 
 // The order of pages in a project, used for the Next/Back buttons:
-// intro -> step-1 ... step-N -> upgrade (if any) -> quiz
+// story (if any) -> intro -> step-1 ... step-N -> upgrade (if any) -> quiz
 
 export type FlowPage = {
-  /** "intro", "step-1", "upgrade" or "quiz" */
+  /** "story", "intro", "step-1", "upgrade" or "quiz" */
   id: string;
-  kind: "intro" | "step" | "upgrade" | "quiz";
+  kind: "story" | "intro" | "step" | "upgrade" | "quiz";
   href: string;
 };
 
@@ -34,6 +34,7 @@ export function projectHref(kitId: string, pathwayId: string, projectId: string)
 export function getFlow(kitId: string, pathwayId: string, project: ProjectConfig): FlowPage[] {
   const base = projectHref(kitId, pathwayId, project.id);
   return [
+    ...(project.hasStory ? [{ id: "story", kind: "story" as const, href: `${base}/story` }] : []),
     { id: "intro", kind: "intro", href: base },
     ...project.steps.map((step) => ({
       id: step,
@@ -45,6 +46,14 @@ export function getFlow(kitId: string, pathwayId: string, project: ProjectConfig
       : []),
     { id: "quiz", kind: "quiz", href: `${base}/quiz` },
   ];
+}
+
+/**
+ * Where a mission starts when a learner opens it from the trail: its story
+ * (the friend and their need) if it has one, otherwise its intro.
+ */
+export function missionStartHref(kitId: string, pathwayId: string, project: ProjectConfig) {
+  return getFlow(kitId, pathwayId, project)[0].href;
 }
 
 /** The pages just before and after `pageId`. */

@@ -1,4 +1,4 @@
-import { ArrowLeft, Plug } from "lucide-react";
+import { ArrowLeft, BookOpen, Plug } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -13,6 +13,7 @@ import { getFlow, pathwayHref, projectCode } from "@/lib/content/lessonFlow";
 import {
   getLessonPage,
   getProject,
+  getStory,
   listImages,
   listProjectParams,
 } from "@/lib/content/loadContent";
@@ -46,6 +47,8 @@ export default async function ProjectIntroPage({
   const { ref, project, kit } = loaded;
   const intro = getLessonPage(ref, locale, "intro");
   const flow = getFlow(kitId, pathwayId, project);
+  const story = project.hasStory ? getStory(ref, locale) : null;
+  const tStory = await getTranslations("Story");
 
   return (
     <main className="flex-1">
@@ -53,10 +56,20 @@ export default async function ProjectIntroPage({
         {/* "Back" is a secondary button (brand kit section 7.1), 44 px tall so
             it is easy to tap. The arrow is mirrored in Arabic, where "back"
             points right. */}
-        <Link href={pathwayHref(kitId, pathwayId)} className={buttonClasses({ variant: "secondary" })}>
-          <ArrowLeft className="size-5 rtl:-scale-x-100" />
-          {t("backToMissions")}
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href={pathwayHref(kitId, pathwayId)} className={buttonClasses({ variant: "secondary" })}>
+            <ArrowLeft className="size-5 rtl:-scale-x-100" />
+            {t("backToMissions")}
+          </Link>
+          {/* Back to the friend's story, for learners who skipped it or
+              want to read it again. */}
+          {story && flow[0].kind === "story" && (
+            <Link href={flow[0].href} className={buttonClasses({ variant: "ghost" })}>
+              <BookOpen className="size-5" />
+              {tStory("storyLink", { name: story.character.name })}
+            </Link>
+          )}
+        </div>
 
         {/* The project code, then the time and number of steps in muted text. */}
         <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-muted">

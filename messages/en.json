@@ -66,6 +66,21 @@
     "goToQuiz": "Go to the quiz",
     "review": "Mission finished! Review the steps"
   },
+  "Story": {
+    "storyOf": "{name}'s story",
+    "storyLink": "Read {name}'s story again",
+    "screenOf": "{number} of {total}",
+    "pictureSoon": "Picture coming soon",
+    "whatDoYouThink": "What do you think?",
+    "xpEarned": "+{xp} XP",
+    "skip": "Skip for now",
+    "back": "Back",
+    "next": "Next",
+    "yourMission": "Your mission",
+    "yourAnswer": "You said: {answer}",
+    "letsBuild": "Let's build!",
+    "seeAgain": "See the story again"
+  },
   "Lesson": {
     "testIt": "Test it",
     "tip": "Tip:",

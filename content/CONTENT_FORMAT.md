@@ -54,6 +54,7 @@ Every file in `en/` must have a matching file in `ar/`. The build (and later
 | `/en/learn` | "Choose your robot": one card per kit |
 | `/en/learn/cairo-robot-v1` | "Choose a theme": the current theme in a big card, then a list of the others |
 | `/en/learn/cairo-robot-v1/intro` | One theme's missions, as a trail |
+| `/en/learn/cairo-robot-v1/intro/e1-hello-robot/story` | The friend's story (`story.json`). Missions with a story open here from the trail |
 | `/en/learn/cairo-robot-v1/intro/e1-hello-robot` | A mission's start page (`intro.md`) |
 | `.../e1-hello-robot/step-1`, `/upgrade`, `/quiz` | Steps, the Upgrade challenge, the quiz |
 

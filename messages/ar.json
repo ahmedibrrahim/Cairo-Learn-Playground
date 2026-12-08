@@ -66,6 +66,21 @@
     "goToQuiz": "انتقل إلى الاختبار",
     "review": "أنهيت المهمة! راجع الخطوات"
   },
+  "Story": {
+    "storyOf": "قصة {name}",
+    "storyLink": "اقرأ قصة {name} من جديد",
+    "screenOf": "{number} من {total}",
+    "pictureSoon": "الصورة قريبًا",
+    "whatDoYouThink": "ما رأيك؟",
+    "xpEarned": "{xp} نقطة خبرة",
+    "skip": "تخطَّ الآن",
+    "back": "رجوع",
+    "next": "التالي",
+    "yourMission": "مهمتك",
+    "yourAnswer": "قلت: {answer}",
+    "letsBuild": "هيا نبني!",
+    "seeAgain": "شاهد القصة من جديد"
+  },
   "Lesson": {
     "testIt": "جرّب",
     "tip": "نصيحة:",
