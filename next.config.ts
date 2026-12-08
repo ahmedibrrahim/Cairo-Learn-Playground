@@ -9,6 +9,18 @@ const nextConfig: NextConfig = {
     "/content-files/[...path]": ["./content/**/images/**"],
   },
   partialPrefetching: true,
+  // Lesson addresses used to start with the pathway (/en/learn/intro/...).
+  // They now start with the kit (/en/learn/cairo-robot-v1/...). This sends
+  // old links, such as bookmarks, to the new address.
+  async redirects() {
+    return [
+      {
+        source: "/:locale(en|ar)/learn/intro/:path*",
+        destination: "/:locale/learn/cairo-robot-v1/:path*",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

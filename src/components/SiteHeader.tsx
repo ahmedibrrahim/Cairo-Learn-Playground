@@ -35,7 +35,7 @@ export async function SiteHeader() {
           </span>
         </Link>
         <nav className="flex shrink-0 items-center gap-1 sm:gap-2">
-          <NavLink href="/learn/intro" section="/learn">
+          <NavLink href="/learn" section="/learn">
             {t("learn")}
           </NavLink>
           <LanguageSwitcher />

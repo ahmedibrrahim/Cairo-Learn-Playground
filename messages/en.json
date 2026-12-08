@@ -16,23 +16,38 @@
     "label": "Switch to Arabic",
     "switchTo": "العربية"
   },
-  "Pathway": {
-    "eyebrow": "Learning pathway · ages {ages}",
+  "KitSelect": {
+    "title": "Choose your robot",
+    "subtitle": "Pick the robot you're building with. Each robot has its own missions.",
+    "missionsCount": "{count, plural, one {# mission} other {# missions}}",
+    "missionsDone": "{done} of {total} missions done",
+    "choose": "Choose",
+    "newRobot": "New robot",
+    "comingSoon": "Coming soon"
+  },
+  "MissionMap": {
+    "title": "Your missions",
+    "backToRobots": "All robots",
+    "zoneDone": "{done} of {total} done",
+    "next": "Your next mission",
+    "locked": "Locked",
+    "unlockHint": "Finish {code} to unlock it.",
+    "comingSoon": "Coming soon",
     "minutes": "{minutes} min",
     "stepsDone": "{done} of {total} steps done",
+    "quizNext": "Next: the quiz",
     "finished": "Finished",
-    "comingSoon": "Coming soon",
     "cardTitle": "{code} · {title}"
   },
   "Project": {
-    "backToPathway": "All projects",
+    "backToMissions": "All missions",
     "meta": "{minutes} minutes · {steps} steps",
     "modulesTitle": "Plug in",
     "moduleOnPort": "{name} → Port {port}",
     "start": "Start",
     "continueAt": "Continue at step {number}",
     "goToQuiz": "Go to the quiz",
-    "review": "Project finished! Review the steps"
+    "review": "Mission finished! Review the steps"
   },
   "Lesson": {
     "testIt": "Test it",
@@ -53,7 +68,7 @@
     "greatJob": "Great job!",
     "back": "Back",
     "next": "Next",
-    "toIntro": "Project start",
+    "toIntro": "Mission start",
     "toUpgrade": "Upgrade challenge",
     "toQuiz": "Go to the quiz",
     "skipToQuiz": "To the quiz"
@@ -77,10 +92,10 @@
     "notQuite": "Not quite.",
     "score": "You got {score} of {total} right.",
     "passedTitle": "You passed!",
-    "passedText": "Amazing work. You finished this project's quiz. Go back to all projects to see what's next.",
+    "passedText": "Amazing work. You finished this mission. Go back to your missions to see what's next.",
     "failedTitle": "Almost there!",
     "failedText": "You need {passMark} right answers to pass. Read the explanations and try again.",
     "tryAgain": "Try again",
-    "backToPathway": "Back to all projects"
+    "backToMissions": "Back to my missions"
   }
 }

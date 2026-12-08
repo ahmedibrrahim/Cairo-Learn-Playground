@@ -2,8 +2,62 @@ import fs from "node:fs";
 import path from "node:path";
 import { routing } from "@/i18n/routing";
 import { parseFrontMatter } from "./frontMatter";
-import { readJson, relative } from "./paths";
-import type { ProjectConfig, Quiz } from "./types";
+import { kitDir, listFolders, pathwayDir, readJson, relative } from "./paths";
+import type { KitConfig, PathwayConfig, ProjectConfig, Quiz } from "./types";
+
+// Checks kit.json. Like validateProject below, any problem throws an error
+// and stops `npm run build`.
+export function validateKit(kitId: string, kit: KitConfig): void {
+  const problems: string[] = [];
+
+  // 1. The kit's name and tagline exist in every language (they are shown
+  //    on the "Choose your robot" screen).
+  for (const locale of routing.locales) {
+    if (!kit.name?.[locale]) problems.push(`"name" has no ${locale} text`);
+    if (!kit.tagline?.[locale]) problems.push(`"tagline" has no ${locale} text`);
+  }
+
+  // 2. "pathways" lists exactly the folders in pathways/, so a new pathway is
+  //    never forgotten (and never listed without its folder).
+  const listed = kit.pathways ?? [];
+  const folders = listFolders(path.join(kitDir(kitId), "pathways"));
+  for (const id of listed) {
+    if (!folders.includes(id)) problems.push(`"pathways" lists "${id}", but pathways/${id}/ is missing`);
+  }
+  for (const id of folders) {
+    if (!listed.includes(id)) problems.push(`pathways/${id}/ exists, but "pathways" doesn't list it`);
+  }
+
+  // 3. Each pathway.json says it belongs to this kit, under its own folder name.
+  for (const id of listed.filter((id) => folders.includes(id))) {
+    const pathway = readJson<PathwayConfig>(path.join(pathwayDir(kitId, id), "pathway.json"));
+    if (pathway.id !== id) problems.push(`pathways/${id}/pathway.json has "id": "${pathway.id}"`);
+    if (pathway.kit !== kitId) problems.push(`pathways/${id}/pathway.json has "kit": "${pathway.kit}"`);
+  }
+
+  if (problems.length > 0) {
+    throw new Error(
+      `Content error in ${relative(path.join(kitDir(kitId), "kit.json"))}:\n- ${problems.join("\n- ")}`,
+    );
+  }
+}
+
+// Saved progress is stored by project id alone (see localProgress.ts), so two
+// projects with the same id would share progress. This stops the build if
+// any project id is used twice, in any kit or pathway.
+export function validateUniqueProjectIds(entries: { kitId: string; pathwayId: string; projectId: string }[]): void {
+  const seen = new Map<string, string>();
+  const problems: string[] = [];
+  for (const { kitId, pathwayId, projectId } of entries) {
+    const where = `kits/${kitId}/pathways/${pathwayId}`;
+    const earlier = seen.get(projectId);
+    if (earlier) problems.push(`"${projectId}" is used in both ${earlier} and ${where}`);
+    else seen.set(projectId, where);
+  }
+  if (problems.length > 0) {
+    throw new Error(`Content error: every project id must be unique.\n- ${problems.join("\n- ")}`);
+  }
+}
 
 // Checks a project folder before it is shown. Any problem throws an error,
 // which makes `npm run build` fail, so broken or half-translated lessons

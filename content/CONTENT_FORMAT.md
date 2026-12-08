@@ -3,6 +3,11 @@
 This file explains how lesson content is organised, so the platform can render it.
 All lesson content lives in `content/`. Learners never see this file.
 
+**Words:** in these files a kit's lessons are called **projects**. Learners see things
+differently, like in a game: they first **choose a robot** (a kit), then pick one of its
+**missions** (projects). The interface text says "robot" and "mission"; folder and field
+names keep "kit" and "project".
+
 ## Folder layout
 
 ```
@@ -10,7 +15,7 @@ content/
   CONTENT_FORMAT.md                     <- this file
   kits/
     cairo-robot-v1/
-      kit.json                          <- the kit: name, board, ports, modules
+      kit.json                          <- the kit: name, tagline, pathway order, board, ports, modules
       pathways/
         intro/
           pathway.json                  <- the pathway: title, categories, project order, badges
@@ -29,11 +34,51 @@ content/
 Every file in `en/` must have a matching file in `ar/`. The build (and later
 `npm run content:sync`) must fail if one is missing.
 
+## Web addresses
+
+| Address | Page |
+| --- | --- |
+| `/en/learn` | "Choose your robot": one card per kit |
+| `/en/learn/cairo-robot-v1` | The kit's missions, as a trail |
+| `/en/learn/cairo-robot-v1/e1-hello-robot` | A mission's start page (`intro.md`) |
+| `.../e1-hello-robot/step-1`, `/upgrade`, `/quiz` | Steps, the Upgrade challenge, the quiz |
+
+Arabic pages are the same with `/ar` at the start.
+
+## Mission order and unlocking
+
+- The order of a kit's missions comes from the files: the pathways in the order
+  `kit.json` lists them, then each pathway's categories and projects in the order
+  `pathway.json` lists them.
+- The first mission is always open. Each next mission opens when the one before it is
+  **finished**: every step marked "I did it!" and its quiz passed. The Upgrade challenge
+  is an optional bonus.
+- Projects listed in `pathway.json` without a folder yet show as "Coming soon".
+- Every project id must be unique across **all** kits, because saved progress uses the
+  id alone. The build fails if an id is used twice.
+
+## kit.json
+
+| Field | Meaning |
+| --- | --- |
+| `id` | The kit id, same as the folder name, e.g. `cairo-robot-v1`. It appears in web addresses |
+| `name` | The kit's name in every language, shown on its card and missions page |
+| `tagline` | One short line about the kit in every language, shown on its card |
+| `pathways` | The kit's pathway folders, in the order learners meet them |
+| `playgroundUrl` | The playground shown beside each step |
+| `playgroundBoard` | The board name to pick in the playground |
+| `ports` | The kit's module ports |
+| `builtIn` | Parts built into the kit, with names in every language |
+| `modules` | Modules that plug into ports, with names in every language |
+
+The build fails if `name` or `tagline` is missing a language, or if `pathways` doesn't
+list exactly the folders in `pathways/`.
+
 ## project.json
 
 | Field | Meaning |
 | --- | --- |
-| `id` | Unique project id, same as the folder name, e.g. `e1-hello-robot` |
+| `id` | Project id, same as the folder name, e.g. `e1-hello-robot`. Unique across all kits |
 | `order` | Position in the pathway (1, 2, 3 ...) |
 | `category` | `explore`, `design` or `invent` |
 | `minutes` | Estimated time to finish |
@@ -44,7 +89,7 @@ Every file in `en/` must have a matching file in `ar/`. The build (and later
 | `hasUpgrade` | `true` if `upgrade.md` exists |
 | `rewards` | XP and diamonds for steps, quiz and upgrade (moved to the database later) |
 | `badgesOnComplete` | Badge ids awarded when the project is finished |
-| `unlocks` | The project id that opens when this one is finished |
+| `unlocks` | The project id that opens when this one is finished. Keep it matching the order in `pathway.json`: the site unlocks missions in that order (see "Mission order and unlocking") |
 
 ## Markdown files (intro, steps, upgrade)
 
@@ -55,7 +100,7 @@ Front matter fields:
 | Field | Used in | Meaning |
 | --- | --- | --- |
 | `title` | all | Title shown at the top |
-| `summary` | intro | One-line description for project cards |
+| `summary` | intro | One-line description for the mission's card |
 | `image` | all, optional | Main picture for the page or step (file in `images/`) |
 | `starter` | step, optional | A `.cairo` file in `starters/`; show a "Download program" button |
 

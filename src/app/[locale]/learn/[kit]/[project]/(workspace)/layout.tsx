@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { WorkspaceShell } from "@/components/lesson/WorkspaceShell";
-import { getKit, getProject } from "@/lib/content/loadContent";
+import { getProject } from "@/lib/content/loadContent";
 
 // Shared by the step pages and the Upgrade page. Because a layout stays on
 // screen while you move between its pages, the playground iframe inside it
@@ -8,11 +8,10 @@ import { getKit, getProject } from "@/lib/content/loadContent";
 export default async function WorkspaceLayout({
   children,
   params,
-}: LayoutProps<"/[locale]/learn/[pathway]/[project]">) {
-  const { pathway, project } = await params;
-  const loaded = getProject(pathway, project);
+}: LayoutProps<"/[locale]/learn/[kit]/[project]">) {
+  const { kit, project } = await params;
+  const loaded = getProject(kit, project);
   if (!loaded) notFound();
 
-  const kit = getKit(loaded.ref.kitId);
-  return <WorkspaceShell playgroundUrl={kit.playgroundUrl}>{children}</WorkspaceShell>;
+  return <WorkspaceShell playgroundUrl={loaded.kit.playgroundUrl}>{children}</WorkspaceShell>;
 }

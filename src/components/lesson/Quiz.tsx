@@ -14,7 +14,7 @@ type Props = {
   questions: QuizQuestion[];
   /** Correct answers needed to pass. */
   passMark: number;
-  /** Where the "finish" button goes (the pathway page). */
+  /** Where the "finish" button goes (the kit's missions page). */
   finishHref: string;
 };
 
@@ -97,7 +97,7 @@ export function Quiz({ projectId, questions, passMark, finishHref }: Props) {
             href={finishHref}
             className={buttonClasses({ variant: passed ? "action" : "secondary", size: "lg" })}
           >
-            {t("backToPathway")}
+            {t("backToMissions")}
           </Link>
         </div>
       </div>
