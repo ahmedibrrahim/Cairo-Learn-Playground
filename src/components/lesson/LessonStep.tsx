@@ -1,4 +1,4 @@
-import { Gem } from "lucide-react";
+import { Star } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Chip } from "@/components/ui/Chip";
 import type { Locale } from "@/i18n/routing";
@@ -12,6 +12,7 @@ import {
 import { splitStep } from "@/lib/content/splitStep";
 import type { ProjectConfig } from "@/lib/content/types";
 import { imageBaseUrl } from "@/lib/content/urls";
+import { XP } from "@/lib/rewards/rules";
 import { DownloadStarterButton } from "./DownloadStarterButton";
 import { IDidItButton } from "./IDidItButton";
 import { Markdown } from "./Markdown";
@@ -70,11 +71,11 @@ export async function LessonStep({ projectRef, project, locale, pageId }: Props)
     // a wide screen, e.g. on a tablet.
     <article className="mx-auto max-w-[68ch] px-4 py-6 text-lg sm:px-6 lg:px-8">
       {isUpgrade ? (
-        // The Upgrade challenge earns diamonds, so its chip uses the diamond
-        // colour with a gem icon (section 3.4).
+        // The Upgrade is a bonus: it earns XP, so its chip uses the XP colour
+        // with a star (brand kit section 3.4).
         <p>
-          <Chip tone="diamond" icon={<Gem />}>
-            {t("optionalChallenge")}
+          <Chip tone="xp" icon={<Star />}>
+            {t("bonusChallenge", { xp: XP.upgradeDone })}
           </Chip>
         </p>
       ) : (

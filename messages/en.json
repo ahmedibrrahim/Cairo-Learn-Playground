@@ -77,7 +77,7 @@
     "progressLabel": "Steps",
     "dot": "Step {number}",
     "dotDone": "Step {number}, done",
-    "optionalChallenge": "Optional challenge",
+    "bonusChallenge": "Bonus challenge · +{xp} XP",
     "downloadProgram": "Download program",
     "downloadHelp": "Open it in the playground with Load Cairo Code file:",
     "iDidIt": "I did it!",
