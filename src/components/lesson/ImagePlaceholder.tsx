@@ -13,7 +13,7 @@ export function ImagePlaceholder({ alt, label }: { alt: string; label: string })
         <circle cx="9" cy="10" r="2" />
         <path d="m21 16-5-5-9 9" />
       </svg>
-      <span className="text-sm font-bold uppercase tracking-wide text-neutral-500">{label}</span>
+      <span className="text-sm font-bold uppercase text-neutral-500">{label}</span>
       <span className="max-w-md">{alt}</span>
     </span>
   );

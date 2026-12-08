@@ -7,7 +7,7 @@ export function TestItBox({ label, children }: { label: string; children: ReactN
       aria-label={label}
       className="mt-8 rounded-2xl border-s-8 border-brand bg-brand/10 p-5 [&_p]:my-1"
     >
-      <h2 className="flex items-center gap-2 text-lg font-extrabold text-brand-dark">
+      <h2 className="flex items-center gap-2 text-lg font-bold text-brand-dark">
         <span aria-hidden="true">✅</span>
         {label}
       </h2>

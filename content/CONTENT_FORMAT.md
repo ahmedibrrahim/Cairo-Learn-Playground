@@ -74,6 +74,10 @@ Writing conventions the renderer must support:
 - **Tip**: a paragraph starting with `**Tip:**` or `**نصيحة:**` can be shown as a small tip box.
 - Images of block programs are screenshots from the playground in English. Show them
   left-to-right on both language pages. Never mirror pictures of the robot.
+- **Arabic wording**: in lesson text, titles, quizzes and picture descriptions alike:
+  - write "Cairo Robot" as **روبوت كايرو** (not "روبوت القاهرة");
+  - write "your robot" as **الروبوت الخاص بك** (not "روبوتك"),
+    e.g. "وصّل الروبوت الخاص بك بمنصة البرمجة".
 
 ## quiz.json
 

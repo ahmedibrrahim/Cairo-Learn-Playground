@@ -66,7 +66,7 @@ export function Quiz({ projectId, questions, passMark, finishHref }: Props) {
         <p aria-hidden="true" className="text-6xl motion-safe:animate-pop">
           {passed ? "🎉" : "💪"}
         </p>
-        <h2 className="mt-4 text-3xl font-extrabold text-brand-dark">
+        <h2 className="mt-4 text-3xl font-bold text-brand-dark">
           {passed ? t("passedTitle") : t("failedTitle")}
         </h2>
         <p className="mt-2 text-xl">{t("score", { score, total: questions.length })}</p>
@@ -110,7 +110,7 @@ export function Quiz({ projectId, questions, passMark, finishHref }: Props) {
         {t("questionOf", { number: index + 1, total: questions.length })}
       </p>
       <fieldset className="mt-2" disabled={checked}>
-        <legend className="text-2xl font-extrabold text-neutral-900">{question.prompt}</legend>
+        <legend className="font-display text-2xl font-bold text-neutral-900">{question.prompt}</legend>
         <div className="mt-5 space-y-3">
           {question.options.map((option) => {
             const chosen = selected === option.id;
@@ -153,7 +153,7 @@ export function Quiz({ projectId, questions, passMark, finishHref }: Props) {
           aria-live="polite"
           className={`mt-6 rounded-2xl p-5 ${isCorrect ? "bg-green-50 ring-1 ring-green-300" : "bg-amber-50 ring-1 ring-amber-300"}`}
         >
-          <p className="text-lg font-extrabold">{isCorrect ? t("correct") : t("notQuite")}</p>
+          <p className="text-lg font-bold">{isCorrect ? t("correct") : t("notQuite")}</p>
           <p className="mt-1">{question.explanation}</p>
         </div>
       )}
