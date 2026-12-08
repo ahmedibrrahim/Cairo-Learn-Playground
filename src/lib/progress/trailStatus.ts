@@ -1,8 +1,8 @@
 import { isProjectFinished, type ProjectProgress } from "./localProgress";
 
-// Works out where a learner is on the two trails:
-// - the theme trail (a kit's themes, which learners finish one by one),
-// - the mission trail (one theme's missions).
+// Works out where a learner is:
+// - on the "Choose a theme" screen (a kit's themes, which learners finish one by one),
+// - on the mission trail (one theme's missions).
 //
 // The rules:
 // - Themes unlock in order. The first theme is always open. Each next theme

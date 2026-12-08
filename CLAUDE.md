@@ -43,7 +43,7 @@ Ahmed, the project owner, is **not a programmer/developer**. Always:
 ```
 src/app/[locale]/        pages for /en and /ar
     learn/                       "Choose your robot" (one card per kit)
-    learn/[kit]/                 "Choose a theme": the kit's pathways, as a trail
+    learn/[kit]/                 "Choose a theme": current theme in a spotlight + a list
     learn/[kit]/[pathway]/       one theme's missions, as a trail that unlocks in order
     learn/[kit]/[pathway]/[project]/...   a mission: intro, steps, upgrade, quiz
 src/components/          React components (kits/, themes/, missions/, trail/, lesson/, ui/)

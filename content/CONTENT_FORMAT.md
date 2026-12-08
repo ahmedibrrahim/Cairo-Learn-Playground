@@ -46,7 +46,7 @@ Every file in `en/` must have a matching file in `ar/`. The build (and later
 | Address | Page |
 | --- | --- |
 | `/en/learn` | "Choose your robot": one card per kit |
-| `/en/learn/cairo-robot-v1` | "Choose a theme": the kit's pathways, as a trail |
+| `/en/learn/cairo-robot-v1` | "Choose a theme": the current theme in a big card, then a list of the others |
 | `/en/learn/cairo-robot-v1/intro` | One theme's missions, as a trail |
 | `/en/learn/cairo-robot-v1/intro/e1-hello-robot` | A mission's start page (`intro.md`) |
 | `.../e1-hello-robot/step-1`, `/upgrade`, `/quiz` | Steps, the Upgrade challenge, the quiz |
@@ -61,8 +61,8 @@ pathway it belongs to; any other pathway shows "not found".
 - Theme 1 is always open. Each next theme opens when **every** mission in the theme
   before it is finished. While a theme still has "Coming soon" missions, it can't be
   finished, so the theme after it stays locked.
-- After the real themes, the "Choose a theme" screen shows 2 "New theme · Coming soon"
-  cards (set in `src/app/[locale]/learn/[kit]/page.tsx`).
+- After the real themes, the "Choose a theme" list shows 2 "New theme · Coming soon"
+  rows (set in `src/app/[locale]/learn/[kit]/page.tsx`).
 
 **Missions (projects), inside one theme:**
 - Missions come in the order the theme's `pathway.json` lists its categories and
