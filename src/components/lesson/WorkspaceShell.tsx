@@ -36,16 +36,18 @@ export function WorkspaceShell({ playgroundUrl, children }: Props) {
     stepPanel.current?.scrollTo({ top: 0 });
   }, [pathname]);
 
+  // The active tab is Teal 700 with a 3 px teal line under it (brand kit
+  // section 7.3); the other tab is muted and turns teal on hover.
   const tabClass = (active: boolean) =>
     [
-      "flex-1 min-h-12 border-b-4 font-bold",
-      active ? "border-brand-dark text-brand-dark" : "border-transparent text-neutral-600",
+      "min-h-12 flex-1 border-b-3 font-semibold transition-colors",
+      active ? "border-brand-700 text-brand-700" : "border-transparent text-muted hover:text-brand-700",
     ].join(" ");
 
   return (
     <div className="flex h-[calc(100dvh-var(--header-height))] flex-col lg:flex-row">
       {/* Tabs: small screens only. */}
-      <div role="tablist" aria-label={t("tabsLabel")} className="flex border-b border-neutral-200 bg-white lg:hidden">
+      <div role="tablist" aria-label={t("tabsLabel")} className="flex border-b border-line bg-surface lg:hidden">
         <button
           type="button"
           role="tab"
@@ -70,13 +72,15 @@ export function WorkspaceShell({ playgroundUrl, children }: Props) {
         </button>
       </div>
 
-      {/* The step. On large screens it is the "start" column (left in English, right in Arabic). */}
+      {/* The step. On large screens it is the "start" column (left in English, right in Arabic).
+          It is a white panel (bg-surface), so the light teal boxes in the
+          lesson stand out clearly. */}
       <div
         ref={stepPanel}
         id="panel-step"
         role="tabpanel"
         aria-labelledby="tab-step"
-        className={`${tab === "step" ? "block" : "hidden"} min-h-0 flex-1 overflow-y-auto lg:block lg:max-w-xl lg:flex-none lg:basis-[42%] lg:border-e lg:border-neutral-200 xl:max-w-2xl`}
+        className={`${tab === "step" ? "block" : "hidden"} min-h-0 flex-1 overflow-y-auto bg-surface lg:block lg:max-w-xl lg:flex-none lg:basis-[42%] lg:border-e lg:border-line xl:max-w-2xl`}
       >
         {children}
       </div>
@@ -93,11 +97,16 @@ export function WorkspaceShell({ playgroundUrl, children }: Props) {
           title={t("playgroundTitle")}
           // Lets the playground talk to the Cairo Code Agent on this computer.
           allow="local-network-access; local-network; loopback-network"
-          className="min-h-0 w-full flex-1 border-0 bg-white"
+          className="min-h-0 w-full flex-1 border-0 bg-surface"
         />
-        <p className="border-t border-neutral-200 bg-neutral-50 px-4 py-2 text-sm text-neutral-700">
+        <p className="border-t border-line bg-mist px-4 py-2 text-sm text-muted">
           {t("trouble")}{" "}
-          <a href={playgroundUrl} target="_blank" rel="noreferrer" className="font-bold text-brand-dark underline">
+          <a
+            href={playgroundUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800"
+          >
             {t("openInNewTab")}
           </a>
         </p>

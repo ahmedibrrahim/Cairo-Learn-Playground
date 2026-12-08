@@ -10,7 +10,7 @@ type NavLink = { href: string; label: string } | null;
 // readers automatically, so only the button's words are read out.
 export function StepNav({ previous, next }: { previous: NavLink; next: NavLink }) {
   return (
-    <nav className="mt-10 flex items-center justify-between gap-4 border-t border-neutral-200 pt-6">
+    <nav className="mt-10 flex items-center justify-between gap-4 border-t border-line pt-6">
       {previous ? (
         <Link href={previous.href} className={buttonClasses({ variant: "secondary" })}>
           <ArrowLeft className="size-5 rtl:-scale-x-100" />

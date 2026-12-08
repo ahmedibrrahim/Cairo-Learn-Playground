@@ -1,4 +1,6 @@
+import { Gem } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { Chip } from "@/components/ui/Chip";
 import type { Locale } from "@/i18n/routing";
 import { getFlow, getNeighbours, type FlowPage } from "@/lib/content/lessonFlow";
 import {
@@ -63,21 +65,29 @@ export async function LessonStep({ projectRef, project, locale, pageId }: Props)
   };
 
   return (
-    <article className="px-6 py-6 text-lg text-neutral-900 lg:px-8">
+    // Lesson text is 18 px (brand kit section 4.2). max-w-[68ch] keeps lines
+    // short enough to read comfortably (about 70 letters) when the step fills
+    // a wide screen, e.g. on a tablet.
+    <article className="mx-auto max-w-[68ch] px-4 py-6 text-lg sm:px-6 lg:px-8">
       {isUpgrade ? (
-        <p className="inline-flex rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-900">
-          {t("optionalChallenge")}
+        // The Upgrade challenge earns diamonds, so its chip uses the diamond
+        // colour with a gem icon (section 3.4).
+        <p>
+          <Chip tone="diamond" icon={<Gem />}>
+            {t("optionalChallenge")}
+          </Chip>
         </p>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="font-bold text-neutral-600">
+          <p className="text-base font-semibold text-muted">
             {t("stepOf", { number: stepNumber, total: steps.length })}
           </p>
           <StepProgressDots projectId={project.id} steps={steps} currentId={pageId} />
         </div>
       )}
 
-      <h1 className="mt-3 text-3xl font-bold text-neutral-900">{page.title}</h1>
+      {/* Lesson step titles use the H2 size, 24 px (section 4.2). */}
+      <h1 className="mt-3 text-2xl font-bold">{page.title}</h1>
 
       {page.starter && (
         <DownloadStarterButton fileName={page.starter} content={getStarter(projectRef, page.starter)} />
