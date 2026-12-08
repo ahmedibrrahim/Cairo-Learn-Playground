@@ -1,5 +1,6 @@
-// The shapes of data the missions page (a server component) prepares from
-// the content files and hands to the mission trail (which runs in the browser).
+// The shapes of data a theme's missions page (a server component) prepares
+// from the content files and hands to the mission trail (which runs in the
+// browser).
 
 /** One mission (project) on the trail. */
 export type TrailMission = {
@@ -20,13 +21,8 @@ export type TrailMission = {
 
 /** One stretch of the trail: a category such as Explore, Design or Invent. */
 export type TrailZone = {
-  /** Unique key, e.g. "intro-explore". */
+  /** Unique key, e.g. "explore". */
   key: string;
-  /**
-   * The pathway's title, set on the first zone of each pathway only when
-   * the kit has more than one pathway. Otherwise null.
-   */
-  pathwayTitle: string | null;
   title: string;
   missions: TrailMission[];
 };

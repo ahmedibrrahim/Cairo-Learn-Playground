@@ -26,8 +26,9 @@ import { validateKit, validateProject, validateUniqueProjectIds } from "./valida
 // They run on the server only (they use the file system), mostly while the
 // site is being built. `cache` makes sure each file is read once per render.
 //
-// Words: in the code and content a kit's lessons are "projects". Learners
-// see a project as a "mission" and a kit as a "robot".
+// Words: in the code and content a kit has "pathways", and a pathway has
+// "projects". Learners see these like a game: a kit is a "robot", a pathway
+// is a "theme" and a project is a "mission".
 
 /** Identifies one project: which kit, pathway and project folder. */
 export type ProjectRef = { kitId: string; pathwayId: string; projectId: string };
@@ -73,6 +74,14 @@ export const getKitPathways = cache((kitId: string): PathwayConfig[] => {
   );
 });
 
+/**
+ * One pathway (theme) of a kit. Returns null if the kit doesn't list it (for
+ * example, a mistyped web address), so the page can show "not found".
+ */
+export const getPathway = cache((kitId: string, pathwayId: string): PathwayConfig | null => {
+  return getKitPathways(kitId).find((pathway) => pathway.id === pathwayId) ?? null;
+});
+
 /** True when the project's folder exists (written projects; others are "Coming soon"). */
 export function projectExists(kitId: string, pathwayId: string, projectId: string) {
   return fs.existsSync(path.join(projectDir(kitId, pathwayId, projectId), "project.json"));
@@ -96,21 +105,40 @@ export const listKitProjects = cache((kitId: string): KitProject[] =>
   ),
 );
 
+/** The projects of one pathway (theme), in mission order. */
+export const listPathwayProjects = cache((kitId: string, pathwayId: string): KitProject[] =>
+  listKitProjects(kitId).filter((p) => p.pathwayId === pathwayId),
+);
+
 /**
- * Reads and checks a kit's project.json. Returns null if the kit or the
- * project doesn't exist, so the page can show "not found".
+ * Reads and checks a project's project.json. Returns null if the kit, the
+ * pathway or the project doesn't exist, or if the project isn't part of that
+ * pathway, so the page can show "not found".
  */
-export const getProject = cache((kitId: string, projectId: string) => {
+export const getProject = cache((kitId: string, pathwayId: string, projectId: string) => {
   const kit = getKit(kitId);
-  const entry = listKitProjects(kitId).find((p) => p.projectId === projectId);
+  const entry = listPathwayProjects(kitId, pathwayId).find((p) => p.projectId === projectId);
   if (!kit || !entry?.exists) return null;
 
-  const dir = projectDir(kitId, entry.pathwayId, projectId);
+  const dir = projectDir(kitId, pathwayId, projectId);
   const project = readJson<ProjectConfig>(path.join(dir, "project.json"));
   validateProject(dir, project); // throws (and fails the build) on problems
-  const ref: ProjectRef = { kitId, pathwayId: entry.pathwayId, projectId };
+  const ref: ProjectRef = { kitId, pathwayId, projectId };
   return { ref, project, kit };
 });
+
+/**
+ * A pathway's projects in order, with their step ids, e.g.
+ * [{ projectId: "e1-hello-robot", exists: true, stepIds: ["step-1", ...] }].
+ * The trails use this to work out progress and what is unlocked.
+ */
+export const listPathwayProjectSteps = cache((kitId: string, pathwayId: string) =>
+  listPathwayProjects(kitId, pathwayId).map(({ projectId, exists }) => ({
+    projectId,
+    exists,
+    stepIds: exists ? (getProject(kitId, pathwayId, projectId)?.project.steps ?? []) : [],
+  })),
+);
 
 /** Reads one Markdown page: "intro", a step such as "step-1", or "upgrade". */
 export const getLessonPage = cache(
@@ -174,9 +202,23 @@ export const listAllProjectRefs = cache((): ProjectRef[] => {
 
 /**
  * Every written project as page parameters, e.g.
- * [{ kit: "cairo-robot-v1", project: "e1-hello-robot" }].
+ * [{ kit: "cairo-robot-v1", pathway: "intro", project: "e1-hello-robot" }].
  * Used by generateStaticParams to build each project's pages ahead of time.
  */
-export function listProjectParams(): { kit: string; project: string }[] {
-  return listAllProjectRefs().map(({ kitId, projectId }) => ({ kit: kitId, project: projectId }));
+export function listProjectParams(): { kit: string; pathway: string; project: string }[] {
+  return listAllProjectRefs().map(({ kitId, pathwayId, projectId }) => ({
+    kit: kitId,
+    pathway: pathwayId,
+    project: projectId,
+  }));
+}
+
+/**
+ * Every pathway (theme) of every kit as page parameters, e.g.
+ * [{ kit: "cairo-robot-v1", pathway: "intro" }].
+ */
+export function listPathwayParams(): { kit: string; pathway: string }[] {
+  return listKits().flatMap((kitId) =>
+    getKitPathways(kitId).map((pathway) => ({ kit: kitId, pathway: pathway.id })),
+  );
 }

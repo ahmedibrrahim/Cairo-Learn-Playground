@@ -3,10 +3,17 @@
 This file explains how lesson content is organised, so the platform can render it.
 All lesson content lives in `content/`. Learners never see this file.
 
-**Words:** in these files a kit's lessons are called **projects**. Learners see things
-differently, like in a game: they first **choose a robot** (a kit), then pick one of its
-**missions** (projects). The interface text says "robot" and "mission"; folder and field
-names keep "kit" and "project".
+**Words:** learners see things like in a game, so the interface uses different words
+from the files. Folder and field names keep the left-hand words.
+
+| In these files | What learners see | Example |
+| --- | --- | --- |
+| kit | **robot** | `cairo-robot-v1`, "Cairo Robot Kit" |
+| pathway | **theme** | `intro`, "Intro to Cairo Robot Kit" (Theme 1) |
+| project | **mission** | `e1-hello-robot`, "Hello, Robot!" |
+
+Learners first **choose a robot**, then **choose a theme**, then solve the theme's
+**missions** one by one. Finishing a theme opens the next one.
 
 ## Folder layout
 
@@ -39,32 +46,69 @@ Every file in `en/` must have a matching file in `ar/`. The build (and later
 | Address | Page |
 | --- | --- |
 | `/en/learn` | "Choose your robot": one card per kit |
-| `/en/learn/cairo-robot-v1` | The kit's missions, as a trail |
-| `/en/learn/cairo-robot-v1/e1-hello-robot` | A mission's start page (`intro.md`) |
+| `/en/learn/cairo-robot-v1` | "Choose a theme": the kit's pathways, as a trail |
+| `/en/learn/cairo-robot-v1/intro` | One theme's missions, as a trail |
+| `/en/learn/cairo-robot-v1/intro/e1-hello-robot` | A mission's start page (`intro.md`) |
 | `.../e1-hello-robot/step-1`, `/upgrade`, `/quiz` | Steps, the Upgrade challenge, the quiz |
 
-Arabic pages are the same with `/ar` at the start.
+Arabic pages are the same with `/ar` at the start. A mission's address must use the
+pathway it belongs to; any other pathway shows "not found".
 
-## Mission order and unlocking
+## Order and unlocking
 
-- The order of a kit's missions comes from the files: the pathways in the order
-  `kit.json` lists them, then each pathway's categories and projects in the order
-  `pathway.json` lists them.
-- The first mission is always open. Each next mission opens when the one before it is
-  **finished**: every step marked "I did it!" and its quiz passed. The Upgrade challenge
-  is an optional bonus.
+**Themes (pathways):**
+- Themes come in the order `kit.json` → `pathways` lists them: the first is Theme 1.
+- Theme 1 is always open. Each next theme opens when **every** mission in the theme
+  before it is finished. While a theme still has "Coming soon" missions, it can't be
+  finished, so the theme after it stays locked.
+- After the real themes, the "Choose a theme" screen shows 2 "New theme · Coming soon"
+  cards (set in `src/app/[locale]/learn/[kit]/page.tsx`).
+
+**Missions (projects), inside one theme:**
+- Missions come in the order the theme's `pathway.json` lists its categories and
+  projects.
+- The first mission of an open theme is open. Each next mission opens when the one
+  before it is **finished**: every step marked "I did it!" and its quiz passed. The
+  Upgrade challenge is an optional bonus.
+- In a locked theme every mission shows as locked, except missions already finished.
 - Projects listed in `pathway.json` without a folder yet show as "Coming soon".
-- Every project id must be unique across **all** kits, because saved progress uses the
-  id alone. The build fails if an id is used twice.
+- Every project id must be unique across **all** kits and pathways, because saved
+  progress uses the id alone. The build fails if an id is used twice.
+
+Lesson pages themselves are never blocked: the locks only guide learners on the trails.
+
+## How to add a theme
+
+1. Make a folder `content/kits/<kit>/pathways/<theme-id>/`, for example
+   `pathways/moving-robots/`. Use lowercase words joined by `-`.
+2. Inside it, add a `pathway.json` (see the table below). Its `id` must be the folder
+   name and its `kit` must be the kit's id.
+3. Add the id to `kit.json` → `pathways`, in the place learners should meet it, for
+   example `"pathways": ["intro", "moving-robots"]`.
+4. Add mission folders inside the theme folder, as for any project. Missions you list
+   in `pathway.json` but haven't written yet show as "Coming soon".
+5. Run `npm run build`. It fails, with a message saying what to fix, if the folder and
+   `kit.json` don't match, or if a title or summary is missing a language.
+
+## pathway.json
+
+| Field | Meaning |
+| --- | --- |
+| `id` | The pathway id, same as the folder name, e.g. `intro`. It appears in web addresses |
+| `kit` | The id of the kit it belongs to, e.g. `cairo-robot-v1` |
+| `title` | The theme's name in every language, shown on its card and missions page |
+| `summary` | One or two short sentences in every language, shown on its card and missions page |
+| `ages` | The age range, e.g. `10-12` |
+| `categories` | `explore`, `design`, `invent` in order, each with a `title` in every language, its `projects` in order, and the `badge` earned for finishing it |
 
 ## kit.json
 
 | Field | Meaning |
 | --- | --- |
 | `id` | The kit id, same as the folder name, e.g. `cairo-robot-v1`. It appears in web addresses |
-| `name` | The kit's name in every language, shown on its card and missions page |
-| `tagline` | One short line about the kit in every language, shown on its card |
-| `pathways` | The kit's pathway folders, in the order learners meet them |
+| `name` | The kit's name in every language, shown on its card and on its theme and missions pages |
+| `tagline` | One short line about the kit in every language, shown on its card and its "Choose a theme" page |
+| `pathways` | The kit's pathway (theme) folders, in the order learners meet them |
 | `playgroundUrl` | The playground shown beside each step |
 | `playgroundBoard` | The board name to pick in the playground |
 | `ports` | The kit's module ports |
@@ -89,7 +133,7 @@ list exactly the folders in `pathways/`.
 | `hasUpgrade` | `true` if `upgrade.md` exists |
 | `rewards` | XP and diamonds for steps, quiz and upgrade (moved to the database later) |
 | `badgesOnComplete` | Badge ids awarded when the project is finished |
-| `unlocks` | The project id that opens when this one is finished. Keep it matching the order in `pathway.json`: the site unlocks missions in that order (see "Mission order and unlocking") |
+| `unlocks` | The project id that opens when this one is finished. Keep it matching the order in `pathway.json`: the site unlocks missions in that order (see "Order and unlocking") |
 
 ## Markdown files (intro, steps, upgrade)
 

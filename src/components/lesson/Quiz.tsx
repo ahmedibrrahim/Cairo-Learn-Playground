@@ -14,7 +14,7 @@ type Props = {
   questions: QuizQuestion[];
   /** Correct answers needed to pass. */
   passMark: number;
-  /** Where the "finish" button goes (the kit's missions page). */
+  /** Where the "finish" button goes (the theme's missions page). */
   finishHref: string;
 };
 

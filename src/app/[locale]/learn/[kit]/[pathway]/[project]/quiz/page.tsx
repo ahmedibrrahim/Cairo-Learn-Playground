@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { currentLocale } from "@/i18n/currentLocale";
 import { Quiz } from "@/components/lesson/Quiz";
 import { StepNav } from "@/components/lesson/StepNav";
-import { getFlow, getNeighbours, kitHref } from "@/lib/content/lessonFlow";
+import { getFlow, getNeighbours, pathwayHref } from "@/lib/content/lessonFlow";
 import { getLessonPage, getProject, getQuiz, listProjectParams } from "@/lib/content/loadContent";
 
 // Build this page for every written project.
@@ -24,9 +24,9 @@ export async function generateMetadata(): Promise<Metadata> {
 // The "Reflect" quiz at the end of a project.
 export default async function QuizPage({
   params,
-}: PageProps<"/[locale]/learn/[kit]/[project]/quiz">) {
-  const { kit, project } = await params;
-  const loaded = getProject(kit, project);
+}: PageProps<"/[locale]/learn/[kit]/[pathway]/[project]/quiz">) {
+  const { kit, pathway, project } = await params;
+  const loaded = getProject(kit, pathway, project);
   if (!loaded) notFound();
 
   const locale = await currentLocale();
@@ -34,7 +34,7 @@ export default async function QuizPage({
   const tStep = await getTranslations("Step");
   const { questions } = getQuiz(loaded.ref, locale);
   const intro = getLessonPage(loaded.ref, locale, "intro");
-  const { previous } = getNeighbours(getFlow(kit, loaded.project), "quiz");
+  const { previous } = getNeighbours(getFlow(kit, pathway, loaded.project), "quiz");
 
   return (
     <main className="flex-1">
@@ -48,7 +48,7 @@ export default async function QuizPage({
           projectId={loaded.project.id}
           questions={questions}
           passMark={Math.ceil(questions.length * PASS_RATIO)}
-          finishHref={kitHref(kit)}
+          finishHref={pathwayHref(kit, pathway)}
         />
 
         <StepNav

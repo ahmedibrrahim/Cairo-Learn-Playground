@@ -18,16 +18,28 @@
   },
   "KitSelect": {
     "title": "اختر الروبوت الخاص بك",
-    "subtitle": "اختر الروبوت الذي تبنيه. لكل روبوت مهماته الخاصة.",
-    "missionsCount": "عدد المهمات: {count}",
-    "missionsDone": "المهمات المنجزة: {done} من {total}",
+    "subtitle": "اختر الروبوت الذي تبنيه. لكل روبوت موضوعاته ومهماته الخاصة.",
+    "themesCount": "عدد الموضوعات: {count}",
     "choose": "اختر",
     "newRobot": "روبوت جديد",
     "comingSoon": "قريبًا"
   },
-  "MissionMap": {
-    "title": "مهماتك",
+  "ThemeMap": {
+    "title": "اختر موضوعًا",
     "backToRobots": "كل الروبوتات",
+    "backToThemes": "كل الموضوعات",
+    "themeNumber": "الموضوع {number}",
+    "newTheme": "موضوع جديد",
+    "missionsCount": "عدد المهمات: {count}",
+    "start": "ابدأ",
+    "continue": "تابع",
+    "review": "راجع",
+    "locked": "مقفل",
+    "comingSoon": "قريبًا",
+    "unlockHint": "أنهِ الموضوع {number} لفتحه.",
+    "lockedNotice": "هذا الموضوع مقفل الآن. أنهِ الموضوع {number} لفتحه."
+  },
+  "MissionMap": {
     "zoneDone": "المنجزة: {done} من {total}",
     "next": "مهمتك التالية",
     "locked": "مقفلة",
@@ -37,7 +49,8 @@
     "stepsDone": "أنجزت {done} من {total} خطوات",
     "quizNext": "التالي: الاختبار",
     "finished": "اكتملت",
-    "cardTitle": "{code} · {title}"
+    "cardTitle": "{code} · {title}",
+    "missionsDone": "المهمات المنجزة: {done} من {total}"
   },
   "Project": {
     "backToMissions": "كل المهمات",

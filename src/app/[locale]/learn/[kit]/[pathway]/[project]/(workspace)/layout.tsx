@@ -8,9 +8,9 @@ import { getProject } from "@/lib/content/loadContent";
 export default async function WorkspaceLayout({
   children,
   params,
-}: LayoutProps<"/[locale]/learn/[kit]/[project]">) {
-  const { kit, project } = await params;
-  const loaded = getProject(kit, project);
+}: LayoutProps<"/[locale]/learn/[kit]/[pathway]/[project]">) {
+  const { kit, pathway, project } = await params;
+  const loaded = getProject(kit, pathway, project);
   if (!loaded) notFound();
 
   return <WorkspaceShell playgroundUrl={loaded.kit.playgroundUrl}>{children}</WorkspaceShell>;

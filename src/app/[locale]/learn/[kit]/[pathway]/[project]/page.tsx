@@ -9,7 +9,7 @@ import { Markdown } from "@/components/lesson/Markdown";
 import { buttonClasses } from "@/components/ui/buttonClasses";
 import { cardClasses } from "@/components/ui/cardClasses";
 import { Chip } from "@/components/ui/Chip";
-import { getFlow, kitHref, projectCode } from "@/lib/content/lessonFlow";
+import { getFlow, pathwayHref, projectCode } from "@/lib/content/lessonFlow";
 import {
   getLessonPage,
   getProject,
@@ -18,16 +18,16 @@ import {
 } from "@/lib/content/loadContent";
 import { imageBaseUrl } from "@/lib/content/urls";
 
-// Build one intro page per written project, e.g. /en/learn/cairo-robot-v1/e1-hello-robot.
+// Build one intro page per written project, e.g. /en/learn/cairo-robot-v1/intro/e1-hello-robot.
 export function generateStaticParams() {
   return listProjectParams();
 }
 
 export async function generateMetadata({
   params,
-}: PageProps<"/[locale]/learn/[kit]/[project]">): Promise<Metadata> {
-  const { kit, project } = await params;
-  const loaded = getProject(kit, project);
+}: PageProps<"/[locale]/learn/[kit]/[pathway]/[project]">): Promise<Metadata> {
+  const { kit, pathway, project } = await params;
+  const loaded = getProject(kit, pathway, project);
   if (!loaded) return {};
   return { title: getLessonPage(loaded.ref, await currentLocale(), "intro").title };
 }
@@ -35,9 +35,9 @@ export async function generateMetadata({
 // The project's start page: what you'll make, learn and need.
 export default async function ProjectIntroPage({
   params,
-}: PageProps<"/[locale]/learn/[kit]/[project]">) {
-  const { kit: kitId, project: projectId } = await params;
-  const loaded = getProject(kitId, projectId);
+}: PageProps<"/[locale]/learn/[kit]/[pathway]/[project]">) {
+  const { kit: kitId, pathway: pathwayId, project: projectId } = await params;
+  const loaded = getProject(kitId, pathwayId, projectId);
   if (!loaded) notFound();
 
   const locale = await currentLocale();
@@ -45,7 +45,7 @@ export default async function ProjectIntroPage({
   const tLesson = await getTranslations("Lesson");
   const { ref, project, kit } = loaded;
   const intro = getLessonPage(ref, locale, "intro");
-  const flow = getFlow(kitId, project);
+  const flow = getFlow(kitId, pathwayId, project);
 
   return (
     <main className="flex-1">
@@ -53,7 +53,7 @@ export default async function ProjectIntroPage({
         {/* "Back" is a secondary button (brand kit section 7.1), 44 px tall so
             it is easy to tap. The arrow is mirrored in Arabic, where "back"
             points right. */}
-        <Link href={kitHref(kitId)} className={buttonClasses({ variant: "secondary" })}>
+        <Link href={pathwayHref(kitId, pathwayId)} className={buttonClasses({ variant: "secondary" })}>
           <ArrowLeft className="size-5 rtl:-scale-x-100" />
           {t("backToMissions")}
         </Link>

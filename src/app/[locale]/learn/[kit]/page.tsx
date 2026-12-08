@@ -4,23 +4,17 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { currentLocale } from "@/i18n/currentLocale";
 import { Link } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
-import { KitProgress } from "@/components/kits/KitProgress";
-import { MissionTrail } from "@/components/missions/MissionTrail";
-import type { TrailMission, TrailZone } from "@/components/missions/trailTypes";
+import { ThemeTrail } from "@/components/themes/ThemeTrail";
+import type { TrailTheme } from "@/components/themes/themeTypes";
+import { MissionsProgress } from "@/components/trail/MissionsProgress";
 import { buttonClasses } from "@/components/ui/buttonClasses";
-import { projectCode, projectHref } from "@/lib/content/lessonFlow";
-import {
-  getKit,
-  getKitPathways,
-  getLessonPage,
-  getProject,
-  listImages,
-  listKits,
-} from "@/lib/content/loadContent";
-import { imageBaseUrl } from "@/lib/content/urls";
+import { pathwayHref } from "@/lib/content/lessonFlow";
+import { getKit, getKitPathways, listKits, listPathwayProjectSteps } from "@/lib/content/loadContent";
 
-// Build one missions page per kit, e.g. /en/learn/cairo-robot-v1.
+/** How many grey "New theme · Coming soon" stops to show after the real themes. */
+const COMING_SOON_THEMES = 2;
+
+// Build one themes page per kit, e.g. /en/learn/cairo-robot-v1.
 export function generateStaticParams() {
   return listKits().map((kit) => ({ kit }));
 }
@@ -33,51 +27,27 @@ export async function generateMetadata({
   return kit ? { title: kit.name[await currentLocale()] } : {};
 }
 
-// Everything the trail needs to show one mission, read from its content files.
-function toTrailMission(kitId: string, projectId: string, locale: Locale): TrailMission {
-  const base = { projectId, code: projectCode(projectId), href: projectHref(kitId, projectId) };
-  const loaded = getProject(kitId, projectId);
-  if (!loaded) {
-    // Not written yet: learners see it as "Coming soon".
-    return { ...base, exists: false, title: null, summary: "", minutes: 0, imageUrl: null, stepIds: [] };
-  }
-  const intro = getLessonPage(loaded.ref, locale, "intro");
-  const hasImage = intro.image && listImages(loaded.ref).includes(intro.image);
-  return {
-    ...base,
-    exists: true,
-    title: intro.title,
-    summary: intro.summary ?? "",
-    minutes: loaded.project.minutes,
-    imageUrl: hasImage ? `${imageBaseUrl(loaded.ref)}/${intro.image}` : null,
-    stepIds: loaded.project.steps,
-  };
-}
-
-// A kit's missions page: the Ink band with the kit's name and progress, then
-// the mission trail. This part runs on the server and reads the content
-// files; the trail itself runs in the browser to read the learner's progress.
-export default async function KitMissionsPage({
-  params,
-}: PageProps<"/[locale]/learn/[kit]">) {
+// "Choose a theme": a kit's themes (pathways in the content files) as a
+// trail. Finishing every mission of a theme unlocks the next one. This part
+// runs on the server and reads the content files; the trail itself runs in
+// the browser to read the learner's progress.
+export default async function KitThemesPage({ params }: PageProps<"/[locale]/learn/[kit]">) {
   const { kit: kitId } = await params;
   const kit = getKit(kitId);
   if (!kit) notFound();
 
   const locale = await currentLocale();
-  const t = await getTranslations("MissionMap");
-  const pathways = getKitPathways(kitId);
-  const showPathwayTitles = pathways.length > 1;
+  const t = await getTranslations("ThemeMap");
 
-  const zones: TrailZone[] = pathways.flatMap((pathway) =>
-    pathway.categories.map((category, index) => ({
-      key: `${pathway.id}-${category.id}`,
-      pathwayTitle: showPathwayTitles && index === 0 ? pathway.title[locale] : null,
-      title: category.title[locale],
-      missions: category.projects.map((projectId) => toTrailMission(kitId, projectId, locale)),
-    })),
-  );
-  const missions = zones.flatMap((zone) => zone.missions);
+  const themes: TrailTheme[] = getKitPathways(kitId).map((pathway, index) => ({
+    pathwayId: pathway.id,
+    number: index + 1,
+    title: pathway.title[locale],
+    summary: pathway.summary[locale],
+    href: pathwayHref(kitId, pathway.id),
+    missions: listPathwayProjectSteps(kitId, pathway.id),
+  }));
+  const allMissions = themes.flatMap((theme) => theme.missions);
 
   return (
     <main className="flex flex-1 flex-col">
@@ -94,15 +64,11 @@ export default async function KitMissionsPage({
 
           <p className="mt-8 font-semibold text-brand-100">{kit.name[locale]}</p>
           <h1 className="mt-1 text-h1-mobile font-bold text-white sm:text-h1">{t("title")}</h1>
-          <p className="mt-3 max-w-[60ch] text-lg text-white/80">
-            {pathways.length === 1 ? pathways[0].summary[locale] : kit.tagline[locale]}
-          </p>
+          <p className="mt-3 max-w-[60ch] text-lg text-white/80">{kit.tagline[locale]}</p>
           <div className="mt-6 max-w-md">
-            <KitProgress
-              missions={missions
-                .filter((m) => m.exists)
-                .map(({ projectId, stepIds }) => ({ projectId, stepIds }))}
-              total={missions.length}
+            <MissionsProgress
+              missions={allMissions.filter((m) => m.exists)}
+              total={allMissions.length}
               onDark
               alwaysShow
             />
@@ -113,7 +79,7 @@ export default async function KitMissionsPage({
       {/* The trail lines up with the band's text and stays at a readable width. */}
       <div className="mx-auto w-full max-w-page px-4 py-10 sm:px-6">
         <div className="max-w-3xl">
-          <MissionTrail zones={zones} showPathwayTitles={showPathwayTitles} />
+          <ThemeTrail themes={themes} comingSoonCount={COMING_SOON_THEMES} />
         </div>
       </div>
     </main>

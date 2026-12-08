@@ -13,15 +13,13 @@ type Props = {
   mission: TrailMission;
   /** true for the learner's next mission: it gets a "Your next mission" chip. */
   isNext: boolean;
-  /** The heading tag for the title, so headings stay in order on the page. */
-  heading: "h3" | "h4";
 };
 
 // A mission the learner can open (ready, in progress or done). It follows
 // the brand kit's lesson card (section 7.2): a picture area, the title, one
 // line about the mission, then a row with the time and progress. On phones
 // the picture is on top; on wider screens it sits at the start side.
-export function MissionCard({ mission, isNext, heading: Heading }: Props) {
+export function MissionCard({ mission, isNext }: Props) {
   const t = useTranslations("MissionMap");
 
   return (
@@ -51,11 +49,11 @@ export function MissionCard({ mission, isNext, heading: Heading }: Props) {
       {/* items-start keeps the chips as wide as their text. */}
       <div className="flex flex-1 flex-col items-start p-5">
         {isNext && <Chip icon={<Flag />}>{t("next")}</Chip>}
-        <Heading
+        <h3
           className={`${isNext ? "mt-2" : ""} text-xl font-semibold tracking-normal transition-colors group-hover:text-brand-700`}
         >
           {t("cardTitle", { code: mission.code, title: mission.title ?? "" })}
-        </Heading>
+        </h3>
         <p className="mt-1 text-muted">{mission.summary}</p>
 
         {/* mt-auto pushes this row to the bottom of the card. */}

@@ -8,10 +8,10 @@ import {
   listProjectParams,
 } from "@/lib/content/loadContent";
 
-// Build one page per step, e.g. /en/learn/cairo-robot-v1/e1-hello-robot/step-1.
+// Build one page per step, e.g. /en/learn/cairo-robot-v1/intro/e1-hello-robot/step-1.
 export function generateStaticParams() {
   return listProjectParams().flatMap((params) =>
-    (getProject(params.kit, params.project)?.project.steps ?? []).map((step) => ({
+    (getProject(params.kit, params.pathway, params.project)?.project.steps ?? []).map((step) => ({
       ...params,
       step,
     })),
@@ -20,18 +20,18 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<"/[locale]/learn/[kit]/[project]/[step]">): Promise<Metadata> {
-  const { kit, project, step } = await params;
-  const loaded = getProject(kit, project);
+}: PageProps<"/[locale]/learn/[kit]/[pathway]/[project]/[step]">): Promise<Metadata> {
+  const { kit, pathway, project, step } = await params;
+  const loaded = getProject(kit, pathway, project);
   if (!loaded || !loaded.project.steps.includes(step)) return {};
   return { title: getLessonPage(loaded.ref, await currentLocale(), step).title };
 }
 
 export default async function StepPage({
   params,
-}: PageProps<"/[locale]/learn/[kit]/[project]/[step]">) {
-  const { kit, project, step } = await params;
-  const loaded = getProject(kit, project);
+}: PageProps<"/[locale]/learn/[kit]/[pathway]/[project]/[step]">) {
+  const { kit, pathway, project, step } = await params;
+  const loaded = getProject(kit, pathway, project);
   if (!loaded || !loaded.project.steps.includes(step)) notFound();
 
   return (
