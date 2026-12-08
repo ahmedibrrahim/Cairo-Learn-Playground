@@ -1,4 +1,4 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Plug } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -6,6 +6,9 @@ import { currentLocale } from "@/i18n/currentLocale";
 import { Link } from "@/i18n/navigation";
 import { ContinueButton } from "@/components/lesson/ContinueButton";
 import { Markdown } from "@/components/lesson/Markdown";
+import { buttonClasses } from "@/components/ui/buttonClasses";
+import { cardClasses } from "@/components/ui/cardClasses";
+import { Chip } from "@/components/ui/Chip";
 import { getFlow, projectCode } from "@/lib/content/lessonFlow";
 import {
   getKit,
@@ -48,27 +51,23 @@ export default async function ProjectIntroPage({
 
   return (
     <main className="flex-1">
-      <div className="mx-auto max-w-3xl px-6 py-10">
-        {/* The arrow is mirrored in Arabic, where "back" points right. */}
-        <Link
-          href={`/learn/${pathwayId}`}
-          className="inline-flex items-center gap-2 font-bold text-brand-dark underline"
-        >
+      <div className="mx-auto max-w-reading px-4 py-10 sm:px-6">
+        {/* "Back" is a secondary button (brand kit section 7.1), 44 px tall so
+            it is easy to tap. The arrow is mirrored in Arabic, where "back"
+            points right. */}
+        <Link href={`/learn/${pathwayId}`} className={buttonClasses({ variant: "secondary" })}>
           <ArrowLeft className="size-5 rtl:-scale-x-100" />
           {t("backToPathway")}
         </Link>
 
-        <p className="mt-6 flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-brand/15 px-3 py-1 text-sm font-bold text-brand-dark">
-            {projectCode(project.id)}
-          </span>
-          <span className="text-neutral-600">
-            {t("meta", { minutes: project.minutes, steps: project.steps.length })}
-          </span>
+        {/* The project code, then the time and number of steps in muted text. */}
+        <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-muted">
+          <Chip>{projectCode(project.id)}</Chip>
+          <span>{t("meta", { minutes: project.minutes, steps: project.steps.length })}</span>
         </p>
-        <h1 className="mt-2 text-4xl font-bold text-neutral-900">{intro.title}</h1>
+        <h1 className="mt-2 text-h1-mobile font-bold sm:text-h1">{intro.title}</h1>
 
-        <div className="mt-4 text-lg text-neutral-900">
+        <div className="mt-4 text-lg">
           <Markdown
             source={intro.body}
             imageBase={imageBaseUrl(ref)}
@@ -77,9 +76,14 @@ export default async function ProjectIntroPage({
           />
         </div>
 
-        {/* Modules and ports, with names from kit.json. */}
-        <section className="mt-8 rounded-2xl bg-brand/10 p-5">
-          <h2 className="text-xl font-bold text-brand-dark">{t("modulesTitle")}</h2>
+        {/* Modules and ports, with names from kit.json, on a white card. */}
+        <section className={cardClasses({ className: "mt-8 p-5" })}>
+          {/* A card title: 20 px, semibold (the kit's H3 look), no negative
+              letter-spacing because it is smaller than 24 px. */}
+          <h2 className="flex items-center gap-2 text-xl font-semibold tracking-normal">
+            <Plug className="size-5 shrink-0 text-ink-3" />
+            {t("modulesTitle")}
+          </h2>
           <ul className="mt-2 space-y-1 text-lg">
             {project.modules.map(({ module, port }) => {
               const name = kit.modules.find((m) => m.id === module)?.name[locale] ?? module;

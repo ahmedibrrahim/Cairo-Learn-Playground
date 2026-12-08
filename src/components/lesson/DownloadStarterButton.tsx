@@ -3,6 +3,7 @@
 import { Download } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { buttonClasses } from "@/components/ui/buttonClasses";
+import { InlineCode } from "@/components/ui/InlineCode";
 
 type Props = {
   fileName: string;
@@ -25,14 +26,16 @@ export function DownloadStarterButton({ fileName, content }: Props) {
     URL.revokeObjectURL(url);
   }
 
+  // A calm light-teal info panel (brand kit section 3.3) with a white
+  // secondary button, so it doesn't compete with "I did it!" and "Next".
   return (
-    <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border-2 border-dashed border-brand/50 p-4">
+    <div className="mt-4 flex flex-wrap items-center gap-3 rounded-lg border border-brand-100 bg-brand-50 p-4">
       <button type="button" onClick={download} className={buttonClasses({ variant: "secondary" })}>
         <Download className="size-5" />
         {t("downloadProgram")}
       </button>
-      <span className="text-sm text-neutral-700">
-        {t("downloadHelp")} <code dir="ltr" className="rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[0.9em]">{fileName}</code>
+      <span className="text-sm text-muted">
+        {t("downloadHelp")} <InlineCode>{fileName}</InlineCode>
       </span>
     </div>
   );
