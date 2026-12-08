@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/buttonClasses";
+import { cardClasses } from "@/components/ui/cardClasses";
 import type { QuizQuestion } from "@/lib/content/types";
 import { useProjectProgress } from "@/lib/progress/localProgress";
 
@@ -64,19 +65,25 @@ export function Quiz({ projectId, questions, passMark, finishHref }: Props) {
   if (finished) {
     const passed = score >= passMark;
     return (
-      <div aria-live="polite" className="rounded-3xl bg-brand/10 p-8 text-center">
+      <div aria-live="polite" className={cardClasses({ radius: "xl", className: "p-8 text-center" })}>
+        {/* Passing earns a badge-style circle: solid teal with a white icon
+            (brand kit section 3.4). Not passing yet gets a softer circle. */}
         <div className="flex justify-center motion-safe:animate-pop">
           {passed ? (
-            <PartyPopper className="size-14 text-brand-700" />
+            <span className="grid size-18 place-items-center rounded-full bg-brand-700 text-white">
+              <PartyPopper className="size-9" />
+            </span>
           ) : (
-            <BicepsFlexed className="size-14 text-brand-700" />
+            <span className="grid size-18 place-items-center rounded-full bg-brand-50 text-brand-700">
+              <BicepsFlexed className="size-9" />
+            </span>
           )}
         </div>
-        <h2 className="mt-4 text-3xl font-bold text-brand-dark">
+        <h2 className="mt-4 text-h1-mobile font-bold sm:text-h1">
           {passed ? t("passedTitle") : t("failedTitle")}
         </h2>
         <p className="mt-2 text-xl">{t("score", { score, total: questions.length })}</p>
-        <p className="mt-2 text-neutral-700">
+        <p className="mt-2 text-lg text-muted">
           {passed ? t("passedText") : t("failedText", { passMark })}
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
@@ -97,6 +104,22 @@ export function Quiz({ projectId, questions, passMark, finishHref }: Props) {
     );
   }
 
+  // How each answer card looks (brand kit sections 3.3 and 7.6). Colour is
+  // never the only sign: right and wrong answers also get an icon.
+  const answerClass = (chosen: boolean, showRight: boolean, showWrong: boolean) =>
+    [
+      "flex min-h-14 items-center gap-3 rounded-lg border-2 px-4 py-3 text-lg transition-colors",
+      showRight
+        ? "border-success bg-success-bg" // the right answer, after Check
+        : showWrong
+          ? "border-danger bg-danger-bg" // the learner's wrong pick, after Check
+          : chosen
+            ? "border-brand-700 bg-brand-100" // picked, not checked yet
+            : "border-line-strong bg-surface",
+      // Only clickable (with a teal hover) until the answer is checked.
+      checked ? "cursor-default" : "cursor-pointer hover:border-brand-600",
+    ].join(" ");
+
   return (
     <form
       onSubmit={(event) => {
@@ -105,38 +128,30 @@ export function Quiz({ projectId, questions, passMark, finishHref }: Props) {
         else check();
       }}
     >
-      <p className="font-bold text-neutral-600">
+      <p className="text-base font-semibold text-muted">
         {t("questionOf", { number: index + 1, total: questions.length })}
       </p>
       <fieldset className="mt-2" disabled={checked}>
-        <legend className="font-display text-2xl font-bold text-neutral-900">{question.prompt}</legend>
+        {/* The question is a heading inside the legend, so screen readers can
+            jump to it. It gets the heading look from globals.css (Ink, Space
+            Grotesk) at the H2 size, 24 px. */}
+        <legend>
+          <h2 className="text-2xl font-bold">{question.prompt}</h2>
+        </legend>
         <div className="mt-5 space-y-3">
           {question.options.map((option) => {
             const chosen = selected === option.id;
             const showRight = checked && option.id === question.answer;
             const showWrong = checked && chosen && !isCorrect;
             return (
-              <label
-                key={option.id}
-                className={[
-                  "flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 px-4 py-3 text-lg",
-                  showRight
-                    ? "border-green-700 bg-green-50"
-                    : showWrong
-                      ? "border-red-700 bg-red-50"
-                      : chosen
-                        ? "border-brand-dark bg-brand/10"
-                        : "border-neutral-200 bg-white hover:border-brand",
-                  checked ? "cursor-default" : "",
-                ].join(" ")}
-              >
+              <label key={option.id} className={answerClass(chosen, showRight, showWrong)}>
                 <input
                   type="radio"
                   name={question.id}
                   value={option.id}
                   checked={chosen}
                   onChange={() => setSelected(option.id)}
-                  className="size-5 accent-brand-dark"
+                  className="size-5 accent-brand"
                 />
                 <span className="flex-1">{option.text}</span>
                 {showRight && <CircleCheck className="size-6 shrink-0 text-success" />}
@@ -148,19 +163,29 @@ export function Quiz({ projectId, questions, passMark, finishHref }: Props) {
       </fieldset>
 
       {checked && (
+        // Feedback: soft green when right, soft orange ("not quite") when
+        // wrong, never red, because mistakes are part of learning (section 8).
         <div
           aria-live="polite"
-          className={`mt-6 rounded-2xl p-5 ${isCorrect ? "bg-green-50 ring-1 ring-green-300" : "bg-amber-50 ring-1 ring-amber-300"}`}
+          className={[
+            "mt-6 rounded-lg border p-5",
+            isCorrect ? "border-success/25 bg-success-bg" : "border-warning/25 bg-warning-bg",
+          ].join(" ")}
         >
-          <p className="flex items-center gap-2 text-lg font-bold">
+          <p
+            className={[
+              "flex items-center gap-2 text-lg font-bold",
+              isCorrect ? "text-success" : "text-warning",
+            ].join(" ")}
+          >
             {isCorrect ? (
-              <CircleCheck className="size-5 shrink-0 text-success" />
+              <CircleCheck className="size-5 shrink-0" />
             ) : (
-              <Lightbulb className="size-5 shrink-0 text-warning" />
+              <Lightbulb className="size-5 shrink-0" />
             )}
             {isCorrect ? t("correct") : t("notQuite")}
           </p>
-          <p className="mt-1">{question.explanation}</p>
+          <p className="mt-1 text-lg">{question.explanation}</p>
         </div>
       )}
 

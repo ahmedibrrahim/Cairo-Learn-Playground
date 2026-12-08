@@ -10,7 +10,7 @@ Use these timings with the red light:
 - **Long signal (dash):** on for `600` milliseconds
 - **Between signals in a letter:** off for `200` milliseconds
 - **Between letters:** off for `600` milliseconds
-- **After the whole name:** off for `2000` milliseconds, so the message is easy to spot when it starts again
+- **After the whole name:** off for `2000` milliseconds, so you can tell when the message starts again
 
 For example, **SOS**, the famous call for help, is `· · ·   − − −   · · ·`.
 

@@ -26,10 +26,13 @@ These override the brand kit for this project. Don't "fix" them back.
 - **Site name:** "Cairo Learn Playground" in English and "منصة كايرو للتعلم" in Arabic
   (the kit says "Cairo Learn").
 - **Arabic product names:** Arabic pages use one Arabic name per product, the same
-  everywhere (the kit says keep product names in English). Confirmed so far:
-  "Cairo Robot" is always **روبوت كايرو**, never "روبوت القاهرة"
-  (e.g. "مقدمة إلى روبوت كايرو"). Confirm any other product name with Ahmed
-  before using it.
+  everywhere (the kit says keep product names in English). Confirm any new product
+  name with Ahmed before using it. Confirmed:
+  - "Cairo Robot" and "Cairo Robot Kit" are both **روبوت كايرو**, never
+    "روبوت القاهرة" and without "عُدّة" (e.g. "مقدمة إلى روبوت كايرو").
+  - "Cairo Coding Playground" is **منصة كايرو للبرمجة**, with no English name in
+    brackets. The short form **منصة البرمجة** is fine for tabs and for later
+    mentions on the same page.
 - **Arabic "your robot":** write **الروبوت الخاص بك**, never "روبوتك"
   (e.g. "وصّل الروبوت الخاص بك بمنصة البرمجة"). Also listed in
   `content/CONTENT_FORMAT.md` for lesson writers.
@@ -66,8 +69,8 @@ These override the brand kit for this project. Don't "fix" them back.
   Toast) and reuse them. Don't restyle one-off copies.
 - **Voice:** all interface text and lesson copy follow section 8: short, kind, talk to
   "you", always say what to do next, never blame. Avoid "simply", "just", "easy".
-  Arabic: warm Modern Standard Arabic, Western digits (0–9), product and block names
-  in English.
+  Arabic: warm Modern Standard Arabic, Western digits (0–9), block names in English,
+  product names as in "Project decisions" above.
 - **Accessibility:** section 9: 4.5:1 text contrast, 44 px touch targets, visible
   focus rings, never colour alone, alt text on every image.
 
