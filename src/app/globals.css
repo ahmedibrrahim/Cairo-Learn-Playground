@@ -55,11 +55,12 @@
   --color-warning: #93370D;  --color-warning-bg: #FFF4E5;  --color-warning-solid: #B54708;
   --color-danger: #B42318;   --color-danger-bg: #FDECEA;   --color-danger-solid: #D92D20;
 
-  /* Gamification. */
-  --color-diamond: #4FE0D3;
-  --color-xp: #FFC24B;
-  --color-level: #6D4BC4;
-  --color-level-100: #EFEAFB;
+  /* Gamification (section 3.4). There are no diamonds: docs/LEARNING-DESIGN.md
+     wins over the brand kit on rewards. */
+  --color-xp: #FFC24B;          /* XP and stars; Ink text on it */
+  --color-level: #6D4BC4;       /* levels and level-ups; white text on it */
+  --color-level-100: #EFEAFB;   /* level chip background */
+  --color-level-700: #5B3DB0;   /* text on level-100 (6.5:1) */
   --color-locked: #C3D6D5;
 
   /* Fonts (section 4). --font-inter and the others are created by next/font
@@ -124,9 +125,6 @@
 
   /* The Cairo star lattice, for dark Ink bands only (section 6.1). */
   --pattern-star: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><g fill='none' stroke='%2300A99D' stroke-opacity='.16' stroke-width='1'><path d='M11 11H33V33H11Z'/><path d='M22 3L41 22L22 41L3 22Z'/></g></svg>");
-
-  /* Diamonds (the reward currency). */
-  --gradient-diamond: linear-gradient(135deg, #4FE0D3 0%, #00A99D 100%);
 
   /* Behind dialogs. */
   --backdrop: rgba(8, 40, 43, 0.28);

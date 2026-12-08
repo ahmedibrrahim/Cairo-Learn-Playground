@@ -7,15 +7,17 @@ import type { ReactNode } from "react";
 // Every tone below has at least 4.5:1 contrast between text and background,
 // so the text is easy to read (brand kit section 9).
 
-export type ChipTone = "info" | "success" | "warning" | "danger" | "diamond" | "locked";
+export type ChipTone = "info" | "success" | "warning" | "danger" | "xp" | "level" | "locked";
 
 const TONES: Record<ChipTone, string> = {
   info: "bg-brand-50 text-brand-800",
   success: "bg-success-bg text-success",
   warning: "bg-warning-bg text-warning",
   danger: "bg-danger-bg text-danger",
-  // Diamonds are the reward currency (brand kit section 3.4).
-  diamond: "bg-diamond text-ink",
+  // XP (points) and levels (brand kit section 3.4): Ink on XP Gold is
+  // 9.7:1, Level 700 on Level 100 is 6.5:1.
+  xp: "bg-xp text-ink",
+  level: "bg-level-100 text-level-700",
   // The kit's preview uses muted text here, but that is only 4.0:1 on this
   // background. Ink 3 is 7.2:1, so it passes the 4.5:1 rule.
   locked: "bg-line text-ink-3",

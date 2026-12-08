@@ -77,7 +77,7 @@
     "progressLabel": "الخطوات",
     "dot": "الخطوة {number}",
     "dotDone": "الخطوة {number}، منجزة",
-    "optionalChallenge": "تحدٍّ اختياري",
+    "bonusChallenge": "تحدٍّ إضافي · {xp} نقطة خبرة",
     "downloadProgram": "نزّل البرنامج",
     "downloadHelp": "افتحه في منصة البرمجة باختيار Load Cairo Code file:",
     "iDidIt": "أنجزتها!",
