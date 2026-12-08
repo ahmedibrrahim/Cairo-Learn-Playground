@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { buttonClasses } from "@/components/ui/buttonClasses";
 import { useProjectProgress } from "@/lib/progress/localProgress";
 
 type Props = {
@@ -30,10 +31,7 @@ export function ContinueButton({ projectId, steps, quizHref }: Props) {
   }
 
   return (
-    <Link
-      href={href}
-      className="inline-flex min-h-14 items-center rounded-full bg-brand-dark px-10 text-xl font-bold text-white hover:bg-brand-dark/90"
-    >
+    <Link href={href} className={buttonClasses({ size: "lg" })}>
       {label}
     </Link>
   );

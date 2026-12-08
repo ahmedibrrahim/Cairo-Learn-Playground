@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -48,7 +49,12 @@ export default async function ProjectIntroPage({
   return (
     <main className="flex-1">
       <div className="mx-auto max-w-3xl px-6 py-10">
-        <Link href={`/learn/${pathwayId}`} className="font-bold text-brand-dark underline">
+        {/* The arrow is mirrored in Arabic, where "back" points right. */}
+        <Link
+          href={`/learn/${pathwayId}`}
+          className="inline-flex items-center gap-2 font-bold text-brand-dark underline"
+        >
+          <ArrowLeft className="size-5 rtl:-scale-x-100" />
           {t("backToPathway")}
         </Link>
 

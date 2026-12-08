@@ -32,6 +32,7 @@
   --color-coral-100: #FFE6DD;
   --color-coral-600: #EA5528;
   --color-coral-700: #C8461C;
+  --color-coral-800: #A63A16;  /* Coral button hover (section 7.1) */
 
   /* Neutrals (all lightly teal-tinted). */
   --color-mist: #F3F8F8;       /* page background */
@@ -86,6 +87,11 @@
   --shadow-sm: 0 1px 2px rgba(8, 40, 43, 0.08);
   --shadow-md: 0 8px 24px rgba(8, 40, 43, 0.12);
   --shadow-lg: 0 20px 50px rgba(8, 40, 43, 0.22);
+
+  /* Motion (section 5.4): hover and press changes take 150 ms with a soft
+     "ease". This sets the default for every transition class. */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: ease;
 
   /* A small "pop" used for celebrations: class animate-pop. */
   --animate-pop: pop 0.5s ease-out;

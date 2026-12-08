@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useProjectProgress } from "@/lib/progress/localProgress";
@@ -36,7 +37,7 @@ export function StepProgressDots({ projectId, steps, currentId }: Props) {
                 current ? "ring-3 ring-brand ring-offset-2" : "",
               ].join(" ")}
             >
-              {done ? "✓" : number}
+              {done ? <Check className="size-4" /> : number}
             </Link>
           </li>
         );

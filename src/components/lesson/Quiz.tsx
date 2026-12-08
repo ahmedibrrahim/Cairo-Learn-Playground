@@ -1,8 +1,10 @@
 "use client";
 
+import { BicepsFlexed, CircleCheck, CircleX, Lightbulb, PartyPopper } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
+import { buttonClasses } from "@/components/ui/buttonClasses";
 import type { QuizQuestion } from "@/lib/content/types";
 import { useProjectProgress } from "@/lib/progress/localProgress";
 
@@ -63,9 +65,13 @@ export function Quiz({ projectId, questions, passMark, finishHref }: Props) {
     const passed = score >= passMark;
     return (
       <div aria-live="polite" className="rounded-3xl bg-brand/10 p-8 text-center">
-        <p aria-hidden="true" className="text-6xl motion-safe:animate-pop">
-          {passed ? "🎉" : "💪"}
-        </p>
+        <div className="flex justify-center motion-safe:animate-pop">
+          {passed ? (
+            <PartyPopper className="size-14 text-brand-700" />
+          ) : (
+            <BicepsFlexed className="size-14 text-brand-700" />
+          )}
+        </div>
         <h2 className="mt-4 text-3xl font-bold text-brand-dark">
           {passed ? t("passedTitle") : t("failedTitle")}
         </h2>
@@ -75,21 +81,14 @@ export function Quiz({ projectId, questions, passMark, finishHref }: Props) {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           {!passed && (
-            <button
-              type="button"
-              onClick={restart}
-              className="min-h-12 rounded-full bg-brand-dark px-8 text-lg font-bold text-white hover:bg-brand-dark/90"
-            >
+            <button type="button" onClick={restart} className={buttonClasses({ size: "lg" })}>
               {t("tryAgain")}
             </button>
           )}
+          {/* After passing, finishing is the screen's one Coral (celebrating) action. */}
           <Link
             href={finishHref}
-            className={
-              passed
-                ? "inline-flex min-h-12 items-center rounded-full bg-brand-dark px-8 text-lg font-bold text-white hover:bg-brand-dark/90"
-                : "inline-flex min-h-12 items-center rounded-full border-2 border-brand-dark px-8 text-lg font-bold text-brand-dark hover:bg-white"
-            }
+            className={buttonClasses({ variant: passed ? "action" : "secondary", size: "lg" })}
           >
             {t("backToPathway")}
           </Link>
@@ -140,8 +139,8 @@ export function Quiz({ projectId, questions, passMark, finishHref }: Props) {
                   className="size-5 accent-brand-dark"
                 />
                 <span className="flex-1">{option.text}</span>
-                {showRight && <span aria-hidden="true">✅</span>}
-                {showWrong && <span aria-hidden="true">❌</span>}
+                {showRight && <CircleCheck className="size-6 shrink-0 text-success" />}
+                {showWrong && <CircleX className="size-6 shrink-0 text-danger" />}
               </label>
             );
           })}
@@ -153,7 +152,14 @@ export function Quiz({ projectId, questions, passMark, finishHref }: Props) {
           aria-live="polite"
           className={`mt-6 rounded-2xl p-5 ${isCorrect ? "bg-green-50 ring-1 ring-green-300" : "bg-amber-50 ring-1 ring-amber-300"}`}
         >
-          <p className="text-lg font-bold">{isCorrect ? t("correct") : t("notQuite")}</p>
+          <p className="flex items-center gap-2 text-lg font-bold">
+            {isCorrect ? (
+              <CircleCheck className="size-5 shrink-0 text-success" />
+            ) : (
+              <Lightbulb className="size-5 shrink-0 text-warning" />
+            )}
+            {isCorrect ? t("correct") : t("notQuite")}
+          </p>
           <p className="mt-1">{question.explanation}</p>
         </div>
       )}
@@ -161,7 +167,7 @@ export function Quiz({ projectId, questions, passMark, finishHref }: Props) {
       <button
         type="submit"
         disabled={!selected}
-        className="mt-6 min-h-12 rounded-full bg-brand-dark px-8 text-lg font-bold text-white hover:bg-brand-dark/90 disabled:cursor-not-allowed disabled:opacity-50"
+        className={buttonClasses({ size: "lg", className: "mt-6" })}
       >
         {!checked ? t("check") : isLast ? t("seeResult") : t("nextQuestion")}
       </button>
