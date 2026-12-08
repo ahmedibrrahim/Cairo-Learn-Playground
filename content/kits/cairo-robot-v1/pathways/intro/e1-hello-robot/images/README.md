@@ -15,3 +15,15 @@ language pages. Keep photos bright, on a plain background, about 1600 px wide.
 
 Tip: in the playground, the finished `starters/e1-blink.cairo` can be loaded with
 `Load Cairo Code file` to take the step 4 screenshot quickly.
+
+## Story and character pictures (human-centred update)
+
+Drawn in the brand illustration style (BRAND-KIT section 6.2): white or Ink line art with
+rounded strokes on teal circles or soft teal shapes. Never mirrored on Arabic pages.
+
+| File | Used in | What it shows |
+| --- | --- | --- |
+| `char-laila.png` | story, journal | Laila's avatar: an 11-year-old girl from Alexandria, friendly face, simple shapes, in a teal circle |
+| `e1-story-1.png` | story card 1 | Laila at her window looking at boats on the sea |
+| `e1-story-2.png` | story card 2 | The ancient Lighthouse of Alexandria shining at night over the sea |
+| `e1-story-3.png` | story card 3 | Laila holding her Cairo Robot with a glowing light, next to her window |

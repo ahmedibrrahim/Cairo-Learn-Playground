@@ -1,0 +1,23 @@
+{
+  "character": { "id": "laila", "name": "Laila", "avatar": "char-laila.png" },
+  "cards": [
+    {
+      "text": "Meet Laila. She is 11, lives in Alexandria, and loves watching the boats on the sea.",
+      "image": "e1-story-1.png"
+    },
+    {
+      "text": "Long ago, Alexandria had one of the most famous lighthouses in the world. Its light told sailors at night: \"Hello! The shore is here.\"",
+      "image": "e1-story-2.png"
+    },
+    {
+      "text": "Laila wants her robot to be a tiny lighthouse that blinks hello to her friends from her window.",
+      "image": "e1-story-3.png"
+    }
+  ],
+  "question": {
+    "prompt": "How should a lighthouse say hello?",
+    "options": ["Blink on and off", "Stay on all the time", "Change colours"],
+    "response": "All great ideas! Let's find out which one works best."
+  },
+  "mission": "Help Laila turn her robot into a tiny lighthouse that says hello with light."
+}

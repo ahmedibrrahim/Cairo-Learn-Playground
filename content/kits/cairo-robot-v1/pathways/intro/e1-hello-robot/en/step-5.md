@@ -1,9 +1,9 @@
 ---
-title: Design your own light pattern
+title: Design Laila's lighthouse signal
 image: e1-step-5-heartbeat.png
 ---
 
-Now you are the designer. Use both lights, change the delays and play with the intensity to make a pattern of your own.
+Now you are the designer. Real lighthouses each have their own blinking pattern, so sailors know which lighthouse they are looking at. Design a signal for Laila's lighthouse: use both lights, change the delays and play with the intensity.
 
 You can change the order of blocks, add more of them, or right-click a block and choose `Duplicate` to copy it.
 
