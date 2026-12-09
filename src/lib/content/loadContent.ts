@@ -124,7 +124,7 @@ export const getProject = cache((kitId: string, pathwayId: string, projectId: st
 
   const dir = projectDir(kitId, pathwayId, projectId);
   const project = readJson<ProjectConfig>(path.join(dir, "project.json"));
-  validateProject(dir, project); // throws (and fails the build) on problems
+  validateProject(dir, project, kit); // throws (and fails the build) on problems
   const ref: ProjectRef = { kitId, pathwayId, projectId };
   return { ref, project, kit };
 });

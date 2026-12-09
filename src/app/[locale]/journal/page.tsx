@@ -5,22 +5,18 @@ import { JournalLevel } from "@/components/journal/JournalLevel";
 import { MakerJournal } from "@/components/journal/MakerJournal";
 import type { JournalMission } from "@/components/journal/journalTypes";
 import type { Locale } from "@/i18n/routing";
+import { getBadgeFacts } from "@/lib/content/badgeFacts";
+import { getFriend } from "@/lib/content/friend";
 import { missionStartHref, projectCode, projectHref } from "@/lib/content/lessonFlow";
 import {
-  getKitPathways,
   getLessonPage,
   getProject,
   getReflection,
   getStory,
   listAllProjectRefs,
-  listImages,
-  listKits,
-  listPathwayProjects,
   type ProjectRef,
 } from "@/lib/content/loadContent";
 import type { ProjectConfig } from "@/lib/content/types";
-import { imageBaseUrl } from "@/lib/content/urls";
-import type { CategoryFacts, MissionFacts } from "@/lib/rewards/badges";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Journal");
@@ -44,29 +40,8 @@ export default async function JournalPage() {
 
   const missions = loaded.map(({ ref, project }) => journalMission(ref, project, locale));
 
-  // What the badge rules need: each written mission, and each category of
-  // each theme (with whether all its missions are written yet).
-  const badgeMissions: MissionFacts[] = loaded.map(({ ref, project }) => ({
-    projectId: project.id,
-    pathwayId: ref.pathwayId,
-    category: project.category,
-    stepIds: project.steps,
-    badgesOnComplete: project.badgesOnComplete,
-  }));
-  const badgeCategories: CategoryFacts[] = listKits().flatMap((kitId) =>
-    getKitPathways(kitId).flatMap((pathway) => {
-      const written = new Set(
-        listPathwayProjects(kitId, pathway.id).filter((p) => p.exists).map((p) => p.projectId),
-      );
-      return pathway.categories.map((category) => ({
-        pathwayId: pathway.id,
-        category: category.id,
-        badge: category.badge,
-        projectIds: category.projects,
-        allWritten: category.projects.every((id) => written.has(id)),
-      }));
-    }),
-  );
+  // What the badge rules need to know about missions and categories.
+  const badgeFacts = getBadgeFacts();
 
   // "Start your first mission" opens the first written mission.
   const first = loaded[0];
@@ -86,8 +61,8 @@ export default async function JournalPage() {
       <div className="mx-auto w-full max-w-reading px-4 pb-12 sm:px-6">
         <MakerJournal
           missions={missions}
-          badgeMissions={badgeMissions}
-          badgeCategories={badgeCategories}
+          badgeMissions={badgeFacts.missions}
+          badgeCategories={badgeFacts.categories}
           startHref={startHref}
         />
       </div>
@@ -103,8 +78,6 @@ function journalMission(
 ): JournalMission {
   const story = project.hasStory ? getStory(ref, locale) : null;
   const reflection = project.hasReflect ? getReflection(ref, locale) : null;
-  const images = listImages(ref);
-  const avatar = story?.character.avatar;
 
   const stepTitles: JournalMission["stepTitles"] = {};
   const guesses: JournalMission["guesses"] = {};
@@ -122,12 +95,7 @@ function journalMission(
     category: project.category,
     stepIds: project.steps,
     stepTitles,
-    friend: story
-      ? {
-          name: story.character.name,
-          avatarUrl: avatar && images.includes(avatar) ? `${imageBaseUrl(ref)}/${avatar}` : null,
-        }
-      : null,
+    friend: getFriend(ref, project, locale),
     storyQuestion: story ? { prompt: story.question.prompt, options: story.question.options } : null,
     guesses,
     reflection: reflection?.questions ?? null,

@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { ProjectProgress } from "@/components/lesson/ProjectProgress";
 import { cardClasses } from "@/components/ui/cardClasses";
 import { Chip } from "@/components/ui/Chip";
+import { MissionFriend } from "./MissionFriend";
 import type { TrailMission } from "./trailTypes";
 
 type Props = {
@@ -55,6 +56,7 @@ export function MissionCard({ mission, isNext }: Props) {
           {t("cardTitle", { code: mission.code, title: mission.title ?? "" })}
         </h3>
         <p className="mt-1 text-muted">{mission.summary}</p>
+        {mission.friend && <MissionFriend friend={mission.friend} />}
 
         {/* mt-auto pushes this row to the bottom of the card. */}
         <div className="mt-auto flex w-full flex-wrap items-center gap-x-2 gap-y-3 pt-4">

@@ -40,7 +40,13 @@ export function Markdown({ source, imageBase, availableImages, labels }: Props) 
         <p className="my-3 leading-relaxed">{children}</p>
       ),
     ul: ({ children }) => <ul className="my-3 list-disc space-y-2 ps-6">{children}</ul>,
-    ol: ({ children }) => <ol className="my-3 list-decimal space-y-3 ps-6">{children}</ol>,
+    // `start` keeps the numbering when a picture or a paragraph sits between
+    // two numbered steps: the next one shows "4.", not "1." again.
+    ol: ({ children, start }) => (
+      <ol start={start} className="my-3 list-decimal space-y-3 ps-6">
+        {children}
+      </ol>
+    ),
     li: ({ children }) => <li className="leading-relaxed ps-1">{children}</li>,
     strong: ({ children }) => <strong className="font-bold">{children}</strong>,
     // Links are Teal 700 (5.2:1 on white) and underlined.

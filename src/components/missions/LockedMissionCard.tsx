@@ -4,6 +4,7 @@ import { Lock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cardClasses } from "@/components/ui/cardClasses";
 import { Chip } from "@/components/ui/Chip";
+import { MissionFriend } from "./MissionFriend";
 import type { TrailMission } from "./trailTypes";
 
 type Props = {
@@ -27,7 +28,8 @@ export function LockedMissionCard({ mission, status, previousCode }: Props) {
       <h3 className="text-lg font-semibold tracking-normal text-ink-3">
         {mission.title ? t("cardTitle", { code: mission.code, title: mission.title }) : mission.code}
       </h3>
-      <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+      {mission.friend && <MissionFriend friend={mission.friend} />}
+      <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1">
         <Chip tone="locked" icon={<Lock />}>
           {status === "comingSoon" ? t("comingSoon") : t("locked")}
         </Chip>

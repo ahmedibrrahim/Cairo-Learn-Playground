@@ -45,6 +45,8 @@ export type ProjectConfig = {
   difficulty: number;
   concepts: string[];
   modules: { module: string; port: number }[];
+  /** Parts already inside the robot that the mission uses, e.g. ["buzzer"] (ids from kit.json). */
+  builtIn?: string[];
   /** The friend this mission helps, e.g. "laila" (see story.json). */
   character?: string;
   steps: string[];
@@ -98,6 +100,13 @@ export type Story = {
   question: StoryQuestion;
   /** The mission in one line, e.g. "Help Laila turn her robot into a tiny lighthouse." */
   mission: string;
+};
+
+/** A mission's friend, ready to show on a page: the name and the picture's address. */
+export type Friend = {
+  name: string;
+  /** null until the drawing exists: then FriendAvatar shows a letter instead. */
+  avatarUrl: string | null;
 };
 
 export type StoryQuestion = {

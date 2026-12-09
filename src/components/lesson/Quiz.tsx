@@ -7,7 +7,9 @@ import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/buttonClasses";
 import { cardClasses } from "@/components/ui/cardClasses";
 import type { QuizQuestion } from "@/lib/content/types";
-import { useProjectProgress } from "@/lib/progress/localProgress";
+import { BadgeCircle } from "@/components/rewards/BadgeCircle";
+import { useAllProgress, useProjectProgress } from "@/lib/progress/localProgress";
+import { BADGES, earnedBadgeIds, type CategoryFacts, type MissionFacts } from "@/lib/rewards/badges";
 
 type Props = {
   projectId: string;
@@ -16,21 +18,35 @@ type Props = {
   passMark: number;
   /** Where the "finish" button goes (the theme's missions page). */
   finishHref: string;
+  /** What the badge rules need to know about missions and categories. */
+  badgeMissions: MissionFacts[];
+  badgeCategories: CategoryFacts[];
 };
 
 // The "Reflect" quiz: one question at a time. The learner picks an answer,
 // presses Check, and always sees the explanation, right or wrong.
 // For now answers are checked in the browser; when rewards become real this
 // moves to the server so the answers can't be peeked at.
-export function Quiz({ projectId, questions, passMark, finishHref }: Props) {
+export function Quiz({
+  projectId,
+  questions,
+  passMark,
+  finishHref,
+  badgeMissions,
+  badgeCategories,
+}: Props) {
   const t = useTranslations("Quiz");
-  const { recordQuiz } = useProjectProgress(projectId);
+  const tRewards = useTranslations("Rewards");
+  const { progress, recordQuiz } = useProjectProgress(projectId);
+  const allProgress = useAllProgress();
 
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [checked, setChecked] = useState(false);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
+  // Badges this quiz has just earned, shown on the result card.
+  const [newBadges, setNewBadges] = useState<string[]>([]);
 
   const question = questions[index];
   const isLast = index === questions.length - 1;
@@ -45,13 +61,28 @@ export function Quiz({ projectId, questions, passMark, finishHref }: Props) {
   function next() {
     if (isLast) {
       // `score` already includes this question (it was added in check()).
-      recordQuiz(score, score >= passMark);
+      const passed = score >= passMark;
+      setNewBadges(passed ? badgesFromPassing() : []);
+      recordQuiz(score, passed);
       setFinished(true);
       return;
     }
     setIndex(index + 1);
     setSelected(null);
     setChecked(false);
+  }
+
+  // Passing the quiz usually finishes the mission, which can earn a badge:
+  // "First Light" after E1, or "Explorer" after the last Explore mission.
+  // Badges are worked out from progress, so we compare the list before and
+  // after passing. Passing again later adds nothing, so a badge is only
+  // announced once.
+  function badgesFromPassing(): string[] {
+    const badgesWith = (all: typeof allProgress) =>
+      earnedBadgeIds({ allProgress: all, missions: badgeMissions, categories: badgeCategories });
+    const before = badgesWith(allProgress);
+    const after = badgesWith({ ...allProgress, [projectId]: { ...progress, quizPassed: true } });
+    return after.filter((id) => !before.includes(id));
   }
 
   function restart() {
@@ -86,6 +117,17 @@ export function Quiz({ projectId, questions, passMark, finishHref }: Props) {
         <p className="mt-2 text-lg text-muted">
           {passed ? t("passedText") : t("failedText", { passMark })}
         </p>
+        {BADGES.filter((badge) => newBadges.includes(badge.id)).map((badge) => (
+          <div
+            key={badge.id}
+            className="mx-auto mt-6 flex w-fit items-center gap-4 rounded-lg bg-brand-50 px-5 py-4 text-start"
+          >
+            <BadgeCircle icon={badge.icon} color={badge.color} earned />
+            <p className="text-lg font-bold">
+              {tRewards("newBadge", { name: tRewards(`badges.${badge.id}.name`) })}
+            </p>
+          </div>
+        ))}
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           {!passed && (
             <button type="button" onClick={restart} className={buttonClasses({ size: "lg" })}>

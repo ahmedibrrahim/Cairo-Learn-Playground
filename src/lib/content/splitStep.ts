@@ -3,7 +3,7 @@ import { NOT_WORKING_HEADINGS, TEST_IT_MARKERS } from "./markers";
 export type StepParts = {
   /** The main lesson text. */
   main: string;
-  /** Text of the "Test it" paragraph, without its label, or null. */
+  /** Text of the "Test it" paragraph (and a bullet list right after it), without its label, or null. */
   testIt: string | null;
   /** Everything after the "Not working?" heading, or null. */
   troubleshooting: string | null;
@@ -26,7 +26,8 @@ export function splitStep(body: string): StepParts {
   }
 
   // 2. "**Test it:**" paragraph (not indented, so not inside a list).
-  //    Paragraphs are separated by blank lines.
+  //    Paragraphs are separated by blank lines. A bullet list right after it
+  //    belongs to it, e.g. "Write down two numbers:" and the two lines.
   let testIt: string | null = null;
   const blocks = main.split(/\n{2,}/);
   const testIndex = blocks.findIndex((block) =>
@@ -35,8 +36,10 @@ export function splitStep(body: string): StepParts {
   if (testIndex !== -1) {
     const block = blocks[testIndex];
     const marker = TEST_IT_MARKERS.find((m) => block.startsWith(m)) ?? "";
-    testIt = block.slice(marker.length).trim();
-    blocks.splice(testIndex, 1);
+    let end = testIndex + 1;
+    while (blocks[end]?.startsWith("- ")) end++;
+    testIt = [block.slice(marker.length).trim(), ...blocks.slice(testIndex + 1, end)].join("\n\n");
+    blocks.splice(testIndex, end - testIndex);
     main = blocks.join("\n\n");
   }
 

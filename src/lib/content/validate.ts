@@ -69,7 +69,7 @@ export function validateUniqueProjectIds(entries: { kitId: string; pathwayId: st
 // which makes `npm run build` fail, so broken or half-translated lessons
 // never reach learners. CONTENT_FORMAT.md: "Every file in en/ must have a
 // matching file in ar/."
-export function validateProject(dir: string, project: ProjectConfig): void {
+export function validateProject(dir: string, project: ProjectConfig, kit: KitConfig): void {
   const problems: string[] = [];
   const [first, ...others] = routing.locales;
 
@@ -117,7 +117,16 @@ export function validateProject(dir: string, project: ProjectConfig): void {
     }
   }
 
-  // Stop here if files are missing: the checks below need them.
+  // The mission only uses modules, ports and built-in parts the kit has.
+  for (const { module, port } of project.modules) {
+    if (!kit.modules.some((m) => m.id === module)) problems.push(`project.json uses module "${module}", but kit.json doesn't list it`);
+    if (!kit.ports.includes(port)) problems.push(`project.json uses port ${port} for "${module}", but kit.json doesn't list that port`);
+  }
+  for (const id of project.builtIn ?? []) {
+    if (!kit.builtIn.some((part) => part.id === id)) problems.push(`project.json uses built-in part "${id}", but kit.json doesn't list it`);
+  }
+
+  // Stop here if there are problems already: the checks below need every file.
   if (problems.length === 0) {
     // 3. Every Markdown file has a title, starter programs exist, and a
     //    "guess:" block has a prompt and 2 to 4 options.

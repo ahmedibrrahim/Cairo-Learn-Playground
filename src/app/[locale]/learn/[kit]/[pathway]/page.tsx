@@ -9,6 +9,7 @@ import { MissionTrail } from "@/components/missions/MissionTrail";
 import type { TrailMission, TrailZone } from "@/components/missions/trailTypes";
 import { MissionsProgress } from "@/components/trail/MissionsProgress";
 import { buttonClasses } from "@/components/ui/buttonClasses";
+import { getFriend } from "@/lib/content/friend";
 import { kitHref, missionStartHref, projectCode, projectHref } from "@/lib/content/lessonFlow";
 import {
   getKit,
@@ -49,7 +50,7 @@ function toTrailMission(
   const loaded = getProject(kitId, pathwayId, projectId);
   if (!loaded) {
     // Not written yet: learners see it as "Coming soon".
-    return { ...base, exists: false, title: null, summary: "", minutes: 0, imageUrl: null, stepIds: [] };
+    return { ...base, exists: false, title: null, summary: "", minutes: 0, friend: null, imageUrl: null, stepIds: [] };
   }
   const intro = getLessonPage(loaded.ref, locale, "intro");
   const hasImage = intro.image && listImages(loaded.ref).includes(intro.image);
@@ -61,6 +62,7 @@ function toTrailMission(
     title: intro.title,
     summary: intro.summary ?? "",
     minutes: loaded.project.minutes,
+    friend: getFriend(loaded.ref, loaded.project, locale),
     imageUrl: hasImage ? `${imageBaseUrl(loaded.ref)}/${intro.image}` : null,
     stepIds: loaded.project.steps,
   };

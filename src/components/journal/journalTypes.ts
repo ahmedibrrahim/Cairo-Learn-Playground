@@ -1,4 +1,4 @@
-import type { CategoryId, ReflectQuestion } from "@/lib/content/types";
+import type { CategoryId, Friend, ReflectQuestion } from "@/lib/content/types";
 
 // The texts of one written mission, in the page's language, that the Maker
 // Journal needs to show a learner's saved answers. The server page reads
@@ -17,7 +17,7 @@ export type JournalMission = {
   /** Step titles by step id, e.g. for "I fixed it! · Step 4: Make it blink". */
   stepTitles: Record<string, string>;
   /** The friend from the story, if the mission has one. */
-  friend: { name: string; avatarUrl: string | null } | null;
+  friend: Friend | null;
   /** The story's tap question, if the mission has a story. */
   storyQuestion: { prompt: string; options: string[] } | null;
   /** "My guess" cards, by step id. */
