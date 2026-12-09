@@ -9,8 +9,8 @@ import { useRewards } from "@/lib/rewards/useRewards";
 // Levels use the Level colours (brand kit section 3.4): purple text on a
 // pale purple pill (6.5:1), which also reads well on the dark header.
 // It runs in the browser because XP comes from the progress saved there.
-// It is a link to the Maker Journal, where the learner sees their level,
-// badges and everything they made.
+// It is the only way into the Maker Journal page ("My Invention Lab"), where the
+// learner sees their level, badges and everything they made.
 export function LevelChip() {
   const t = useTranslations("Rewards");
   const { xp, level } = useRewards();

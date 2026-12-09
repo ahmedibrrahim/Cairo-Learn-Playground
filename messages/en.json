@@ -5,8 +5,7 @@
   },
   "SiteHeader": {
     "brand": "Cairo Learn Playground",
-    "learn": "Learn",
-    "journal": "My journal"
+    "learn": "Learn"
   },
   "Home": {
     "title": "Build it. Code it. Make it move!",
@@ -177,7 +176,7 @@
   "Rewards": {
     "levelChip": "Lv {level} · {xp} XP",
     "levelChipShort": "Lv {level}",
-    "levelChipLabel": "Level {level}, {name}, {xp} XP. Open my journal",
+    "levelChipLabel": "Level {level}, {name}, {xp} XP. Open My Invention Lab",
     "levelUpTitle": "Level up!",
     "levelUpText": "You are a {name} now (Level {level}).",
     "close": "Close",
@@ -226,7 +225,7 @@
     }
   },
   "Journal": {
-    "title": "My Maker Journal",
+    "title": "My Invention Lab",
     "privacy": "Only you can see this. It's saved in this browser.",
     "levelTitle": "Level {level}: {name}",
     "xpTotal": "{xp} XP",
@@ -238,7 +237,7 @@
     "notYet": "Not earned yet.",
     "badgeProgress": "{count} of {target}",
     "missionsTitle": "My missions",
-    "emptyTitle": "Your journal fills up as you learn",
+    "emptyTitle": "Your lab fills up as you learn",
     "emptyText": "Start your first mission. Everything you think and make will appear here.",
     "startFirst": "Start your first mission",
     "missionTitle": "{code} · {title}",

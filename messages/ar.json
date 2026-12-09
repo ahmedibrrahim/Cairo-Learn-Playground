@@ -5,8 +5,7 @@
   },
   "SiteHeader": {
     "brand": "منصة كايرو للتعلم",
-    "learn": "تعلّم",
-    "journal": "دفتري"
+    "learn": "تعلّم"
   },
   "Home": {
     "title": "ابنِه. برمجه. حرّكه!",
@@ -177,7 +176,7 @@
   "Rewards": {
     "levelChip": "مستوى {level} · {xp} نقطة",
     "levelChipShort": "مستوى {level}",
-    "levelChipLabel": "المستوى {level}، {name}، {xp} نقطة خبرة. افتح دفتري",
+    "levelChipLabel": "المستوى {level}، {name}، {xp} نقطة خبرة. افتح مختبر اختراعاتي",
     "levelUpTitle": "مستوى جديد!",
     "levelUpText": "وصلت إلى المستوى {level}: {name}.",
     "close": "إغلاق",
@@ -226,7 +225,7 @@
     }
   },
   "Journal": {
-    "title": "دفتر الصانع الخاص بي",
+    "title": "مختبر اختراعاتي",
     "privacy": "لا يراه أحد غيرك. إنه محفوظ في هذا المتصفح.",
     "levelTitle": "المستوى {level}: {name}",
     "xpTotal": "{xp} نقطة خبرة",
@@ -238,7 +237,7 @@
     "notYet": "لم تحصل عليها بعد.",
     "badgeProgress": "{count} من {target}",
     "missionsTitle": "مهماتي",
-    "emptyTitle": "يمتلئ دفترك كلما تعلّمت",
+    "emptyTitle": "يمتلئ مختبرك كلما تعلّمت",
     "emptyText": "ابدأ مهمتك الأولى، وسيظهر هنا كل ما تفكّر فيه وتصنعه.",
     "startFirst": "ابدأ مهمتك الأولى",
     "missionTitle": "{code} · {title}",

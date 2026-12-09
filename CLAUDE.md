@@ -48,7 +48,8 @@ src/app/[locale]/        pages for /en and /ar
     learn/[kit]/                 "Choose a theme": the kit's pathways, as a trail
     learn/[kit]/[pathway]/       one theme's missions, as a trail that unlocks in order
     learn/[kit]/[pathway]/[project]/...   a mission: story, intro, steps, upgrade, reflect, quiz
-    journal/                     the Maker Journal: level, charts, badges and each mission's answers
+    journal/                     the Maker Journal, shown to learners as "My Invention Lab": level,
+                                 charts, badges and each mission's answers (opened from the level chip)
 src/components/          React components (kits/, themes/, missions/, trail/, lesson/, story/,
                          reflect/, journal/, rewards/, ui/)
 src/lib/progress/        learner progress (browser-only for now) and theme/mission unlock rules
