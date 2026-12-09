@@ -9,6 +9,7 @@ import { useAllProgress } from "@/lib/progress/localProgress";
 import type { CategoryFacts, MissionFacts } from "@/lib/rewards/badges";
 import { useIsClient } from "@/lib/useIsClient";
 import { BadgeShelf } from "./BadgeShelf";
+import { JournalCharts } from "./JournalCharts";
 import { JournalMissionCard } from "./JournalMissionCard";
 import type { JournalMission } from "./journalTypes";
 
@@ -39,8 +40,13 @@ export function MakerJournal({ missions, badgeMissions, badgeCategories, startHr
       (allProgress[a.projectId].startedAt ?? "").localeCompare(allProgress[b.projectId].startedAt ?? ""),
     );
 
+  // The charts appear once there is something to draw.
+  const hasProgress = started.length > 0;
+
   return (
     <>
+      {hasProgress && <JournalCharts allProgress={allProgress} />}
+
       <BadgeShelf allProgress={allProgress} missions={badgeMissions} categories={badgeCategories} />
 
       <section aria-labelledby="missions-title" className="mt-10">
@@ -68,9 +74,14 @@ export function MakerJournal({ missions, badgeMissions, badgeCategories, startHr
 
         {started.length > 0 && (
           <ol className="mt-4 space-y-5">
-            {started.map((mission) => (
+            {started.map((mission, index) => (
               <li key={mission.projectId}>
-                <JournalMissionCard mission={mission} progress={allProgress[mission.projectId]} />
+                {/* The latest mission (the last one started) starts open. */}
+                <JournalMissionCard
+                  mission={mission}
+                  progress={allProgress[mission.projectId]}
+                  defaultOpen={index === started.length - 1}
+                />
               </li>
             ))}
           </ol>

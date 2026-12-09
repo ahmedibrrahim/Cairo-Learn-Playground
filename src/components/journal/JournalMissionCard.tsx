@@ -1,9 +1,10 @@
 "use client";
 
-import { BookOpen, Check, Lightbulb, MessageCircleHeart, Star, Trophy, Wrench, type LucideIcon } from "lucide-react";
+import { ArrowRight, BookOpen, Check, ChevronDown, Lightbulb, MessageCircleHeart, Star, Trophy, Wrench, type LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
+import { buttonClasses } from "@/components/ui/buttonClasses";
 import { ReflectionAnswers } from "@/components/reflect/ReflectionAnswers";
 import { FriendAvatar } from "@/components/story/FriendAvatar";
 import { cardClasses } from "@/components/ui/cardClasses";
@@ -14,6 +15,8 @@ import type { JournalMission } from "./journalTypes";
 type Props = {
   mission: JournalMission;
   progress: ProjectProgress;
+  /** true for the card that starts open (the latest mission). */
+  defaultOpen: boolean;
 };
 
 // One mission in the Maker Journal: the friend the learner is helping, then
@@ -21,7 +24,11 @@ type Props = {
 // answer, each guess (and whether it was right), "I fixed it!" moments, the
 // reflection, the bonus challenge and the quiz. Only what the learner has
 // actually done is shown.
-export function JournalMissionCard({ mission, progress }: Props) {
+//
+// Each card opens and closes (the latest mission starts open). <details>
+// and <summary> are built into the browser: they work with a keyboard and
+// screen readers without extra code, like the "Not working?" panel.
+export function JournalMissionCard({ mission, progress, defaultOpen }: Props) {
   const t = useTranslations("Journal");
   const finished = isProjectFinished(progress, mission.stepIds);
   const stepsDone = mission.stepIds.filter((id) => progress.steps.includes(id)).length;
@@ -32,73 +39,78 @@ export function JournalMissionCard({ mission, progress }: Props) {
   const fixedSteps = mission.stepIds.filter((id) => progress.fixed.includes(id));
 
   return (
-    <article className={cardClasses({ radius: "xl", className: "p-5 sm:p-6" })}>
-      <header className="flex items-center gap-4">
+    <details open={defaultOpen} className={cardClasses({ radius: "xl", className: "group" })}>
+      {/* The row that opens and closes the card. A <summary> may only hold
+          text and one heading, so the other parts are <span>s. */}
+      <summary className="flex cursor-pointer list-none items-center gap-4 rounded-xl p-5 transition-colors hover:bg-brand-50 group-open:rounded-b-none sm:p-6 [&::-webkit-details-marker]:hidden">
         {mission.friend && <FriendAvatar name={mission.friend.name} imageUrl={mission.friend.avatarUrl} />}
-        <div className="min-w-0 flex-1">
-          <h3 className="text-xl font-bold">
-            <Link href={mission.href} className="rounded-sm hover:text-brand-700 hover:underline">
-              {t("missionTitle", { code: mission.code, title: mission.title })}
-            </Link>
-          </h3>
+        <span className="min-w-0 flex-1">
+          <h3 className="text-xl font-bold">{t("missionTitle", { code: mission.code, title: mission.title })}</h3>
           {mission.friend && (
-            <p className="text-muted">
+            <span className="block text-muted">
               {finished ? t("helped", { name: mission.friend.name }) : t("helping", { name: mission.friend.name })}
-            </p>
+            </span>
           )}
-        </div>
-        {finished ? (
-          <Chip tone="success" icon={<Check />}>
-            {t("finished")}
-          </Chip>
-        ) : (
-          <Chip>{t("stepsDone", { done: stepsDone, total: mission.stepIds.length })}</Chip>
-        )}
-      </header>
+          <span className="mt-2 block">
+            {finished ? (
+              <Chip tone="success" icon={<Check />}>
+                {t("finished")}
+              </Chip>
+            ) : (
+              <Chip>{t("stepsDone", { done: stepsDone, total: mission.stepIds.length })}</Chip>
+            )}
+          </span>
+        </span>
+        {/* The arrow turns upside down when the card is open. */}
+        <ChevronDown aria-hidden="true" className="size-6 shrink-0 text-brand-700 transition-transform group-open:rotate-180" />
+      </summary>
 
-      <ul className="mt-5 space-y-3">
-        {progress.story && mission.storyQuestion && mission.friend && (
-          <Moment icon={BookOpen} label={t("storyAnswer", { name: mission.friend.name })}>
-            <p className="text-base text-muted">{mission.storyQuestion.prompt}</p>
-            <p className="text-lg font-semibold">{mission.storyQuestion.options[progress.story.answer]}</p>
-          </Moment>
-        )}
-
-        {guessSteps.map((stepId) => {
-          const saved = progress.guesses[stepId];
-          const guess = mission.guesses[stepId];
-          return (
-            <Moment key={stepId} icon={Lightbulb} label={t("guessLabel", { number: stepNumber(stepId) })}>
-              <p className="text-base text-muted">{guess.prompt}</p>
-              <p className="text-lg font-semibold">{guess.options[saved.guess]}</p>
-              <p className="text-base text-ink-3">{t(`checks.${saved.check ?? "notChecked"}`)}</p>
+      <div className="border-t border-line px-5 pb-5 sm:px-6 sm:pb-6">
+        <ul className="mt-5 space-y-3">
+          {progress.story && mission.storyQuestion && mission.friend && (
+            <Moment icon={BookOpen} label={t("storyAnswer", { name: mission.friend.name })}>
+              <p className="text-base text-muted">{mission.storyQuestion.prompt}</p>
+              <p className="text-lg font-semibold">{mission.storyQuestion.options[progress.story.answer]}</p>
             </Moment>
-          );
-        })}
+          )}
 
-        {fixedSteps.map((stepId) => (
-          <Moment key={stepId} icon={Wrench} label={t("fixedLabel")}>
-            <p className="text-lg font-semibold">
-              {t("fixedStep", { number: stepNumber(stepId), title: mission.stepTitles[stepId] ?? "" })}
-            </p>
-          </Moment>
-        ))}
+          {guessSteps.map((stepId) => {
+            const saved = progress.guesses[stepId];
+            const guess = mission.guesses[stepId];
+            return (
+              <Moment key={stepId} icon={Lightbulb} label={t("guessLabel", { number: stepNumber(stepId) })}>
+                <p className="text-base text-muted">{guess.prompt}</p>
+                <p className="text-lg font-semibold">{guess.options[saved.guess]}</p>
+                <p className="text-base text-ink-3">{t(`checks.${saved.check ?? "notChecked"}`)}</p>
+              </Moment>
+            );
+          })}
 
-        {progress.reflection && mission.reflection && (
-          <Moment icon={MessageCircleHeart} label={t("reflection")}>
-            <ReflectionAnswers questions={mission.reflection} answers={progress.reflection.answers} />
-          </Moment>
-        )}
+          {fixedSteps.map((stepId) => (
+            <Moment key={stepId} icon={Wrench} label={t("fixedLabel")}>
+              <p className="text-lg font-semibold">
+                {t("fixedStep", { number: stepNumber(stepId), title: mission.stepTitles[stepId] ?? "" })}
+              </p>
+            </Moment>
+          ))}
 
-        {progress.upgradeDone && (
-          <Moment icon={Star} label={t("upgradeDone")} />
-        )}
+          {progress.reflection && mission.reflection && (
+            <Moment icon={MessageCircleHeart} label={t("reflection")}>
+              <ReflectionAnswers questions={mission.reflection} answers={progress.reflection.answers} />
+            </Moment>
+          )}
 
-        {progress.quizPassed && (
-          <Moment icon={Trophy} label={t("quizPassed")} />
-        )}
-      </ul>
-    </article>
+          {progress.upgradeDone && <Moment icon={Star} label={t("upgradeDone")} />}
+
+          {progress.quizPassed && <Moment icon={Trophy} label={t("quizPassed")} />}
+        </ul>
+
+        <Link href={mission.href} className={buttonClasses({ variant: "secondary", className: "mt-5" })}>
+          {t("openMission")}
+          <ArrowRight className="size-5 rtl:-scale-x-100" />
+        </Link>
+      </div>
+    </details>
   );
 }
 
