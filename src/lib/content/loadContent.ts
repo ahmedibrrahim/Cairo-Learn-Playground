@@ -11,6 +11,7 @@ import {
   projectDir,
   readJson,
   relative,
+  setupDir,
 } from "./paths";
 import type {
   CategoryId,
@@ -20,9 +21,10 @@ import type {
   ProjectConfig,
   Quiz,
   Reflection,
+  SetupConfig,
   Story,
 } from "./types";
-import { validateKit, validateProject, validateUniqueProjectIds } from "./validate";
+import { validateKit, validateProject, validateSetup, validateUniqueProjectIds } from "./validate";
 
 // Functions that read lesson content from the content/ folder.
 // They run on the server only (they use the file system), mostly while the
@@ -65,6 +67,17 @@ export const getKit = cache((kitId: string): KitConfig | null => {
   const kit = readJson<KitConfig>(path.join(kitDir(kitId), "kit.json"));
   validateKit(kitId, kit); // throws (and fails the build) on problems
   return kit;
+});
+
+/**
+ * Reads and checks a kit's setup/setup.json (its "Before you start" page).
+ * Returns null if the kit has no setup/ folder: then it has no such page.
+ */
+export const getSetup = cache((kitId: string): SetupConfig | null => {
+  if (!getKit(kitId) || !fs.existsSync(setupDir(kitId))) return null;
+  const setup = readJson<SetupConfig>(path.join(setupDir(kitId), "setup.json"));
+  validateSetup(setupDir(kitId), setup); // throws (and fails the build) on problems
+  return setup;
 });
 
 /** The kit's pathways, in the order kit.json lists them. */
@@ -144,26 +157,27 @@ export const listPathwayProjectSteps = cache((kitId: string, pathwayId: string) 
 
 /** Reads one Markdown page: "intro", a step such as "step-1", or "upgrade". */
 export const getLessonPage = cache(
-  (ref: ProjectRef, locale: Locale, page: string): LessonPage => {
-    const filePath = path.join(
-      projectDir(ref.kitId, ref.pathwayId, ref.projectId),
-      locale,
-      `${page}.md`,
-    );
-    const { data, blocks, body } = parseFrontMatter(
-      fs.readFileSync(filePath, "utf8"),
-      relative(filePath),
-    );
-    return {
-      title: data.title,
-      summary: data.summary,
-      image: data.image,
-      starter: data.starter,
-      guess: toGuess(blocks.guess),
-      body,
-    };
-  },
+  (ref: ProjectRef, locale: Locale, page: string): LessonPage =>
+    readPage(path.join(projectDir(ref.kitId, ref.pathwayId, ref.projectId), locale, `${page}.md`)),
 );
+
+/** Reads one part of a kit's "Before you start" page, e.g. "gather". */
+export const getSetupPart = cache(
+  (kitId: string, locale: Locale, part: string): LessonPage =>
+    readPage(path.join(setupDir(kitId), locale, `${part}.md`)),
+);
+
+function readPage(filePath: string): LessonPage {
+  const { data, blocks, body } = parseFrontMatter(fs.readFileSync(filePath, "utf8"), relative(filePath));
+  return {
+    title: data.title,
+    summary: data.summary,
+    image: data.image,
+    starter: data.starter,
+    guess: toGuess(blocks.guess),
+    body,
+  };
+}
 
 /**
  * Turns a "guess:" front matter block into a Guess, or undefined if the step
@@ -194,13 +208,21 @@ export const getQuiz = cache((ref: ProjectRef, locale: Locale): Quiz => {
 });
 
 /** File names of the pictures that exist in the project's images/ folder. */
-export const listImages = cache((ref: ProjectRef): string[] => {
-  const dir = path.join(projectDir(ref.kitId, ref.pathwayId, ref.projectId), "images");
+export const listImages = cache((ref: ProjectRef): string[] =>
+  imagesIn(path.join(projectDir(ref.kitId, ref.pathwayId, ref.projectId), "images")),
+);
+
+/** File names of the pictures that exist for a kit's "Before you start" page. */
+export const listSetupImages = cache((kitId: string): string[] =>
+  imagesIn(path.join(setupDir(kitId), "images")),
+);
+
+function imagesIn(dir: string): string[] {
   if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir)
     .filter((file) => IMAGE_EXTENSIONS.includes(path.extname(file).toLowerCase()));
-});
+}
 
 /** The text of a starter program (.cairo file) from the project's starters/ folder. */
 export function getStarter(ref: ProjectRef, fileName: string): string {

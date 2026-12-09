@@ -16,4 +16,4 @@ Time to test your parking sensor the way Amm Fathy would.
 ## Not working?
 
 - **The driver stops too late:** make the "very close" zone bigger, for example `distance < 15`.
-- **The robot turns off when unplugged:** check the battery is charged and the switch is on.
+- **The robot turns off when unplugged:** check the battery is charged and the switch is on. See [how to charge it safely](/learn/cairo-robot-v1/before-you-start#safety).

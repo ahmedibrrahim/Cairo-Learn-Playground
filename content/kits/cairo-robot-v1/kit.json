@@ -14,9 +14,9 @@
     { "id": "buzzer", "name": { "en": "Buzzer", "ar": "الجرس" } }
   ],
   "modules": [
-    { "id": "leds", "name": { "en": "LEDs module", "ar": "وحدة الأضواء" } },
-    { "id": "servo", "name": { "en": "Servo module", "ar": "وحدة السيرفو" } },
-    { "id": "ldr", "name": { "en": "Light sensor (LDR) module", "ar": "وحدة حساس الضوء" } },
-    { "id": "ultrasonic", "name": { "en": "Ultrasonic sensor module", "ar": "وحدة حساس المسافة" } }
+    { "id": "leds", "port": 1, "name": { "en": "LEDs module", "ar": "وحدة الأضواء" } },
+    { "id": "servo", "port": 4, "name": { "en": "Servo module", "ar": "وحدة السيرفو" } },
+    { "id": "ldr", "port": 3, "name": { "en": "Light sensor (LDR) module", "ar": "وحدة حساس الضوء" } },
+    { "id": "ultrasonic", "port": 2, "name": { "en": "Ultrasonic sensor module", "ar": "وحدة حساس المسافة" } }
   ]
 }

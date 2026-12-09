@@ -1,0 +1,12 @@
+{
+  "parts": ["gather", "install", "connect", "ports", "safety"],
+  "agent": {
+    "version": "1.0.1",
+    "releasesUrl": "https://github.com/ahmedibrrahim/Cairo-Code-Agent/releases",
+    "files": {
+      "windows": "Cairo-Code-Agent-{version}-win-x64.exe",
+      "macApple": "Cairo-Code-Agent-{version}-mac-arm64.dmg",
+      "macIntel": "Cairo-Code-Agent-{version}-mac-x64.dmg"
+    }
+  }
+}

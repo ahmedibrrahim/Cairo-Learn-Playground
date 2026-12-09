@@ -7,15 +7,17 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { MissionTrail } from "@/components/missions/MissionTrail";
 import type { TrailMission, TrailZone } from "@/components/missions/trailTypes";
+import { SetupReminder } from "@/components/setup/SetupReminder";
 import { MissionsProgress } from "@/components/trail/MissionsProgress";
 import { buttonClasses } from "@/components/ui/buttonClasses";
 import { getFriend } from "@/lib/content/friend";
-import { kitHref, missionStartHref, projectCode, projectHref } from "@/lib/content/lessonFlow";
+import { kitHref, missionStartHref, projectCode, projectHref, setupHref } from "@/lib/content/lessonFlow";
 import {
   getKit,
   getLessonPage,
   getPathway,
   getProject,
+  getSetup,
   listImages,
   listPathwayParams,
   listPathwayProjectSteps,
@@ -100,6 +102,10 @@ export default async function ThemeMissionsPage({
   }));
   const missions = zones.flatMap((zone) => zone.missions);
 
+  // "Before you start", if the kit has it, and the kit's very first mission.
+  const setup = getSetup(kitId);
+  const firstMission = listPathwayProjectSteps(kitId, kit.pathways[0]).find((m) => m.exists) ?? null;
+
   return (
     <main className="flex flex-1 flex-col">
       {/* The Ink brand band (section 6.1), carrying on from the header. */}
@@ -136,6 +142,14 @@ export default async function ThemeMissionsPage({
       {/* The trail lines up with the band's text and stays at a readable width. */}
       <div className="mx-auto w-full max-w-page px-4 py-10 sm:px-6">
         <div className="max-w-3xl">
+          {setup && (
+            <SetupReminder
+              kitId={kitId}
+              href={setupHref(kitId)}
+              partIds={setup.parts}
+              firstMission={firstMission}
+            />
+          )}
           <MissionTrail zones={zones} previousTheme={previousTheme} />
         </div>
       </div>

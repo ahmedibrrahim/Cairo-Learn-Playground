@@ -2,8 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { routing } from "@/i18n/routing";
 import { parseFrontMatter } from "./frontMatter";
+import { SETUP_PAGE } from "./lessonFlow";
 import { kitDir, listFolders, pathwayDir, readJson, relative } from "./paths";
-import type { KitConfig, PathwayConfig, ProjectConfig, Quiz, Reflection, Story } from "./types";
+import type { KitConfig, PathwayConfig, ProjectConfig, Quiz, Reflection, SetupConfig, Story } from "./types";
 
 // Checks kit.json. Like validateProject below, any problem throws an error
 // and stops `npm run build`.
@@ -27,6 +28,19 @@ export function validateKit(kitId: string, kit: KitConfig): void {
   for (const id of folders) {
     if (!listed.includes(id)) problems.push(`pathways/${id}/ exists, but "pathways" doesn't list it`);
   }
+  if (listed.includes(SETUP_PAGE)) {
+    problems.push(`a pathway can't be called "${SETUP_PAGE}": that address is the "Before you start" page`);
+  }
+
+  // Every module says which port it uses, and no two share one (learners
+  // see this as the port map on the "Before you start" page).
+  const portOwner = new Map<number, string>();
+  for (const { id, port } of kit.modules) {
+    if (!kit.ports.includes(port)) problems.push(`module "${id}" needs a "port" from the kit's "ports"`);
+    const owner = portOwner.get(port);
+    if (owner) problems.push(`modules "${owner}" and "${id}" both use port ${port}`);
+    portOwner.set(port, id);
+  }
 
   // 3. Each pathway.json says it belongs to this kit, under its own folder name,
   //    and has its title and summary in every language (learners see a pathway
@@ -45,6 +59,34 @@ export function validateKit(kitId: string, kit: KitConfig): void {
     throw new Error(
       `Content error in ${relative(path.join(kitDir(kitId), "kit.json"))}:\n- ${problems.join("\n- ")}`,
     );
+  }
+}
+
+// Checks a kit's setup/ folder (its "Before you start" page): every part, and
+// the install steps for each system, exist in every language with a title.
+export function validateSetup(dir: string, setup: SetupConfig): void {
+  const problems: string[] = [];
+  const pages = [...setup.parts, ...(setup.parts.includes("install") ? ["install-windows", "install-mac"] : [])];
+  for (const locale of routing.locales) {
+    for (const page of pages) {
+      const filePath = path.join(dir, locale, `${page}.md`);
+      if (!fs.existsSync(filePath)) {
+        problems.push(`${locale}/${page}.md is missing`);
+        continue;
+      }
+      const { data } = parseFrontMatter(fs.readFileSync(filePath, "utf8"), relative(filePath));
+      if (!data.title) problems.push(`${locale}/${page}.md has no title`);
+    }
+    // A file that setup.json doesn't list would never be shown.
+    const folder = path.join(dir, locale);
+    const files = fs.existsSync(folder) ? fs.readdirSync(folder) : [];
+    for (const file of files.filter((f) => f.endsWith(".md"))) {
+      if (!pages.includes(file.slice(0, -3))) problems.push(`${locale}/${file} exists, but setup.json "parts" doesn't list it`);
+    }
+  }
+  if (!/^\d+\.\d+\.\d+$/.test(setup.agent?.version ?? "")) problems.push(`setup.json "agent.version" must look like "1.0.1"`);
+  if (problems.length > 0) {
+    throw new Error(`Content error in ${relative(dir)}:\n- ${problems.join("\n- ")}`);
   }
 }
 
@@ -119,8 +161,9 @@ export function validateProject(dir: string, project: ProjectConfig, kit: KitCon
 
   // The mission only uses modules, ports and built-in parts the kit has.
   for (const { module, port } of project.modules) {
-    if (!kit.modules.some((m) => m.id === module)) problems.push(`project.json uses module "${module}", but kit.json doesn't list it`);
-    if (!kit.ports.includes(port)) problems.push(`project.json uses port ${port} for "${module}", but kit.json doesn't list that port`);
+    const inKit = kit.modules.find((m) => m.id === module);
+    if (!inKit) problems.push(`project.json uses module "${module}", but kit.json doesn't list it`);
+    else if (inKit.port !== port) problems.push(`project.json uses port ${port} for "${module}", but the kit's port map (kit.json) says port ${inKit.port}`);
   }
   for (const id of project.builtIn ?? []) {
     if (!kit.builtIn.some((part) => part.id === id)) problems.push(`project.json uses built-in part "${id}", but kit.json doesn't list it`);

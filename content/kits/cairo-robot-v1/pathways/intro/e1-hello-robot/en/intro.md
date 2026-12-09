@@ -19,4 +19,4 @@ Laila needs a tiny lighthouse, and your Cairo Robot is perfect for the job. Your
 
 - Your Cairo Robot and its USB cable
 - The LEDs module
-- A computer with **Google Chrome** or **Microsoft Edge**, and the **Cairo Code Agent** app installed (see the Before you start page)
+- A computer with **Google Chrome** or **Microsoft Edge**, and the **Cairo Code Agent** app installed (see [Before you start](/learn/cairo-robot-v1/before-you-start))

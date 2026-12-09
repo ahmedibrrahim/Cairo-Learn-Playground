@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import ReactMarkdown, { type Components, type ExtraProps } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { TIP_LABELS } from "@/lib/content/markers";
+import { Link } from "@/i18n/navigation";
 import { InlineCode } from "@/components/ui/InlineCode";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 
@@ -14,6 +15,8 @@ type Props = {
   availableImages: string[];
   labels: { imagePlaceholder: string; tip: string };
 };
+
+const LINK_CLASSES = "font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800";
 
 // Turns lesson Markdown into page content, drawing a few things our own way:
 // - inline code (block and button names) is always left-to-right,
@@ -49,17 +52,19 @@ export function Markdown({ source, imageBase, availableImages, labels }: Props) 
     ),
     li: ({ children }) => <li className="leading-relaxed ps-1">{children}</li>,
     strong: ({ children }) => <strong className="font-bold">{children}</strong>,
-    // Links are Teal 700 (5.2:1 on white) and underlined.
-    a: ({ href, children }) => (
-      <a
-        href={href}
-        className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800"
-        target="_blank"
-        rel="noreferrer"
-      >
-        {children}
-      </a>
-    ),
+    // Links are Teal 700 (5.2:1 on white) and underlined. A link to another
+    // page of this site starts with "/learn" (no /en or /ar): it keeps the
+    // learner's language and opens in the same tab. Other links get a new tab.
+    a: ({ href, children }) =>
+      href?.startsWith("/") ? (
+        <Link href={href} className={LINK_CLASSES}>
+          {children}
+        </Link>
+      ) : (
+        <a href={href} className={LINK_CLASSES} target="_blank" rel="noreferrer">
+          {children}
+        </a>
+      ),
     // Block names, buttons and values from the (English) playground.
     code: ({ children }) => <InlineCode>{children}</InlineCode>,
     // A code block (brand kit section 7.9): dark background, code font,

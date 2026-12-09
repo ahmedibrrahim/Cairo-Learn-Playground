@@ -19,4 +19,4 @@ image: e1-final.gif
 
 - روبوت كايرو وكابل USB الخاص به
 - وحدة الأضواء (LEDs)
-- جهاز كمبيوتر عليه متصفح **Google Chrome** أو **Microsoft Edge**، وتطبيق **Cairo Code Agent** مثبّت (راجع صفحة «قبل أن تبدأ»)
+- جهاز كمبيوتر عليه متصفح **Google Chrome** أو **Microsoft Edge**، وتطبيق **Cairo Code Agent** مثبّت (راجع صفحة [قبل أن تبدأ](/learn/cairo-robot-v1/before-you-start))
