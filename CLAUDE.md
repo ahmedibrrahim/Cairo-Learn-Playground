@@ -47,15 +47,18 @@ src/app/[locale]/        pages for /en and /ar
     learn/                       "Choose your robot" (one card per kit)
     learn/[kit]/                 "Choose a theme": the kit's pathways, as a trail
     learn/[kit]/[pathway]/       one theme's missions, as a trail that unlocks in order
-    learn/[kit]/[pathway]/[project]/...   a mission: intro, steps, upgrade, quiz
-src/components/          React components (kits/, themes/, missions/, trail/, lesson/, ui/)
+    learn/[kit]/[pathway]/[project]/...   a mission: story, intro, steps, upgrade, reflect, quiz
+    journal/                     the Maker Journal: level, charts, badges and each mission's answers
+src/components/          React components (kits/, themes/, missions/, trail/, lesson/, story/,
+                         reflect/, journal/, rewards/, ui/)
 src/lib/progress/        learner progress (browser-only for now) and theme/mission unlock rules
+src/lib/rewards/         XP amounts, levels and badges, worked out from the saved progress
 src/lib/supabase/        Supabase clients (browser + server)
 src/lib/content/         reading MDX lessons from content/
 messages/en.json         English interface text
 messages/ar.json         Arabic interface text
 content/kits/<kit>/pathways/<pathway>/<project>/
-    project.json         category, minutes, concepts, rewards, unlocks, checklist
+    project.json         category, minutes, concepts, character, hasStory/hasReflect, badges, unlocks
     en/intro.md, en/step-1.md ...   English lesson files (front matter + Markdown)
     en/story.json, en/think.json, en/reflect.json   story, Think cards, reflection
     ar/...                          the same files in Arabic
@@ -111,6 +114,8 @@ scripts/                 small Node scripts such as content:sync
   **Never** run commands against the production project (`cairo-learn-prod`);
   Ahmed applies production migrations himself after testing.
 - Reward amounts live in the `reward_rules` table, not in code.
+  Until Supabase is connected, they are constants in `src/lib/rewards/rules.ts`
+  (one place, so they are easy to move).
 
 ## Embedded playground
 - Lesson pages show steps on one side and the playground in an iframe on the other

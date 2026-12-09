@@ -258,6 +258,28 @@
     "fixedStep": "Step {number}: {title}",
     "reflection": "My reflection",
     "upgradeDone": "Bonus challenge done",
-    "quizPassed": "Quiz passed"
+    "quizPassed": "Quiz passed",
+    "chartsTitle": "How I'm growing",
+    "xpChartTitle": "Where my XP came from",
+    "xpValue": "{xp} XP",
+    "xpSources": {
+      "story": "Story answers",
+      "steps": "Steps done",
+      "guesses": "Guesses checked",
+      "fixes": "Fixes",
+      "reflection": "Reflections",
+      "quiz": "Quizzes passed",
+      "upgrade": "Bonus challenges"
+    },
+    "guessChartTitle": "How my guesses went",
+    "guessTotal": "{count, plural, one {# guess} other {# guesses}}",
+    "guessParts": {
+      "right": "My guess was right",
+      "surprised": "The robot surprised me",
+      "notChecked": "Not checked yet"
+    },
+    "guessChartEmpty": "Make a guess in a mission to see this chart.",
+    "guessChartNote": "Every surprise teaches you something new!",
+    "openMission": "Open mission"
   }
 }
