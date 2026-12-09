@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { currentLocale } from "@/i18n/currentLocale";
 import { Quiz } from "@/components/lesson/Quiz";
 import { StepNav } from "@/components/lesson/StepNav";
+import { getBadgeFacts } from "@/lib/content/badgeFacts";
 import { getFlow, getNeighbours, pathwayHref } from "@/lib/content/lessonFlow";
 import { getLessonPage, getProject, getQuiz, listProjectParams } from "@/lib/content/loadContent";
 
@@ -33,6 +34,7 @@ export default async function QuizPage({
   const t = await getTranslations("Quiz");
   const tStep = await getTranslations("Step");
   const { questions } = getQuiz(loaded.ref, locale);
+  const badgeFacts = getBadgeFacts();
   const intro = getLessonPage(loaded.ref, locale, "intro");
   const { previous } = getNeighbours(getFlow(kit, pathway, loaded.project), "quiz");
 
@@ -49,6 +51,8 @@ export default async function QuizPage({
           questions={questions}
           passMark={Math.ceil(questions.length * PASS_RATIO)}
           finishHref={pathwayHref(kit, pathway)}
+          badgeMissions={badgeFacts.missions}
+          badgeCategories={badgeFacts.categories}
         />
 
         <StepNav

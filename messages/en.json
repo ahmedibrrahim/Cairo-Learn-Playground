@@ -54,6 +54,7 @@
     "quizNext": "Next: the quiz",
     "finished": "Finished",
     "cardTitle": "{code} · {title}",
+    "helpFriend": "Help {name}",
     "missionsDone": "{done} of {total} missions done"
   },
   "Project": {
@@ -178,7 +179,8 @@
     "levelChipShort": "Lv {level}",
     "levelChipLabel": "Level {level}, {name}, {xp} XP. Open My Invention Lab",
     "levelUpTitle": "Level up!",
-    "levelUpText": "You are a {name} now (Level {level}).",
+    "levelUpText": "You reached level {level}: {name}.",
+    "newBadge": "New badge: {name}",
     "close": "Close",
     "levels": {
       "spark": "Spark",

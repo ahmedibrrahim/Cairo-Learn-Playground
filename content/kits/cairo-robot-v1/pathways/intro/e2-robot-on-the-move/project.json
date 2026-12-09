@@ -15,6 +15,9 @@
       "port": 1
     }
   ],
+  "builtIn": [
+    "motors"
+  ],
   "character": "teta-samira",
   "steps": [
     "step-1",

@@ -137,7 +137,8 @@ list exactly the folders in `pathways/`.
 | `minutes` | Estimated time to finish |
 | `difficulty` | 1 (easiest) to 3 |
 | `concepts` | Ids of concepts the project introduces |
-| `modules` | Modules needed and the port each one uses |
+| `modules` | Modules needed and the port each one uses. Both must be listed in `kit.json` |
+| `builtIn` | Optional. Parts already inside the robot that the mission uses, e.g. `["motors", "buzzer"]`. The ids come from `kit.json` → `builtIn` |
 | `character` | Optional. The id of the friend the mission helps, e.g. `laila`. Must match `story.json` → `character.id` |
 | `steps` | Step file names in order, without `.md` |
 | `hasStory` | `true` if `story.json` exists (in every language). Explore missions need one |
@@ -151,7 +152,8 @@ There is no `rewards` field: XP amounts are the same for every mission
 (LEARNING-DESIGN.md section 6). There are no diamonds.
 
 The build fails if a `has...` switch is `true` but its file is missing in a language,
-or if the file exists but its switch isn't `true` (it would never be shown).
+or if the file exists but its switch isn't `true` (it would never be shown). It also fails
+if the mission uses a module, port or built-in part that `kit.json` doesn't list.
 
 ## Markdown files (intro, steps, upgrade)
 
@@ -192,6 +194,7 @@ Writing conventions the renderer must support:
   including on Arabic pages, because the playground is in English.
 - **Test it**: a paragraph starting with `**Test it:**` (English) or `**جرّب:**` (Arabic)
   is the step's check. Render it as a highlighted box near the "I did it!" button.
+  A bullet list right after it goes in the box too.
 - **Not working?**: a `## Not working?` heading (English) or `## لا يعمل؟` (Arabic)
   starts the troubleshooting section. Everything after it, to the end of the file,
   goes into a collapsible panel that is closed by default.
