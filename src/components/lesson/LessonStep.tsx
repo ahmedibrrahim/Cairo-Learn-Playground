@@ -14,6 +14,8 @@ import type { ProjectConfig } from "@/lib/content/types";
 import { imageBaseUrl } from "@/lib/content/urls";
 import { XP } from "@/lib/rewards/rules";
 import { DownloadStarterButton } from "./DownloadStarterButton";
+import { GuessCard } from "./GuessCard";
+import { GuessCheck } from "./GuessCheck";
 import { IDidItButton } from "./IDidItButton";
 import { Markdown } from "./Markdown";
 import { StepNav } from "./StepNav";
@@ -30,8 +32,8 @@ type Props = {
 };
 
 // The content of a step (or the Upgrade page), shown beside the playground:
-// progress, title, download button, text, Test it, "I did it!",
-// "Not working?" and Back/Next.
+// progress, title, "My guess" (if the step has one), download button, text,
+// Test it, "I did it!", "Was your guess right?", "Not working?" and Back/Next.
 export async function LessonStep({ projectRef, project, locale, pageId }: Props) {
   const t = await getTranslations("Step");
   const tLesson = await getTranslations("Lesson");
@@ -43,6 +45,8 @@ export async function LessonStep({ projectRef, project, locale, pageId }: Props)
   const steps = flow.filter((p) => p.kind === "step");
   const stepNumber = steps.findIndex((p) => p.id === pageId) + 1;
   const isUpgrade = pageId === "upgrade";
+  // Guesses belong to steps; the Upgrade page never asks for one.
+  const guess = isUpgrade ? undefined : page.guess;
 
   const markdownProps = {
     imageBase: imageBaseUrl(projectRef),
@@ -90,6 +94,8 @@ export async function LessonStep({ projectRef, project, locale, pageId }: Props)
       {/* Lesson step titles use the H2 size, 24 px (section 4.2). */}
       <h1 className="mt-3 text-2xl font-bold">{page.title}</h1>
 
+      {guess && <GuessCard projectId={project.id} stepId={pageId} guess={guess} />}
+
       {page.starter && (
         <DownloadStarterButton fileName={page.starter} content={getStarter(projectRef, page.starter)} />
       )}
@@ -106,8 +112,14 @@ export async function LessonStep({ projectRef, project, locale, pageId }: Props)
 
       <IDidItButton projectId={project.id} pageId={pageId} />
 
+      {guess && <GuessCheck projectId={project.id} stepId={pageId} guess={guess} />}
+
       {parts.troubleshooting && (
-        <TroubleshootingPanel label={tLesson("notWorking")}>
+        <TroubleshootingPanel
+          label={tLesson("notWorking")}
+          projectId={project.id}
+          stepId={isUpgrade ? undefined : pageId}
+        >
           <Markdown source={parts.troubleshooting} {...markdownProps} />
         </TroubleshootingPanel>
       )}
