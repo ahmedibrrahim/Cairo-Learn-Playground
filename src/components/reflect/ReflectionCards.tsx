@@ -12,6 +12,7 @@ import { TapOption } from "@/components/ui/TapOption";
 import type { ReflectQuestion, Reflection } from "@/lib/content/types";
 import { useProjectProgress } from "@/lib/progress/localProgress";
 import { XP } from "@/lib/rewards/rules";
+import { ReflectionAnswers, hasAnswer, type ReflectionAnswerMap } from "./ReflectionAnswers";
 
 type Props = {
   projectId: string;
@@ -20,8 +21,7 @@ type Props = {
   quizHref: string;
 };
 
-/** Answers by question id: an option's position for taps, words for text. */
-type Answers = Record<string, number | string>;
+type Answers = ReflectionAnswerMap;
 
 /** The longest text answer if reflect.json doesn't say (Explore and Design). */
 const DEFAULT_MAX_CHARS = 80;
@@ -149,12 +149,6 @@ export function ReflectionCards({ projectId, reflection, quizHref }: Props) {
   );
 }
 
-/** true when a question has a real answer (a tap, or some words). */
-function hasAnswer(value: number | string | undefined) {
-  if (value === undefined) return false;
-  return typeof value === "string" ? value.trim() !== "" : true;
-}
-
 // One question: big emoji buttons, tap choices, or one short line of text.
 function QuestionScreen({
   question,
@@ -247,25 +241,9 @@ function DoneScreen({ questions, answers }: { questions: ReflectQuestion[]; answ
       </p>
 
       <h3 className="mt-6 font-bold">{t("yourAnswers")}</h3>
-      <dl className="mt-2 divide-y divide-line">
-        {questions
-          .filter((question) => hasAnswer(answers[question.id]))
-          .map((question) => {
-            const value = answers[question.id];
-            const text = typeof value === "number" ? question.options?.[value] : value;
-            return (
-              <div key={question.id} className="py-3">
-                <dt className="text-base text-muted">{question.prompt}</dt>
-                <dd
-                  dir={question.type === "text" ? "auto" : undefined}
-                  className={question.type === "emoji" ? "mt-1 text-3xl" : "mt-1 text-lg font-semibold"}
-                >
-                  {text}
-                </dd>
-              </div>
-            );
-          })}
-      </dl>
+      <div className="mt-2">
+        <ReflectionAnswers questions={questions} answers={answers} />
+      </div>
     </div>
   );
 }

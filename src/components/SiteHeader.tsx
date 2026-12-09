@@ -39,6 +39,14 @@ export async function SiteHeader() {
           <NavLink href="/learn" section="/learn">
             {t("learn")}
           </NavLink>
+          {/* "My journal" is hidden on phones to keep the header on one
+              line; there, the level chip (which also opens the journal) is
+              the way in. */}
+          <span className="hidden md:contents">
+            <NavLink href="/journal" section="/journal">
+              {t("journal")}
+            </NavLink>
+          </span>
           <LevelChip />
           <LanguageSwitcher />
         </nav>
