@@ -1,0 +1,38 @@
+{
+  "id": "e5-parking-sensor",
+  "order": 5,
+  "category": "explore",
+  "minutes": 55,
+  "difficulty": 2,
+  "concepts": [
+    "ultrasonic",
+    "buzzer",
+    "else-if"
+  ],
+  "modules": [
+    {
+      "module": "ultrasonic",
+      "port": 2
+    },
+    {
+      "module": "leds",
+      "port": 1
+    }
+  ],
+  "builtIn": [
+    "buzzer"
+  ],
+  "character": "amm-fathy",
+  "steps": [
+    "step-1",
+    "step-2",
+    "step-3",
+    "step-4",
+    "step-5"
+  ],
+  "hasStory": true,
+  "hasReflect": true,
+  "hasUpgrade": true,
+  "badgesOnComplete": [],
+  "unlocks": "e6-dont-bump-me"
+}

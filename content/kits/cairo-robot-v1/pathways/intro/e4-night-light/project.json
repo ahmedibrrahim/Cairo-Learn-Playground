@@ -1,0 +1,36 @@
+{
+  "id": "e4-night-light",
+  "order": 4,
+  "category": "explore",
+  "minutes": 60,
+  "difficulty": 2,
+  "concepts": [
+    "ldr-input",
+    "serial-plotter",
+    "if-else",
+    "comparing"
+  ],
+  "modules": [
+    {
+      "module": "ldr",
+      "port": 3
+    },
+    {
+      "module": "leds",
+      "port": 1
+    }
+  ],
+  "character": "khalto-mona",
+  "steps": [
+    "step-1",
+    "step-2",
+    "step-3",
+    "step-4",
+    "step-5"
+  ],
+  "hasStory": true,
+  "hasReflect": true,
+  "hasUpgrade": true,
+  "badgesOnComplete": [],
+  "unlocks": "e5-parking-sensor"
+}

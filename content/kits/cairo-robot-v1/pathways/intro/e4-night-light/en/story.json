@@ -1,0 +1,31 @@
+{
+  "character": {
+    "id": "khalto-mona",
+    "name": "Khalto Mona",
+    "avatar": "char-khalto-mona.png"
+  },
+  "cards": [
+    {
+      "text": "This is Khalto Mona, your mum's sister. Every Ramadan, she hangs a colourful fanoos on her balcony.",
+      "image": "e4-story-1.png"
+    },
+    {
+      "text": "She lights it every evening at Maghrib, when the sun sets and the family sits down for iftar.",
+      "image": "e4-story-2.png"
+    },
+    {
+      "text": "But when she's busy cooking, she forgets! She wishes her fanoos could light up by itself when it gets dark.",
+      "image": "e4-story-3.png"
+    }
+  ],
+  "question": {
+    "prompt": "How could a fanoos know that the sun has set?",
+    "options": [
+      "It checks a clock",
+      "It feels the light getting darker",
+      "Someone tells it"
+    ],
+    "response": "All of these could work! Today you'll try the second one, with a light sensor."
+  },
+  "mission": "Help Khalto Mona make a fanoos that lights up by itself at sunset."
+}

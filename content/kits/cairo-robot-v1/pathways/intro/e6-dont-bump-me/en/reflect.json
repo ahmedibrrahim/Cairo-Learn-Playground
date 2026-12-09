@@ -1,0 +1,42 @@
+{
+  "questions": [
+    {
+      "id": "feel",
+      "type": "emoji",
+      "prompt": "How did this mission feel?",
+      "options": [
+        "😄",
+        "🙂",
+        "😕"
+      ]
+    },
+    {
+      "id": "helped",
+      "type": "choice",
+      "prompt": "Is your robot ready for Khalo Khaled's shop window?",
+      "options": [
+        "Yes!",
+        "Almost",
+        "Not yet"
+      ]
+    },
+    {
+      "id": "tricky",
+      "type": "choice",
+      "prompt": "What was the trickiest part?",
+      "options": [
+        "Stopping in time",
+        "Making my own block",
+        "Tuning in a real space",
+        "Nothing, it was fun"
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "prompt": "Another job for a robot that avoids things (optional)",
+      "maxChars": 80,
+      "optional": true
+    }
+  ]
+}

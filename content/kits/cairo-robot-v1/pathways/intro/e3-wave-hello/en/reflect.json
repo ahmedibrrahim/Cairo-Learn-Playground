@@ -1,0 +1,42 @@
+{
+  "questions": [
+    {
+      "id": "feel",
+      "type": "emoji",
+      "prompt": "How did this mission feel?",
+      "options": [
+        "😄",
+        "🙂",
+        "😕"
+      ]
+    },
+    {
+      "id": "helped",
+      "type": "choice",
+      "prompt": "Is your robot ready to cheer with Omar?",
+      "options": [
+        "Yes!",
+        "Almost",
+        "Not yet"
+      ]
+    },
+    {
+      "id": "tricky",
+      "type": "choice",
+      "prompt": "What was the trickiest part?",
+      "options": [
+        "Fixing the servo arm",
+        "Making the flag",
+        "Using the goals variable",
+        "Nothing, it was fun"
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "prompt": "Something else your robot fan could do (optional)",
+      "maxChars": 80,
+      "optional": true
+    }
+  ]
+}

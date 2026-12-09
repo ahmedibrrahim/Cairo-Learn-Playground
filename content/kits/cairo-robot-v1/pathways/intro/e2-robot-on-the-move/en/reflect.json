@@ -1,0 +1,42 @@
+{
+  "questions": [
+    {
+      "id": "feel",
+      "type": "emoji",
+      "prompt": "How did this mission feel?",
+      "options": [
+        "😄",
+        "🙂",
+        "😕"
+      ]
+    },
+    {
+      "id": "helped",
+      "type": "choice",
+      "prompt": "Could your robot serve Teta's kahk?",
+      "options": [
+        "Yes!",
+        "Almost",
+        "Not yet"
+      ]
+    },
+    {
+      "id": "tricky",
+      "type": "choice",
+      "prompt": "What was the trickiest part?",
+      "options": [
+        "Finding which motor is which",
+        "Getting the turn right",
+        "Using repeat",
+        "Nothing, it was fun"
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "prompt": "One more job you'd give a robot waiter (optional)",
+      "maxChars": 80,
+      "optional": true
+    }
+  ]
+}

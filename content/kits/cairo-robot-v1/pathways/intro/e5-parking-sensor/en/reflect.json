@@ -1,0 +1,42 @@
+{
+  "questions": [
+    {
+      "id": "feel",
+      "type": "emoji",
+      "prompt": "How did this mission feel?",
+      "options": [
+        "😄",
+        "🙂",
+        "😕"
+      ]
+    },
+    {
+      "id": "helped",
+      "type": "choice",
+      "prompt": "Could your sensor help Amm Fathy at night?",
+      "options": [
+        "Yes!",
+        "Almost",
+        "Not yet"
+      ]
+    },
+    {
+      "id": "tricky",
+      "type": "choice",
+      "prompt": "What was the trickiest part?",
+      "options": [
+        "Reading the distance",
+        "Making the beeps",
+        "Building if, else if and else",
+        "Nothing, it was fun"
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "prompt": "Another place where a distance sensor could help (optional)",
+      "maxChars": 80,
+      "optional": true
+    }
+  ]
+}
