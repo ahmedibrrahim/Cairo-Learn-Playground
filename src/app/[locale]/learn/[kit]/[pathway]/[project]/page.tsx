@@ -108,6 +108,7 @@ export default async function ProjectIntroPage({
             projectId={project.id}
             steps={flow.filter((page) => page.kind === "step")}
             quizHref={flow[flow.length - 1].href}
+            reflectHref={flow.find((page) => page.kind === "reflect")?.href}
           />
         </div>
       </div>

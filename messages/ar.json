@@ -63,6 +63,7 @@
     "moduleOnPort": "{name} ← المنفذ {port}",
     "start": "ابدأ",
     "continueAt": "تابع من الخطوة {number}",
+    "goToReflect": "تأمّل مهمتك",
     "goToQuiz": "انتقل إلى الاختبار",
     "review": "أنهيت المهمة! راجع الخطوات"
   },
@@ -104,7 +105,9 @@
     "next": "التالي",
     "toIntro": "بداية المهمة",
     "toUpgrade": "التحدي الإضافي",
+    "toReflect": "تأمّل مهمتك",
     "toQuiz": "انتقل إلى الاختبار",
+    "skipToReflect": "إلى التأمّل",
     "skipToQuiz": "إلى الاختبار"
   },
   "Guess": {
@@ -134,7 +137,7 @@
     "openInNewTab": "افتحها في علامة تبويب جديدة"
   },
   "Quiz": {
-    "title": "تأمّل: اختبار سريع",
+    "title": "اختبار سريع",
     "intro": "أظهِر ما تعلّمته. اختر إجابة واحدة لكل سؤال.",
     "questionOf": "السؤال {number} من {total}",
     "check": "تحقّق",
@@ -149,6 +152,26 @@
     "failedText": "تحتاج إلى {passMark} إجابات صحيحة لتنجح. اقرأ الشروح وحاول مرة أخرى.",
     "tryAgain": "حاول مرة أخرى",
     "backToMissions": "العودة إلى مهماتي"
+  },
+  "Reflect": {
+    "title": "تأمّل",
+    "intro": "بعض النقرات السريعة عن مهمتك. لا توجد إجابات خاطئة.",
+    "questionOf": "السؤال {number} من {total}",
+    "back": "رجوع",
+    "next": "التالي",
+    "finish": "إنهاء",
+    "skip": "تخطَّ الآن",
+    "typeHere": "اكتب سطرًا قصيرًا",
+    "charCount": "{count} / {max}",
+    "thanksTitle": "شكرًا لأنك تأمّلت مهمتك!",
+    "thanksText": "التفكير فيما صنعته يساعدك على جعله أفضل.",
+    "xpEarned": "{xp} نقطة خبرة",
+    "yourAnswers": "إجاباتك",
+    "skippedTitle": "يمكنك التأمّل في أي وقت",
+    "skippedText": "عُد إلى هذه الصفحة عندما تكون جاهزًا.",
+    "toQuiz": "التالي: الاختبار",
+    "change": "غيّر إجاباتي",
+    "startAgain": "أجب عن الأسئلة"
   },
   "Rewards": {
     "levelChip": "مستوى {level} · {xp} نقطة",

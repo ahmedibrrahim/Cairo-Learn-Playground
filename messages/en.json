@@ -63,6 +63,7 @@
     "moduleOnPort": "{name} → Port {port}",
     "start": "Start",
     "continueAt": "Continue at step {number}",
+    "goToReflect": "Reflect on your mission",
     "goToQuiz": "Go to the quiz",
     "review": "Mission finished! Review the steps"
   },
@@ -104,7 +105,9 @@
     "next": "Next",
     "toIntro": "Mission start",
     "toUpgrade": "Upgrade challenge",
+    "toReflect": "Reflect on your mission",
     "toQuiz": "Go to the quiz",
+    "skipToReflect": "To Reflect",
     "skipToQuiz": "To the quiz"
   },
   "Guess": {
@@ -134,7 +137,7 @@
     "openInNewTab": "Open it in a new tab"
   },
   "Quiz": {
-    "title": "Reflect: quick quiz",
+    "title": "Quick quiz",
     "intro": "Show what you learned. Pick one answer for each question.",
     "questionOf": "Question {number} of {total}",
     "check": "Check",
@@ -149,6 +152,26 @@
     "failedText": "You need {passMark} right answers to pass. Read the explanations and try again.",
     "tryAgain": "Try again",
     "backToMissions": "Back to my missions"
+  },
+  "Reflect": {
+    "title": "Reflect",
+    "intro": "A few quick taps about your mission. There are no wrong answers.",
+    "questionOf": "Question {number} of {total}",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish",
+    "skip": "Skip for now",
+    "typeHere": "Type one short line",
+    "charCount": "{count} / {max}",
+    "thanksTitle": "Thanks for looking back!",
+    "thanksText": "Thinking about what you made helps you make it even better.",
+    "xpEarned": "+{xp} XP",
+    "yourAnswers": "Your answers",
+    "skippedTitle": "You can reflect any time",
+    "skippedText": "Come back to this page when you're ready.",
+    "toQuiz": "Next: the quiz",
+    "change": "Change my answers",
+    "startAgain": "Answer the questions"
   },
   "Rewards": {
     "levelChip": "Lv {level} · {xp} XP",

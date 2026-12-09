@@ -52,7 +52,11 @@ export default async function QuizPage({
         />
 
         <StepNav
-          previous={previous ? { href: previous.href, label: tStep("back") } : null}
+          previous={
+            previous
+              ? { href: previous.href, label: previous.kind === "reflect" ? tStep("toReflect") : tStep("back") }
+              : null
+          }
           next={null}
         />
       </div>

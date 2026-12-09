@@ -56,7 +56,9 @@ Every file in `en/` must have a matching file in `ar/`. The build (and later
 | `/en/learn/cairo-robot-v1/intro` | One theme's missions, as a trail |
 | `/en/learn/cairo-robot-v1/intro/e1-hello-robot/story` | The friend's story (`story.json`). Missions with a story open here from the trail |
 | `/en/learn/cairo-robot-v1/intro/e1-hello-robot` | A mission's start page (`intro.md`) |
-| `.../e1-hello-robot/step-1`, `/upgrade`, `/quiz` | Steps, the Upgrade challenge, the quiz |
+| `.../e1-hello-robot/step-1`, `/upgrade` | Steps and the Upgrade challenge |
+| `.../e1-hello-robot/reflect` | The reflection (`reflect.json`), after the last step or the Upgrade, before the quiz |
+| `.../e1-hello-robot/quiz` | The quiz |
 
 Arabic pages are the same with `/ar` at the start. A mission's address must use the
 pathway it belongs to; any other pathway shows "not found".

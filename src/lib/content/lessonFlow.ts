@@ -1,12 +1,13 @@
 import type { ProjectConfig } from "./types";
 
 // The order of pages in a project, used for the Next/Back buttons:
-// story (if any) -> intro -> step-1 ... step-N -> upgrade (if any) -> quiz
+// story (if any) -> intro -> step-1 ... step-N -> upgrade (if any)
+//   -> reflect (if any) -> quiz
 
 export type FlowPage = {
-  /** "story", "intro", "step-1", "upgrade" or "quiz" */
+  /** "story", "intro", "step-1", "upgrade", "reflect" or "quiz" */
   id: string;
-  kind: "story" | "intro" | "step" | "upgrade" | "quiz";
+  kind: "story" | "intro" | "step" | "upgrade" | "reflect" | "quiz";
   href: string;
 };
 
@@ -43,6 +44,9 @@ export function getFlow(kitId: string, pathwayId: string, project: ProjectConfig
     })),
     ...(project.hasUpgrade
       ? [{ id: "upgrade", kind: "upgrade" as const, href: `${base}/upgrade` }]
+      : []),
+    ...(project.hasReflect
+      ? [{ id: "reflect", kind: "reflect" as const, href: `${base}/reflect` }]
       : []),
     { id: "quiz", kind: "quiz", href: `${base}/quiz` },
   ];
