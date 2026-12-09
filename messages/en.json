@@ -98,12 +98,32 @@
     "iDidIt": "I did it!",
     "done": "Done",
     "greatJob": "Great job!",
+    "fixedIt": "I fixed it!",
+    "xpEarned": "+{xp} XP",
     "back": "Back",
     "next": "Next",
     "toIntro": "Mission start",
     "toUpgrade": "Upgrade challenge",
     "toQuiz": "Go to the quiz",
     "skipToQuiz": "To the quiz"
+  },
+  "Guess": {
+    "title": "My guess",
+    "hint": "There's no wrong guess. Your robot will show you!",
+    "lockedHint": "You checked this guess. Well done!",
+    "checkTitle": "Was your guess right?",
+    "youGuessed": "You guessed: {guess}",
+    "checks": {
+      "yes": "Yes!",
+      "notQuite": "Not quite",
+      "else": "Something else happened"
+    },
+    "replies": {
+      "yes": "Great guess! You thought like an engineer.",
+      "notQuite": "Robots are full of surprises. That's how makers learn!",
+      "else": "Surprises are clues. Look again at what your robot did!"
+    },
+    "xpEarned": "+{xp} XP"
   },
   "Workspace": {
     "tabsLabel": "Lesson and playground",
