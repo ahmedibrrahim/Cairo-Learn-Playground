@@ -14,12 +14,21 @@ export type FlowPage = {
 // Web addresses (without the language prefix):
 //   /learn                                          choose your robot (kit)
 //   /learn/cairo-robot-v1                           the kit's themes (pathways)
+//   /learn/cairo-robot-v1/before-you-start          getting ready (see setupHref)
 //   /learn/cairo-robot-v1/intro                     one theme's missions
 //   /learn/cairo-robot-v1/intro/e1-hello-robot      one mission (project)
 
 /** The web address of a kit's themes page. */
 export function kitHref(kitId: string) {
   return `/learn/${kitId}`;
+}
+
+/** The last part of the "Before you start" address. No theme may use it as its id. */
+export const SETUP_PAGE = "before-you-start";
+
+/** The web address of a kit's "Before you start" page. */
+export function setupHref(kitId: string) {
+  return `${kitHref(kitId)}/${SETUP_PAGE}`;
 }
 
 /** The web address of a pathway's (theme's) missions page. */

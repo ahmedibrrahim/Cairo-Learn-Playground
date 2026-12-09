@@ -16,6 +16,7 @@ image: e1-step-2-connect.png
 
 ## لا يعمل؟
 
+- **ليس لديك تطبيق Cairo Code Agent بعد:** اتبع صفحة [قبل أن تبدأ](/learn/cairo-robot-v1/before-you-start#install) مع شخص كبير، ثم ارجع إلى هنا.
 - **لا يظهر أي منفذ:** تأكد أن Cairo Code Agent مفتوح، ثم أعد تحميل هذه الصفحة.
 - **يسألك المتصفح هل تسمح لهذا الموقع بالاتصال بالتطبيقات أو الأجهزة على جهازك:** اختر `Allow`.
 - **تستخدم متصفح Safari:** لا يستطيع Safari التواصل مع Cairo Code Agent. افتح هذه الصفحة في Chrome أو Edge.

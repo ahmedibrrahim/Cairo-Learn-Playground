@@ -21,4 +21,4 @@ Why the long delay at the end? Remember from E1: your robot repeats your program
 
 - **It drives in a circle:** one motor is turning backward. Check that both blocks say `Forward`.
 - **It goes backward:** set both motors to `Backward`... or turn the robot around. Then tell everyone that's the new front!
-- **It doesn't move on the floor:** check the battery is charged and the switch is on.
+- **It doesn't move on the floor:** check the battery is charged and the switch is on. See [how to charge it safely](/learn/cairo-robot-v1/before-you-start#safety).

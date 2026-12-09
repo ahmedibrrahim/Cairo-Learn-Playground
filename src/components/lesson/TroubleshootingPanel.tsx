@@ -8,7 +8,8 @@ import { useProjectProgress } from "@/lib/progress/localProgress";
 type Props = {
   label: string;
   children: ReactNode;
-  projectId: string;
+  /** The mission. Leave out on "Before you start", which isn't a mission. */
+  projectId?: string;
   /** The step to remember the help for. Leave out on the Upgrade page. */
   stepId?: string;
 };
@@ -23,7 +24,7 @@ type Props = {
 // remembered for the step. If the learner then presses "I did it!", they
 // get "I fixed it!" and extra XP (docs/LEARNING-DESIGN.md section 6),
 // because getting unstuck is a real engineering skill.
-export function TroubleshootingPanel({ label, children, projectId, stepId }: Props) {
+export function TroubleshootingPanel({ label, children, projectId = "", stepId }: Props) {
   const { markHelpOpened } = useProjectProgress(projectId);
 
   function onToggle(event: SyntheticEvent<HTMLDetailsElement>) {

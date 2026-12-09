@@ -16,6 +16,7 @@ The playground on this page is where you build programs with blocks. To send a p
 
 ## Not working?
 
+- **You don't have the Cairo Code Agent app yet:** follow [Before you start](/learn/cairo-robot-v1/before-you-start#install) with a grown-up, then come back here.
 - **No port appears:** make sure Cairo Code Agent is open, then reload this page.
 - **The browser asks to let this site connect to apps or devices on your computer:** choose `Allow`.
 - **You are using Safari:** Safari can't talk to the Cairo Code Agent. Open this page in Chrome or Edge.

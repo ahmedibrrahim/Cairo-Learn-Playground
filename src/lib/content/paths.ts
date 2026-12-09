@@ -9,6 +9,11 @@ export function kitDir(kitId: string) {
   return path.join(KITS_DIR, kitId);
 }
 
+/** The kit's "Before you start" files. */
+export function setupDir(kitId: string) {
+  return path.join(kitDir(kitId), "setup");
+}
+
 export function pathwayDir(kitId: string, pathwayId: string) {
   return path.join(kitDir(kitId), "pathways", pathwayId);
 }

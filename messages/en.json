@@ -57,6 +57,47 @@
     "helpFriend": "Help {name}",
     "missionsDone": "{done} of {total} missions done"
   },
+  "Setup": {
+    "title": "Before you start",
+    "intro": "Do these 5 things once, and you're ready for every mission.",
+    "grownUp": "Ask a grown-up to do this page with you. It takes about 20 minutes, and most of that is waiting for a download.",
+    "backToMissions": "All missions",
+    "progress": "{done} of {total} ready",
+    "ready": "Ready",
+    "markReady": "It's ready!",
+    "notReadyYet": "Not ready yet",
+    "allReady": "You're ready! Your first friend is waiting.",
+    "toMissions": "Go to my missions",
+    "openPlayground": "Open the playground",
+    "browser": {
+      "works": "This browser works with your robot.",
+      "switch": "This browser can't send programs to your robot. Open this page in Google Chrome or Microsoft Edge.",
+      "mobile": "You're on a phone or tablet. To send programs to your robot, open this page on a computer."
+    },
+    "download": {
+      "whichComputer": "Which computer do you have?",
+      "systems": {
+        "windows": "Windows",
+        "mac": "Mac"
+      },
+      "windows": "Download for Windows",
+      "macApple": "Download for Mac (Apple chip)",
+      "macIntel": "Download for Mac (Intel chip)",
+      "macHelp": "Not sure which Mac? Open the Apple menu and choose About This Mac. If it says Apple M1, M2 or newer, choose Apple chip. If it says Intel, choose Intel chip.",
+      "linux": "Using Linux, or need another version?",
+      "allVersions": "See all downloads"
+    },
+    "ports": {
+      "port": "Port {port}",
+      "builtIn": "Already inside your robot, no port needed: {parts}."
+    },
+    "reminder": {
+      "title": "New here? Get your robot ready first",
+      "text": "Install the app, connect your robot and learn its ports. Do it with a grown-up.",
+      "button": "Before you start",
+      "link": "Before you start: set-up and port map"
+    }
+  },
   "Project": {
     "backToMissions": "All missions",
     "meta": "{minutes} minutes · {steps} steps",

@@ -18,8 +18,29 @@ export type KitConfig = {
   playgroundBoard: string;
   ports: number[];
   builtIn: { id: string; name: LocalizedText }[];
-  modules: { id: string; name: LocalizedText }[];
+  /** Plug-in modules, each with the port it always uses in our missions. */
+  modules: { id: string; port: number; name: LocalizedText }[];
 };
+
+/**
+ * A kit's setup/setup.json: the parts of its "Before you start" page and where
+ * to download the app that connects the robot (the Cairo Code Agent).
+ */
+export type SetupConfig = {
+  /** Part ids in order, e.g. ["gather", "install"]: one Markdown file each. */
+  parts: string[];
+  agent: {
+    /** The version to download, e.g. "1.0.1". Change it here after a new release. */
+    version: string;
+    /** The page that lists every version and system. */
+    releasesUrl: string;
+    /** File names on the releases page; {version} is filled in. */
+    files: Record<AgentDownload, string>;
+  };
+};
+
+/** The computers the "Before you start" page has a download button for. */
+export type AgentDownload = "windows" | "macApple" | "macIntel";
 
 export type CategoryId = "explore" | "design" | "invent";
 

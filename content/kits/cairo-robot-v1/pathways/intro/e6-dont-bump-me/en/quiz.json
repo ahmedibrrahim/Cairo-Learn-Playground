@@ -6,18 +6,18 @@
       "options": [
         {
           "id": "a",
-          "text": "To see what's in front and avoid it"
+          "text": "To make the motors faster"
         },
         {
           "id": "b",
-          "text": "To make the motors faster"
+          "text": "To see what's in front and avoid it"
         },
         {
           "id": "c",
           "text": "To play music"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanation": "The sensor tells the robot how close things are, so it can turn away in time."
     },
     {
@@ -26,18 +26,18 @@
       "options": [
         {
           "id": "a",
-          "text": "A block you make yourself that runs a group of blocks with one name"
-        },
-        {
-          "id": "b",
           "text": "A block that deletes your program"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "A kind of sensor"
+        },
+        {
+          "id": "c",
+          "text": "A block you make yourself that runs a group of blocks with one name"
         }
       ],
-      "answer": "a",
+      "answer": "c",
       "explanation": "A function gives a short name to a set of blocks, so you can use them easily and your program stays clear."
     },
     {
@@ -66,18 +66,18 @@
       "options": [
         {
           "id": "a",
-          "text": "The sensor is seeing the floor"
+          "text": "The program is too short"
         },
         {
           "id": "b",
-          "text": "The battery is too full"
+          "text": "The sensor is seeing the floor"
         },
         {
           "id": "c",
-          "text": "The program is too short"
+          "text": "The battery is too full"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanation": "If the sensor points down, it measures the floor as something close. Tilt it up a little."
     }
   ]
