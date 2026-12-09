@@ -1,0 +1,31 @@
+{
+  "character": {
+    "id": "khalo-khaled",
+    "name": "Khalo Khaled",
+    "avatar": "char-khalo-khaled.png"
+  },
+  "cards": [
+    {
+      "text": "This is Khalo Khaled, your mum's brother. He has a small shop in Khan el-Khalili, full of copper lanterns and painted plates.",
+      "image": "e6-story-1.png"
+    },
+    {
+      "text": "Visitors from all over the world walk past his shop window every day. He wants something in the window that makes them stop and smile.",
+      "image": "e6-story-2.png"
+    },
+    {
+      "text": "A robot that moves around the window would be perfect, but it must never knock over a lantern!",
+      "image": "e6-story-3.png"
+    }
+  ],
+  "question": {
+    "prompt": "What should the robot do when it sees a lantern in front of it?",
+    "options": [
+      "Push it out of the way",
+      "Stop, back up and turn",
+      "Close its eyes and keep going"
+    ],
+    "response": "Great idea! Let's teach the robot to stop, back up and turn by itself."
+  },
+  "mission": "Help Khalo Khaled make a robot that explores his shop window without bumping into anything."
+}

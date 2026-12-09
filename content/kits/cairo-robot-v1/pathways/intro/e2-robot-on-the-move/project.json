@@ -1,0 +1,31 @@
+{
+  "id": "e2-robot-on-the-move",
+  "order": 2,
+  "category": "explore",
+  "minutes": 60,
+  "difficulty": 1,
+  "concepts": [
+    "dc-motors",
+    "turning",
+    "repeat-loop"
+  ],
+  "modules": [
+    {
+      "module": "leds",
+      "port": 1
+    }
+  ],
+  "character": "teta-samira",
+  "steps": [
+    "step-1",
+    "step-2",
+    "step-3",
+    "step-4",
+    "step-5"
+  ],
+  "hasStory": true,
+  "hasReflect": true,
+  "hasUpgrade": true,
+  "badgesOnComplete": [],
+  "unlocks": "e3-wave-hello"
+}

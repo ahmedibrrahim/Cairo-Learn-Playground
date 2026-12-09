@@ -1,0 +1,84 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Why does the robot need the ultrasonic sensor in this mission?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To see what's in front and avoid it"
+        },
+        {
+          "id": "b",
+          "text": "To make the motors faster"
+        },
+        {
+          "id": "c",
+          "text": "To play music"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The sensor tells the robot how close things are, so it can turn away in time."
+    },
+    {
+      "id": "q2",
+      "prompt": "What is a My Block (function)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A block you make yourself that runs a group of blocks with one name"
+        },
+        {
+          "id": "b",
+          "text": "A block that deletes your program"
+        },
+        {
+          "id": "c",
+          "text": "A kind of sensor"
+        }
+      ],
+      "answer": "a",
+      "explanation": "A function gives a short name to a set of blocks, so you can use them easily and your program stays clear."
+    },
+    {
+      "id": "q3",
+      "prompt": "Your robot bumps into the wall before it stops. What should you change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Make the stopping distance bigger"
+        },
+        {
+          "id": "b",
+          "text": "Make the stopping distance smaller"
+        },
+        {
+          "id": "c",
+          "text": "Unplug the sensor"
+        }
+      ],
+      "answer": "a",
+      "explanation": "A bigger number means the robot starts turning away earlier, so it has time to stop."
+    },
+    {
+      "id": "q4",
+      "prompt": "The robot keeps turning away even when nothing is in front of it. What might be the reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The sensor is seeing the floor"
+        },
+        {
+          "id": "b",
+          "text": "The battery is too full"
+        },
+        {
+          "id": "c",
+          "text": "The program is too short"
+        }
+      ],
+      "answer": "a",
+      "explanation": "If the sensor points down, it measures the floor as something close. Tilt it up a little."
+    }
+  ]
+}

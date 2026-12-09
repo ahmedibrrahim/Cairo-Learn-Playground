@@ -1,0 +1,84 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "How do you make the robot drive straight forward?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn only Motor 1 forward"
+        },
+        {
+          "id": "b",
+          "text": "Turn both motors forward"
+        },
+        {
+          "id": "c",
+          "text": "Turn both motors backward"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Both wheels must turn forward at the same time for the robot to drive straight."
+    },
+    {
+      "id": "q2",
+      "prompt": "What happens when one motor goes forward and the other goes backward?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The robot turns on the spot"
+        },
+        {
+          "id": "b",
+          "text": "The robot drives faster"
+        },
+        {
+          "id": "c",
+          "text": "The robot stops"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The wheels push in opposite directions, so the robot spins around its middle."
+    },
+    {
+      "id": "q3",
+      "prompt": "Your robot turns too far at every corner. What should you change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Make the turn delay bigger"
+        },
+        {
+          "id": "b",
+          "text": "Make the turn delay smaller"
+        },
+        {
+          "id": "c",
+          "text": "Add another LEDs module"
+        }
+      ],
+      "answer": "b",
+      "explanation": "A shorter delay means the wheels turn for less time, so the turn is smaller."
+    },
+    {
+      "id": "q4",
+      "prompt": "Why use a repeat 4 times block for a square?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It makes the robot faster"
+        },
+        {
+          "id": "b",
+          "text": "So you don't build the same blocks four times"
+        },
+        {
+          "id": "c",
+          "text": "It is needed to upload"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Repeat runs the blocks inside it again and again, so your program is shorter and easier to fix."
+    }
+  ]
+}

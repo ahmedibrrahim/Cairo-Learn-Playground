@@ -1,0 +1,31 @@
+{
+  "character": {
+    "id": "teta-samira",
+    "name": "Teta Samira",
+    "avatar": "char-teta-samira.png"
+  },
+  "cards": [
+    {
+      "text": "This is Teta Samira, Karim's grandmother. Every Eid, the whole family visits her home in Shubra.",
+      "image": "e2-story-1.png"
+    },
+    {
+      "text": "Teta bakes the best kahk in the family, and she loves to offer it to every guest around the table.",
+      "image": "e2-story-2.png"
+    },
+    {
+      "text": "But her knees hurt when she walks around the big table again and again. Karim has an idea: a robot waiter!",
+      "image": "e2-story-3.png"
+    }
+  ],
+  "question": {
+    "prompt": "How should the robot carry Teta's kahk?",
+    "options": [
+      "Fast, to save time",
+      "Slowly and carefully",
+      "Spinning for fun"
+    ],
+    "response": "Good thinking! Let's find out how to make it move just right."
+  },
+  "mission": "Help Karim teach his robot to drive around Teta's table and deliver the kahk."
+}

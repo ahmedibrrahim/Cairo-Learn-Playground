@@ -1,7 +1,10 @@
 {
   "id": "intro",
   "kit": "cairo-robot-v1",
-  "title": { "en": "Intro to Cairo Robot Kit", "ar": "مقدمة إلى روبوت كايرو" },
+  "title": {
+    "en": "Intro to Cairo Robot Kit",
+    "ar": "مقدمة إلى روبوت كايرو"
+  },
   "summary": {
     "en": "Bring your robot to life: lights, movement, sensors, and finally a robot of your own design.",
     "ar": "أعطِ الروبوت الخاص بك الحياة: أضواء وحركة وحساسات، ثم روبوت من تصميمك أنت."
@@ -10,22 +13,43 @@
   "categories": [
     {
       "id": "explore",
-      "title": { "en": "Explore", "ar": "استكشف" },
-      "projects": ["e1-hello-robot", "e2-robot-on-the-move", "e3-wave-hello", "e4-night-light", "e5-parking-sensor", "e6-dont-bump-me"],
+      "title": {
+        "en": "Explore",
+        "ar": "استكشف"
+      },
+      "projects": [
+        "e1-hello-robot",
+        "e2-robot-on-the-move",
+        "e3-wave-hello",
+        "e4-night-light",
+        "e5-parking-sensor",
+        "e6-dont-bump-me"
+      ],
       "badge": "explorer"
     },
     {
       "id": "design",
-      "title": { "en": "Design", "ar": "صمّم" },
-      "projects": ["d1-robot-performer", "d2-robot-pet"],
+      "title": {
+        "en": "Design",
+        "ar": "صمّم"
+      },
+      "projects": [
+        "d1-robot-performer",
+        "d2-robot-pet"
+      ],
       "badge": "designer"
     },
     {
       "id": "invent",
-      "title": { "en": "Invent", "ar": "اخترع" },
-      "projects": ["i1-robot-for-a-real-need"],
+      "title": {
+        "en": "Invent",
+        "ar": "اخترع"
+      },
+      "projects": [
+        "i1-robot-for-a-real-need"
+      ],
       "badge": "inventor"
     }
   ],
-  "note": "Only e1-hello-robot exists so far. Show the other projects as locked cards marked 'Coming soon'."
+  "note": "E1 to E6 (Explore) exist. Show the Design and Invent missions as locked cards marked 'Coming soon'."
 }

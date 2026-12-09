@@ -1,0 +1,84 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What is different about a servo compared with a normal motor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It turns to an exact angle and stops"
+        },
+        {
+          "id": "b",
+          "text": "It only spins backward"
+        },
+        {
+          "id": "c",
+          "text": "It needs no port"
+        }
+      ],
+      "answer": "a",
+      "explanation": "A servo moves to the angle you choose, from 0 to 180 degrees, and holds it there."
+    },
+    {
+      "id": "q2",
+      "prompt": "Which port does the servo module use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Port 1"
+        },
+        {
+          "id": "b",
+          "text": "Port 2"
+        },
+        {
+          "id": "c",
+          "text": "Port 4"
+        }
+      ],
+      "answer": "c",
+      "explanation": "In the Cairo Robot Kit the servo works only on Port 4."
+    },
+    {
+      "id": "q3",
+      "prompt": "What is a variable?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A kind of motor"
+        },
+        {
+          "id": "b",
+          "text": "A named box that holds a number that can change"
+        },
+        {
+          "id": "c",
+          "text": "A type of cable"
+        }
+      ],
+      "answer": "b",
+      "explanation": "A variable remembers a value, like the score, and your program can change it."
+    },
+    {
+      "id": "q4",
+      "prompt": "The program says change goals by 1. If goals is 4, what is it after this block?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Change by 1 adds one, so 4 becomes 5."
+    }
+  ]
+}

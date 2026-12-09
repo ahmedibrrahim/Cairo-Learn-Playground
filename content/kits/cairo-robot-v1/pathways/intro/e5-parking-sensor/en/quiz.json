@@ -1,0 +1,84 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "How does the ultrasonic sensor measure distance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It uses a camera"
+        },
+        {
+          "id": "b",
+          "text": "It sends a sound and times the echo"
+        },
+        {
+          "id": "c",
+          "text": "It touches the object"
+        }
+      ],
+      "answer": "b",
+      "explanation": "The sensor sends a very high sound, waits for the echo, and works out how far away the object is."
+    },
+    {
+      "id": "q2",
+      "prompt": "What unit does the Ultrasonic block use in this mission?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Centimetres (cm)"
+        },
+        {
+          "id": "b",
+          "text": "Kilograms"
+        },
+        {
+          "id": "c",
+          "text": "Seconds"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The block is set to give the distance in centimetres."
+    },
+    {
+      "id": "q3",
+      "prompt": "The program checks if distance < 10, then else if distance < 30, then else. The distance is 25. Which part runs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The if part"
+        },
+        {
+          "id": "b",
+          "text": "The else if part"
+        },
+        {
+          "id": "c",
+          "text": "The else part"
+        }
+      ],
+      "answer": "b",
+      "explanation": "25 is not less than 10, so the robot checks the next condition: 25 is less than 30, so it runs the else if part."
+    },
+    {
+      "id": "q4",
+      "prompt": "Why store the distance in a variable?",
+      "options": [
+        {
+          "id": "a",
+          "text": "So the robot measures once and can use the number many times"
+        },
+        {
+          "id": "b",
+          "text": "Because the sensor needs it to work"
+        },
+        {
+          "id": "c",
+          "text": "To make the beep louder"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The variable remembers the measurement, so every check in the program uses the same number."
+    }
+  ]
+}

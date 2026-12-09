@@ -1,0 +1,84 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What does the light sensor measure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How hot the room is"
+        },
+        {
+          "id": "b",
+          "text": "How much light falls on it"
+        },
+        {
+          "id": "c",
+          "text": "How far away things are"
+        }
+      ],
+      "answer": "b",
+      "explanation": "The light sensor (LDR) gives a bigger number in bright light and a smaller number in the dark."
+    },
+    {
+      "id": "q2",
+      "prompt": "You cover the sensor with your hand. What happens to the number?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It goes down"
+        },
+        {
+          "id": "b",
+          "text": "It goes up"
+        },
+        {
+          "id": "c",
+          "text": "It disappears"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Your hand blocks the light, so the sensor reads a smaller number."
+    },
+    {
+      "id": "q3",
+      "prompt": "Your program says: if light < 40, lights on, else lights off. The light is 65. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The lights turn on"
+        },
+        {
+          "id": "b",
+          "text": "The lights turn off"
+        },
+        {
+          "id": "c",
+          "text": "The robot moves"
+        }
+      ],
+      "answer": "b",
+      "explanation": "65 is not smaller than 40, so the robot does the else part and turns the lights off."
+    },
+    {
+      "id": "q4",
+      "prompt": "The fanoos works in your bedroom but not by the window. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buy a new sensor"
+        },
+        {
+          "id": "b",
+          "text": "Check the graph there and choose a new sunset number"
+        },
+        {
+          "id": "c",
+          "text": "Delete the if block"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Every place has different light. Watching the numbers helps you choose the right threshold."
+    }
+  ]
+}
