@@ -5,7 +5,8 @@
   },
   "SiteHeader": {
     "brand": "منصة كايرو للتعلم",
-    "learn": "تعلّم"
+    "learn": "تعلّم",
+    "journal": "دفتري"
   },
   "Home": {
     "title": "ابنِه. برمجه. حرّكه!",
@@ -176,7 +177,7 @@
   "Rewards": {
     "levelChip": "مستوى {level} · {xp} نقطة",
     "levelChipShort": "مستوى {level}",
-    "levelChipLabel": "المستوى {level}، {name}، {xp} نقطة خبرة",
+    "levelChipLabel": "المستوى {level}، {name}، {xp} نقطة خبرة. افتح دفتري",
     "levelUpTitle": "مستوى جديد!",
     "levelUpText": "وصلت إلى المستوى {level}: {name}.",
     "close": "إغلاق",
@@ -188,6 +189,75 @@
       "engineer": "مهندس",
       "innovator": "مبتكر",
       "masterMaker": "صانع محترف"
+    },
+    "badges": {
+      "first-light": {
+        "name": "الضوء الأول",
+        "how": "أنهِ مهمة «مرحبًا يا روبوت!»."
+      },
+      "explorer": {
+        "name": "المستكشف",
+        "how": "أنهِ كل مهمات الاستكشاف في موضوع واحد."
+      },
+      "designer": {
+        "name": "المصمّم",
+        "how": "أنهِ كل مهمات التصميم في موضوع واحد."
+      },
+      "inventor": {
+        "name": "المخترع",
+        "how": "أنهِ كل مهمات الاختراع في موضوع واحد."
+      },
+      "good-guesser": {
+        "name": "صاحب التوقّعات الذكية",
+        "how": "تحقّق من 10 من توقّعاتك بعد الاختبار."
+      },
+      "great-debugger": {
+        "name": "مُصلح الأخطاء البارع",
+        "how": "أصلِح 5 مشكلات بعد فتح «لا يعمل؟»."
+      },
+      "deep-thinker": {
+        "name": "المفكّر العميق",
+        "how": "قريبًا مع مهمات التصميم: أجب عن كل بطاقات التفكير."
+      },
+      "helper": {
+        "name": "المساعد",
+        "how": "قريبًا مع مهمات الاختراع: جرّب الروبوت الخاص بك مع شخص حقيقي."
+      }
     }
+  },
+  "Journal": {
+    "title": "دفتر الصانع الخاص بي",
+    "privacy": "لا يراه أحد غيرك. إنه محفوظ في هذا المتصفح.",
+    "levelTitle": "المستوى {level}: {name}",
+    "xpTotal": "{xp} نقطة خبرة",
+    "toNext": "{xp} نقطة خبرة للوصول إلى {name}",
+    "topLevel": "وصلت إلى أعلى مستوى!",
+    "badgesTitle": "شاراتي",
+    "badgesCount": "حصلت على {earned} من {total}",
+    "earned": "حصلت عليها!",
+    "notYet": "لم تحصل عليها بعد.",
+    "badgeProgress": "{count} من {target}",
+    "missionsTitle": "مهماتي",
+    "emptyTitle": "يمتلئ دفترك كلما تعلّمت",
+    "emptyText": "ابدأ مهمتك الأولى، وسيظهر هنا كل ما تفكّر فيه وتصنعه.",
+    "startFirst": "ابدأ مهمتك الأولى",
+    "missionTitle": "{code} · {title}",
+    "helping": "أنت تساعد {name}",
+    "helped": "ساعدت {name}",
+    "finished": "اكتملت",
+    "stepsDone": "{done} من {total} خطوات",
+    "storyAnswer": "سؤال {name}",
+    "guessLabel": "الخطوة {number} · توقّعي",
+    "checks": {
+      "yes": "كان توقّعي صحيحًا!",
+      "notQuite": "لم يكن توقّعي صحيحًا تمامًا",
+      "else": "حدث شيء آخر",
+      "notChecked": "لم أتحقّق منه بعد"
+    },
+    "fixedLabel": "أصلحتها!",
+    "fixedStep": "الخطوة {number}: {title}",
+    "reflection": "تأمّلي",
+    "upgradeDone": "أنجزت التحدي الإضافي",
+    "quizPassed": "نجحت في الاختبار"
   }
 }

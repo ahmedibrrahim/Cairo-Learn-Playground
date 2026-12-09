@@ -5,7 +5,8 @@
   },
   "SiteHeader": {
     "brand": "Cairo Learn Playground",
-    "learn": "Learn"
+    "learn": "Learn",
+    "journal": "My journal"
   },
   "Home": {
     "title": "Build it. Code it. Make it move!",
@@ -176,7 +177,7 @@
   "Rewards": {
     "levelChip": "Lv {level} · {xp} XP",
     "levelChipShort": "Lv {level}",
-    "levelChipLabel": "Level {level}, {name}, {xp} XP",
+    "levelChipLabel": "Level {level}, {name}, {xp} XP. Open my journal",
     "levelUpTitle": "Level up!",
     "levelUpText": "You are a {name} now (Level {level}).",
     "close": "Close",
@@ -188,6 +189,75 @@
       "engineer": "Engineer",
       "innovator": "Innovator",
       "masterMaker": "Master Maker"
+    },
+    "badges": {
+      "first-light": {
+        "name": "First Light",
+        "how": "Finish the mission Hello, Robot!"
+      },
+      "explorer": {
+        "name": "Explorer",
+        "how": "Finish every Explore mission in a theme."
+      },
+      "designer": {
+        "name": "Designer",
+        "how": "Finish every Design mission in a theme."
+      },
+      "inventor": {
+        "name": "Inventor",
+        "how": "Finish every Invent mission in a theme."
+      },
+      "good-guesser": {
+        "name": "Good Guesser",
+        "how": "Check 10 of your guesses after testing."
+      },
+      "great-debugger": {
+        "name": "Great Debugger",
+        "how": "Fix 5 problems after opening \"Not working?\"."
+      },
+      "deep-thinker": {
+        "name": "Deep Thinker",
+        "how": "Coming soon with Design missions: answer all the Think cards."
+      },
+      "helper": {
+        "name": "Helper",
+        "how": "Coming soon with Invent missions: test your robot with a real person."
+      }
     }
+  },
+  "Journal": {
+    "title": "My Maker Journal",
+    "privacy": "Only you can see this. It's saved in this browser.",
+    "levelTitle": "Level {level}: {name}",
+    "xpTotal": "{xp} XP",
+    "toNext": "{xp} XP to {name}",
+    "topLevel": "You reached the top level!",
+    "badgesTitle": "My badges",
+    "badgesCount": "{earned} of {total} earned",
+    "earned": "Earned!",
+    "notYet": "Not earned yet.",
+    "badgeProgress": "{count} of {target}",
+    "missionsTitle": "My missions",
+    "emptyTitle": "Your journal fills up as you learn",
+    "emptyText": "Start your first mission. Everything you think and make will appear here.",
+    "startFirst": "Start your first mission",
+    "missionTitle": "{code} · {title}",
+    "helping": "You're helping {name}",
+    "helped": "You helped {name}",
+    "finished": "Finished",
+    "stepsDone": "{done} of {total} steps",
+    "storyAnswer": "{name}'s question",
+    "guessLabel": "Step {number} · My guess",
+    "checks": {
+      "yes": "My guess was right!",
+      "notQuite": "My guess was not quite right",
+      "else": "Something else happened",
+      "notChecked": "Not checked yet"
+    },
+    "fixedLabel": "I fixed it!",
+    "fixedStep": "Step {number}: {title}",
+    "reflection": "My reflection",
+    "upgradeDone": "Bonus challenge done",
+    "quizPassed": "Quiz passed"
   }
 }

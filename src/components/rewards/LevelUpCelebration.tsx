@@ -4,6 +4,7 @@ import { Trophy, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useSyncExternalStore } from "react";
 import { useRewards } from "@/lib/rewards/useRewards";
+import { useIsClient } from "@/lib/useIsClient";
 
 // A short "Level up!" pop-up when the learner reaches a new level
 // (docs/LEARNING-DESIGN.md section 6). It uses the Level colour with white
@@ -40,12 +41,6 @@ function writeSeen(level: number) {
   listeners.forEach((listener) => listener());
 }
 
-// true once the page runs in the browser (false on the server and during
-// the first render), so we never compare against the empty server progress.
-const noSubscribe = () => () => {};
-function useIsClient() {
-  return useSyncExternalStore(noSubscribe, () => true, () => false);
-}
 
 export function LevelUpCelebration() {
   const t = useTranslations("Rewards");
