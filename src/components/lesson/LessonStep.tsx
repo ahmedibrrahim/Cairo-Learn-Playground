@@ -54,20 +54,18 @@ export async function LessonStep({ projectRef, project, locale, pageId }: Props)
     labels: { imagePlaceholder: tLesson("imagePlaceholder"), tip: tLesson("tip") },
   };
 
-  const navLabel = (target: FlowPage | null, direction: "back" | "next") => {
-    if (!target) return null;
-    const label =
-      target.kind === "intro"
-        ? t("toIntro")
-        : target.kind === "upgrade"
-          ? t("toUpgrade")
-          : target.kind === "quiz"
-            ? isUpgrade ? t("skipToQuiz") : t("toQuiz")
-            : direction === "back"
-              ? t("back")
-              : t("next");
-    return { href: target.href, label };
+  // The words on the Back/Next buttons say where they lead. From the
+  // Upgrade (a bonus), Next says "skip to ..." because the learner may not
+  // have done it.
+  const buttonText = (target: FlowPage, direction: "back" | "next") => {
+    if (target.kind === "intro") return t("toIntro");
+    if (target.kind === "upgrade") return t("toUpgrade");
+    if (target.kind === "reflect") return isUpgrade ? t("skipToReflect") : t("toReflect");
+    if (target.kind === "quiz") return isUpgrade ? t("skipToQuiz") : t("toQuiz");
+    return direction === "back" ? t("back") : t("next");
   };
+  const navLabel = (target: FlowPage | null, direction: "back" | "next") =>
+    target ? { href: target.href, label: buttonText(target, direction) } : null;
 
   return (
     // Lesson text is 18 px (brand kit section 4.2). max-w-[68ch] keeps lines
