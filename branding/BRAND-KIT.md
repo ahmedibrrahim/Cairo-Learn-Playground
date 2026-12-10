@@ -152,7 +152,7 @@ When a lesson shows, names or draws a coding block, MUST use the same colour the
 | Lists | `#B04FB0` | Time | `#7B5BD1` |
 | Colour | `#E0573F` | Display | `#C94A87` |
 | Variables | `#D6457E` | Serial Communication | `#5A6C7D` |
-| Functions | `#8A55D4` | | |
+| Functions | `#8A55D4` | Buzzer | `#D99A06` |
 
 Block chips: white text, 600–700 weight, rounded 10 px, like the editor. White on these colours is only 3.3–5.4:1, so: use them for short block names (never sentences), at 16 px bold or larger (19 px bold+ for full WCAG AA), and always with the block name written on the chip. These are category colours only. Don't use them as general UI colours.
 
