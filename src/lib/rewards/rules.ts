@@ -17,7 +17,7 @@ export const XP = {
   guessChecked: 10,
   /** Finishing a step after opening "Not working?" ("I fixed it!"). */
   fixed: 15,
-  /** Each Think card answered (Design and Invent, later). */
+  /** Each Think card answered (Design missions). */
   thinkCard: 10,
   /** Finishing the reflection before the quiz. */
   reflection: 20,

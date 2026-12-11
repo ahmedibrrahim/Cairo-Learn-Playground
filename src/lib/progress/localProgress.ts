@@ -14,6 +14,14 @@ const STORAGE_KEY = "cairo-learn.progress.v1";
 /** "Was your guess right?": "yes" (Yes!), "notQuite" or "else" (something else happened). */
 export type GuessCheck = "yes" | "notQuite" | "else";
 
+/** One answered Think card: a tapped choice, a short line, or both. */
+export type ThinkAnswer = {
+  /** The position of the chosen option. */
+  choice?: number;
+  text?: string;
+  at: string;
+};
+
 export type ProjectProgress = {
   /** Ids of steps marked "I did it!", e.g. ["step-1", "step-2"]. */
   steps: string[];
@@ -25,6 +33,8 @@ export type ProjectProgress = {
   startedAt?: string;
   /** The story's tap question: which option was chosen, and when. */
   story?: { answer: number; at: string };
+  /** Think cards (Design missions), by card id. Skipped cards are not in here. */
+  think: Record<string, ThinkAnswer>;
   /** "My guess" cards, by step id: the guess, the "Was your guess right?" answer, and when. */
   guesses: Record<string, { guess: number; check?: GuessCheck; at: string }>;
   /** Steps where the learner opened "Not working?". */
@@ -42,6 +52,7 @@ const EMPTY: ProjectProgress = {
   upgradeDone: false,
   quizPassed: false,
   quizBest: 0,
+  think: {},
   guesses: {},
   helpOpened: [],
   fixed: [],
@@ -167,6 +178,22 @@ export function useProjectProgress(projectId: string) {
     [projectId],
   );
 
+  /**
+   * The learner answered or changed a Think card. A card with no choice and
+   * no words counts as not answered, so it is taken out again.
+   */
+  const answerThink = useCallback(
+    (cardId: string, { choice, text }: Omit<ThinkAnswer, "at">) =>
+      update(projectId, (p) => {
+        const think = { ...p.think };
+        const words = text?.trim() ? text : undefined; // only spaces: no words yet
+        if (choice === undefined && !words) delete think[cardId];
+        else think[cardId] = { choice, text: words, at: new Date().toISOString() };
+        return { ...p, think };
+      }),
+    [projectId],
+  );
+
   /** The learner tapped a "My guess" option (it can change until it is checked). */
   const setGuess = useCallback(
     (stepId: string, guess: number) =>
@@ -225,6 +252,7 @@ export function useProjectProgress(projectId: string) {
     setUpgradeDone,
     recordQuiz,
     answerStory,
+    answerThink,
     setGuess,
     checkGuess,
     markHelpOpened,

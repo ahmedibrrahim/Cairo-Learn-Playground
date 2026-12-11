@@ -62,6 +62,7 @@ Every file in `en/` must have a matching file in `ar/`. The build (and later
 | `/en/learn/cairo-robot-v1/before-you-start` | "Before you start": the set-up checklist. Add `#safety` (or another part's name) to open that part |
 | `/en/learn/cairo-robot-v1/intro` | One theme's missions, as a trail |
 | `/en/learn/cairo-robot-v1/intro/e1-hello-robot/story` | The friend's story (`story.json`). Missions with a story open here from the trail |
+| `/en/learn/cairo-robot-v1/intro/d1-robot-performer/think` | The Think cards (`think.json`) of a Design mission, after the story |
 | `/en/learn/cairo-robot-v1/intro/e1-hello-robot` | A mission's start page (`intro.md`) |
 | `.../e1-hello-robot/step-1`, `/upgrade` | Steps and the Upgrade challenge |
 | `.../e1-hello-robot/reflect` | The reflection (`reflect.json`), after the last step or the Upgrade, before the quiz |
@@ -277,7 +278,7 @@ The friend and their need, shown before the mission intro (LEARNING-DESIGN.md 5.
 | `character` | The friend: `id` (same in every language), `name` and `avatar` (a picture in `images/`) |
 | `cards` | One card per screen: `text` and an optional `image` from `images/`. Keep each text to one or two short sentences |
 | `question` | One tap question: `prompt`, 2 to 4 `options`, and the friend's `response` after any answer. No answer is wrong |
-| `mission` | The mission in one line, shown with the "Let's build!" button |
+| `mission` | The mission in one line, shown with the "Let's build!" button ("Let's plan!" when Think cards come next) |
 
 Every language must have the same friend id, the same number of cards and the same
 number of options, in the same order (the learner's answer is saved by its position).

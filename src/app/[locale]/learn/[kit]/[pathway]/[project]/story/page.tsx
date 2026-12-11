@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { currentLocale } from "@/i18n/currentLocale";
 import { StoryCards } from "@/components/story/StoryCards";
-import { pathwayHref, projectHref } from "@/lib/content/lessonFlow";
+import { getFlow, getNeighbours, pathwayHref, projectHref } from "@/lib/content/lessonFlow";
 import { getProject, getStory, listAllProjectRefs, listImages } from "@/lib/content/loadContent";
 import { imageBaseUrl } from "@/lib/content/urls";
 
@@ -27,7 +27,8 @@ export async function generateMetadata({
 
 // The start of a mission: meet a friend with a need (docs/LEARNING-DESIGN.md
 // section 5.1). Story cards, one tap question, then the mission in one line
-// and "Let's build!", which leads to the mission intro. This part runs on
+// and a button to the next page: "Let's plan!" for the Think cards of a
+// Design mission, or "Let's build!" for the mission intro. This part runs on
 // the server and reads story.json; StoryCards runs in the browser to save
 // the learner's answer.
 export default async function StoryPage({
@@ -37,6 +38,7 @@ export default async function StoryPage({
   const loaded = getProject(kitId, pathwayId, projectId);
   const story = loaded?.project.hasStory ? getStory(loaded.ref, await currentLocale()) : null;
   if (!loaded || !story) notFound();
+  const { next } = getNeighbours(getFlow(kitId, pathwayId, loaded.project), "story");
 
   return (
     <main className="flex-1">
@@ -46,7 +48,8 @@ export default async function StoryPage({
           story={story}
           imageBase={imageBaseUrl(loaded.ref)}
           availableImages={listImages(loaded.ref)}
-          introHref={projectHref(kitId, pathwayId, projectId)}
+          nextHref={next?.href ?? projectHref(kitId, pathwayId, projectId)}
+          planNext={next?.kind === "think"}
           missionsHref={pathwayHref(kitId, pathwayId)}
         />
       </div>

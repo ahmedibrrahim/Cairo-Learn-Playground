@@ -8,6 +8,7 @@ import { buttonClasses } from "@/components/ui/buttonClasses";
 import { cardClasses } from "@/components/ui/cardClasses";
 import { Chip } from "@/components/ui/Chip";
 import { ScreenDots } from "@/components/ui/ScreenDots";
+import { ShortTextField } from "@/components/ui/ShortTextField";
 import { TapOption } from "@/components/ui/TapOption";
 import type { ReflectQuestion, Reflection } from "@/lib/content/types";
 import { useProjectProgress } from "@/lib/progress/localProgress";
@@ -22,9 +23,6 @@ type Props = {
 };
 
 type Answers = ReflectionAnswerMap;
-
-/** The longest text answer if reflect.json doesn't say (Explore and Design). */
-const DEFAULT_MAX_CHARS = 80;
 
 // The reflection after the last step, before the quiz
 // (docs/LEARNING-DESIGN.md section 5.4). One question per screen, with a dots
@@ -159,34 +157,20 @@ function QuestionScreen({
   value: number | string | undefined;
   onAnswer: (value: number | string) => void;
 }) {
-  const t = useTranslations("Reflect");
   const headingId = `reflect-${question.id}`;
 
   if (question.type === "text") {
-    const maxChars = question.maxChars ?? DEFAULT_MAX_CHARS;
-    const text = typeof value === "string" ? value : "";
     return (
       <>
-        <label htmlFor={headingId} className="block text-2xl font-bold">
-          {question.prompt}
-        </label>
-        {/* maxLength stops typing at the limit, so there is never an error.
-            dir="auto" lets the line follow the language the learner types in. */}
-        <input
+        <h2 className="mb-5 text-2xl font-bold">
+          <label htmlFor={headingId}>{question.prompt}</label>
+        </h2>
+        <ShortTextField
           id={headingId}
-          type="text"
-          dir="auto"
-          value={text}
-          maxLength={maxChars}
-          onChange={(event) => onAnswer(event.target.value.slice(0, maxChars))}
-          placeholder={t("typeHere")}
-          aria-describedby={`${headingId}-count`}
-          className="mt-5 min-h-14 w-full rounded-lg border-2 border-line bg-surface px-4 text-lg text-ink placeholder:text-muted focus:border-brand-700"
+          value={typeof value === "string" ? value : ""}
+          maxChars={question.maxChars}
+          onChange={onAnswer}
         />
-        {/* A friendly counter in muted text, never red. */}
-        <p id={`${headingId}-count`} className="mt-2 text-end text-sm text-muted">
-          {t("charCount", { count: text.length, max: maxChars })}
-        </p>
       </>
     );
   }
