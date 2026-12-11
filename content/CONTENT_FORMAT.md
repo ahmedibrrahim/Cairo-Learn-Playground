@@ -307,7 +307,7 @@ The Think cards of a Design or Invent mission, so learners think before they bui
 | `options` | 2 to 4 choices, for `choice` |
 | `allowText` | `true` if a `choice` card also lets the learner write one short line |
 | `maxChars` | The longest line: up to 80 in Design (also used when it is left out), up to 150 in Invent |
-| `allowPhoto` | `true` if the learner may add a photo, such as a paper sketch |
+| `allowPhoto` | `true` if the learner may add a photo, such as a paper sketch. A photo alone counts as an answer. Photos are saved only in the learner's browser and are never uploaded |
 
 Every language must have the same cards, types and number of options, in the same order
 (a tapped answer is saved by its position). No answer is wrong, and any card can be skipped.
@@ -329,7 +329,7 @@ Learners tick each item themselves. Ticking them all earns XP, but the next page
 | Field | Meaning |
 | --- | --- |
 | `items` | One line per requirement, each with an `id` (unique in the file) and a `text`, written as the learner would say it ("My robot ...") |
-| `photo` | Optional. The `prompt` that invites the learner to add one photo. `optional` is always `true`: a photo is never required |
+| `photo` | Optional. The `prompt` that invites the learner to add one photo. `optional` is always `true`: a photo is never required. It is saved only in the learner's browser |
 
 Every language must have the same item ids, in the same order.
 

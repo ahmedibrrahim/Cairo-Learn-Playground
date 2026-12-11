@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/buttonClasses";
 import { cardClasses } from "@/components/ui/cardClasses";
 import { Chip } from "@/components/ui/Chip";
+import { PhotoPicker } from "@/components/ui/PhotoPicker";
 import { ScreenDots } from "@/components/ui/ScreenDots";
 import { ShortTextField } from "@/components/ui/ShortTextField";
 import { TapOption } from "@/components/ui/TapOption";
@@ -15,6 +16,9 @@ import { useProjectProgress, type ThinkAnswer } from "@/lib/progress/localProgre
 import { XP } from "@/lib/rewards/rules";
 import { useHash } from "@/lib/useHash";
 import { ThinkAnswers } from "./ThinkAnswers";
+
+/** The parts of an answer that are tapped or typed (a photo is saved on its own). */
+type TypedAnswer = Pick<ThinkAnswer, "choice" | "text">;
 
 type Props = {
   projectId: string;
@@ -27,7 +31,8 @@ type Props = {
 
 // The Think cards before a Design mission (docs/LEARNING-DESIGN.md section
 // 5.3): one card per screen, then "My plan" with every answer.
-// - A card is answered with a tap, one short line, or both. No answer is wrong.
+// - A card is answered with a tap, one short line, a photo (if the card takes
+//   one), or any of them together. No answer is wrong.
 // - Every card can be skipped: skipping earns no XP but never blocks.
 // - Answers are saved as the learner taps or types, so nothing is lost if
 //   they leave halfway.
@@ -37,7 +42,7 @@ type Props = {
 // the mission start instead could close the playground, and their blocks.
 export function ThinkCards({ projectId, think, nextHref, steps }: Props) {
   const t = useTranslations("Think");
-  const { progress, answerThink } = useProjectProgress(projectId);
+  const { progress, answerThink, setThinkPhoto } = useProjectProgress(projectId);
   const { cards } = think;
   const answers = progress.think;
   const planScreen = cards.length;
@@ -65,9 +70,16 @@ export function ThinkCards({ projectId, think, nextHref, steps }: Props) {
 
   // Typing on the first card must not jump to the plan, so the first change
   // also fixes which screen we are on.
-  function save(card: ThinkCard, answer: Omit<ThinkAnswer, "at">) {
+  function save(card: ThinkCard, answer: TypedAnswer) {
     setChosenScreen(screen);
     answerThink(card.id, answer);
+  }
+
+  // Saving a photo takes a moment, and the learner may already be on another
+  // card by then, so this never moves them back.
+  function savePhotoAnswer(card: ThinkCard, hasPhoto: boolean) {
+    setChosenScreen((current) => current ?? screen);
+    setThinkPhoto(card.id, hasPhoto);
   }
 
   const card = cards[screen];
@@ -93,9 +105,16 @@ export function ThinkCards({ projectId, think, nextHref, steps }: Props) {
         className={cardClasses({ radius: "xl", className: "mt-3 p-5 focus-visible:outline-offset-4 sm:p-8" })}
       >
         {card ? (
-          <CardScreen card={card} answer={answers[card.id]} onAnswer={(answer) => save(card, answer)} />
+          <CardScreen
+            key={card.id}
+            projectId={projectId}
+            card={card}
+            answer={answers[card.id]}
+            onAnswer={(answer) => save(card, answer)}
+            onPhoto={(hasPhoto) => savePhotoAnswer(card, hasPhoto)}
+          />
         ) : (
-          <PlanScreen think={think} answers={answers} onEdit={(index) => goTo(index, true)} />
+          <PlanScreen projectId={projectId} think={think} answers={answers} onEdit={(index) => goTo(index, true)} />
         )}
       </div>
 
@@ -150,17 +169,23 @@ export function ThinkCards({ projectId, think, nextHref, steps }: Props) {
 }
 
 // One Think card: tap choices (with a line for the learner's own words, if
-// the card allows it), or one short line of text.
+// the card allows it), or one short line of text. Some cards also take a
+// photo, such as a paper sketch.
 function CardScreen({
+  projectId,
   card,
   answer,
   onAnswer,
+  onPhoto,
 }: {
+  projectId: string;
   card: ThinkCard;
   answer: ThinkAnswer | undefined;
-  onAnswer: (answer: Omit<ThinkAnswer, "at">) => void;
+  onAnswer: (answer: TypedAnswer) => void;
+  onPhoto: (hasPhoto: boolean) => void;
 }) {
   const t = useTranslations("Think");
+  const tPhoto = useTranslations("Photo");
   const id = `think-${card.id}`;
   const { choice, text = "" } = answer ?? {};
 
@@ -211,6 +236,17 @@ function CardScreen({
         </>
       )}
 
+      {card.allowPhoto && (
+        <div className="mt-5">
+          <PhotoPicker
+            projectId={projectId}
+            slot={`think-${card.id}`}
+            alt={tPhoto("sketchAlt")}
+            onChange={onPhoto}
+          />
+        </div>
+      )}
+
       {/* aria-live: the XP is read out when it appears. */}
       <p aria-live="polite" className="mt-3 min-h-6">
         {answer && (
@@ -226,10 +262,12 @@ function CardScreen({
 // The last screen: the learner's whole plan and the XP it earned. If every
 // card was skipped, a kind line instead (and no XP).
 function PlanScreen({
+  projectId,
   think,
   answers,
   onEdit,
 }: {
+  projectId: string;
   think: Think;
   answers: Record<string, ThinkAnswer>;
   onEdit: (index: number) => void;
@@ -249,7 +287,7 @@ function PlanScreen({
         </p>
       )}
       <div className="mt-4">
-        <ThinkAnswers cards={think.cards} answers={answers} onEdit={onEdit} />
+        <ThinkAnswers projectId={projectId} cards={think.cards} answers={answers} onEdit={onEdit} />
       </div>
     </>
   );

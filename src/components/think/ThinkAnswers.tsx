@@ -3,10 +3,12 @@
 import { PencilLine } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { buttonClasses } from "@/components/ui/buttonClasses";
+import { SavedPhoto } from "@/components/ui/SavedPhoto";
 import type { ThinkCard } from "@/lib/content/types";
 import type { ThinkAnswer } from "@/lib/progress/localProgress";
 
 type Props = {
+  projectId: string;
   cards: ThinkCard[];
   /** The learner's answers, by card id. */
   answers: Record<string, ThinkAnswer>;
@@ -17,7 +19,7 @@ type Props = {
 // The learner's plan: every Think card with its answer, and a button to
 // change it. A skipped card says "Not answered yet", so it is easy to come
 // back to.
-export function ThinkAnswers({ cards, answers, onEdit }: Props) {
+export function ThinkAnswers({ projectId, cards, answers, onEdit }: Props) {
   const t = useTranslations("Think");
   return (
     <ul className="divide-y divide-line">
@@ -29,7 +31,7 @@ export function ThinkAnswers({ cards, answers, onEdit }: Props) {
             <div className="min-w-0 flex-1">
               <p className="text-base text-muted">{card.prompt}</p>
               <p className={["mt-1 text-lg", answer ? "font-semibold" : "text-ink-3"].join(" ")}>
-                {answer ? <ThinkAnswerText card={card} answer={answer} /> : t("notAnswered")}
+                {answer ? <ThinkAnswerText projectId={projectId} card={card} answer={answer} /> : t("notAnswered")}
               </p>
             </div>
             {/* The label says which card it is for, because every row has
@@ -50,11 +52,20 @@ export function ThinkAnswers({ cards, answers, onEdit }: Props) {
   );
 }
 
-// One answer: the tapped choice, then the learner's own words, if any. Taps
+// One answer: the tapped choice, the learner's own words and their photo. Taps
 // are saved as the option's position, so they show in the page's language.
 // The text size comes from the element around it: large on "My plan", smaller
 // in the box on each step.
-export function ThinkAnswerText({ card, answer }: { card: ThinkCard; answer: ThinkAnswer }) {
+export function ThinkAnswerText({
+  projectId,
+  card,
+  answer,
+}: {
+  projectId: string;
+  card: ThinkCard;
+  answer: ThinkAnswer;
+}) {
+  const t = useTranslations("Photo");
   const choice = answer.choice === undefined ? undefined : card.options?.[answer.choice];
   return (
     <>
@@ -64,6 +75,9 @@ export function ThinkAnswerText({ card, answer }: { card: ThinkCard; answer: Thi
         <span dir="auto" className="block wrap-break-word">
           {answer.text}
         </span>
+      )}
+      {answer.photo && (
+        <SavedPhoto projectId={projectId} slot={`think-${card.id}`} alt={t("sketchAlt")} className="my-1 max-h-40" />
       )}
     </>
   );

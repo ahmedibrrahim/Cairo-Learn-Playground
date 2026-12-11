@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { currentLocale } from "@/i18n/currentLocale";
 import { DesignChecklist } from "@/components/checklist/DesignChecklist";
 import { StepNav } from "@/components/lesson/StepNav";
+import { cardClasses } from "@/components/ui/cardClasses";
+import { PhotoPicker } from "@/components/ui/PhotoPicker";
 import { getFlow, getNeighbours, linkLabel } from "@/lib/content/lessonFlow";
 import { getChecklist, getLessonPage, getProject, listAllProjectRefs } from "@/lib/content/loadContent";
 
@@ -34,6 +36,7 @@ export default async function ChecklistPage({
 
   const t = await getTranslations("Checklist");
   const tStep = await getTranslations("Step");
+  const tPhoto = await getTranslations("Photo");
   const intro = getLessonPage(loaded.ref, locale, "intro");
   const { previous, next } = getNeighbours(getFlow(kit, pathway, loaded.project), "checklist");
 
@@ -46,6 +49,14 @@ export default async function ChecklistPage({
         <p className="mt-2 mb-8 text-lg text-muted">{t("intro")}</p>
 
         <DesignChecklist projectId={loaded.project.id} items={checklist.items} />
+
+        {/* One photo of the finished robot. It is optional and earns no XP. */}
+        {checklist.photo && (
+          <section className={cardClasses({ className: "mt-6 p-5" })}>
+            <h2 className="mb-4 text-xl font-semibold tracking-normal">{checklist.photo.prompt}</h2>
+            <PhotoPicker projectId={loaded.project.id} slot="checklist" alt={tPhoto("robotAlt")} />
+          </section>
+        )}
 
         <StepNav
           previous={previous && { href: previous.href, label: tStep(linkLabel(previous, "back")) }}

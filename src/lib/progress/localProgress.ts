@@ -14,11 +14,13 @@ const STORAGE_KEY = "cairo-learn.progress.v1";
 /** "Was your guess right?": "yes" (Yes!), "notQuite" or "else" (something else happened). */
 export type GuessCheck = "yes" | "notQuite" | "else";
 
-/** One answered Think card: a tapped choice, a short line, or both. */
+/** One answered Think card: a tapped choice, a short line, a photo, or any of them together. */
 export type ThinkAnswer = {
   /** The position of the chosen option. */
   choice?: number;
   text?: string;
+  /** true if the learner added a photo. The picture itself is kept by photos.ts. */
+  photo?: boolean;
   at: string;
 };
 
@@ -114,6 +116,16 @@ function update(projectId: string, change: (p: ProjectProgress) => ProjectProgre
   listeners.forEach((listener) => listener());
 }
 
+// Changes part of a Think card's answer. A card with no choice, no words and
+// no photo counts as not answered, so it is taken out again.
+function changeThink(p: ProjectProgress, cardId: string, change: Omit<ThinkAnswer, "at">): ProjectProgress {
+  const think = { ...p.think };
+  const answer = { ...think[cardId], ...change, at: new Date().toISOString() };
+  if (answer.choice === undefined && !answer.text && !answer.photo) delete think[cardId];
+  else think[cardId] = answer;
+  return { ...p, think };
+}
+
 // --- Rules ------------------------------------------------------------------
 
 /**
@@ -184,19 +196,20 @@ export function useProjectProgress(projectId: string) {
     [projectId],
   );
 
-  /**
-   * The learner answered or changed a Think card. A card with no choice and
-   * no words counts as not answered, so it is taken out again.
-   */
+  /** The learner tapped or typed on a Think card. */
   const answerThink = useCallback(
-    (cardId: string, { choice, text }: Omit<ThinkAnswer, "at">) =>
-      update(projectId, (p) => {
-        const think = { ...p.think };
-        const words = text?.trim() ? text : undefined; // only spaces: no words yet
-        if (choice === undefined && !words) delete think[cardId];
-        else think[cardId] = { choice, text: words, at: new Date().toISOString() };
-        return { ...p, think };
-      }),
+    (cardId: string, { choice, text }: Pick<ThinkAnswer, "choice" | "text">) =>
+      update(projectId, (p) =>
+        // Only spaces: no words yet.
+        changeThink(p, cardId, { choice, text: text?.trim() ? text : undefined }),
+      ),
+    [projectId],
+  );
+
+  /** The learner added a photo to a Think card, or removed it. */
+  const setThinkPhoto = useCallback(
+    (cardId: string, hasPhoto: boolean) =>
+      update(projectId, (p) => changeThink(p, cardId, { photo: hasPhoto || undefined })),
     [projectId],
   );
 
@@ -270,6 +283,7 @@ export function useProjectProgress(projectId: string) {
     recordQuiz,
     answerStory,
     answerThink,
+    setThinkPhoto,
     setGuess,
     checkGuess,
     markHelpOpened,

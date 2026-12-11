@@ -160,6 +160,20 @@
     "typeHere": "Type one short line",
     "charCount": "{count} / {max}"
   },
+  "Photo": {
+    "add": "Add a photo",
+    "change": "Change photo",
+    "remove": "Remove photo",
+    "saving": "Saving your photo...",
+    "saved": "Photo saved!",
+    "staysHere": "Your photo stays on this device.",
+    "notHere": "This photo is not on this device.",
+    "cantOpen": "This picture won't open here. Try another one, or take a new photo.",
+    "cantSave": "Your photo couldn't be saved. This device may be full. You can carry on without a photo.",
+    "cantRemove": "Your photo is still here. Try removing it again.",
+    "sketchAlt": "Photo of my sketch",
+    "robotAlt": "Photo of my robot"
+  },
   "Lesson": {
     "testIt": "Test it",
     "tip": "Tip:",
