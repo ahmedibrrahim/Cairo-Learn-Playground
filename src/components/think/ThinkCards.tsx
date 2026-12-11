@@ -13,6 +13,7 @@ import { TapOption } from "@/components/ui/TapOption";
 import type { Think, ThinkCard } from "@/lib/content/types";
 import { useProjectProgress, type ThinkAnswer } from "@/lib/progress/localProgress";
 import { XP } from "@/lib/rewards/rules";
+import { useHash } from "@/lib/useHash";
 import { ThinkAnswers } from "./ThinkAnswers";
 
 type Props = {
@@ -20,6 +21,8 @@ type Props = {
   think: Think;
   /** The mission intro, where "Let's build!" goes. */
   nextHref: string;
+  /** The mission's steps, to go back to the one the learner came from. */
+  steps: { id: string; href: string }[];
 };
 
 // The Think cards before a Design mission (docs/LEARNING-DESIGN.md section
@@ -29,12 +32,19 @@ type Props = {
 // - Answers are saved as the learner taps or types, so nothing is lost if
 //   they leave halfway.
 // A learner who comes back later starts on "My plan" and can change any card.
-export function ThinkCards({ projectId, think, nextHref }: Props) {
+// If they came from the "My plan" box on a step (the address then ends with
+// "#step-3"), the last button goes straight back to that step. Going through
+// the mission start instead could close the playground, and their blocks.
+export function ThinkCards({ projectId, think, nextHref, steps }: Props) {
   const t = useTranslations("Think");
   const { progress, answerThink } = useProjectProgress(projectId);
   const { cards } = think;
   const answers = progress.think;
   const planScreen = cards.length;
+
+  // The step the learner came from, or -1.
+  const hash = useHash();
+  const fromStep = steps.findIndex((step) => step.id === hash);
 
   // null until the learner moves (like the story): then a returning learner
   // starts on their plan, and a new one on the first card.
@@ -122,10 +132,17 @@ export function ThinkCards({ projectId, think, nextHref }: Props) {
 
       {!card && (
         <div className="mt-5">
-          <Link href={nextHref} className={buttonClasses({ size: "lg" })}>
-            {t("letsBuild")}
-            <ArrowRight className="size-5 rtl:-scale-x-100" />
-          </Link>
+          {fromStep === -1 ? (
+            <Link href={nextHref} className={buttonClasses({ size: "lg" })}>
+              {t("letsBuild")}
+              <ArrowRight className="size-5 rtl:-scale-x-100" />
+            </Link>
+          ) : (
+            <Link href={steps[fromStep].href} className={buttonClasses({ size: "lg" })}>
+              <ArrowLeft className="size-5 rtl:-scale-x-100" />
+              {t("backToStep", { number: fromStep + 1 })}
+            </Link>
+          )}
         </div>
       )}
     </>

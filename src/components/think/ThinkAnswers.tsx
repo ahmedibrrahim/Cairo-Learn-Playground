@@ -28,12 +28,8 @@ export function ThinkAnswers({ cards, answers, onEdit }: Props) {
           <li key={card.id} className="flex items-start justify-between gap-3 py-3">
             <div className="min-w-0 flex-1">
               <p className="text-base text-muted">{card.prompt}</p>
-              <p className="mt-1">
-                {answer ? (
-                  <ThinkAnswerText card={card} answer={answer} />
-                ) : (
-                  <span className="text-lg text-ink-3">{t("notAnswered")}</span>
-                )}
+              <p className={["mt-1 text-lg", answer ? "font-semibold" : "text-ink-3"].join(" ")}>
+                {answer ? <ThinkAnswerText card={card} answer={answer} /> : t("notAnswered")}
               </p>
             </div>
             {/* The label says which card it is for, because every row has
@@ -56,14 +52,16 @@ export function ThinkAnswers({ cards, answers, onEdit }: Props) {
 
 // One answer: the tapped choice, then the learner's own words, if any. Taps
 // are saved as the option's position, so they show in the page's language.
+// The text size comes from the element around it: large on "My plan", smaller
+// in the box on each step.
 export function ThinkAnswerText({ card, answer }: { card: ThinkCard; answer: ThinkAnswer }) {
   const choice = answer.choice === undefined ? undefined : card.options?.[answer.choice];
   return (
     <>
-      {choice && <span className="block text-lg font-semibold">{choice}</span>}
+      {choice && <span className="block">{choice}</span>}
       {/* dir="auto": a typed line follows the language it was typed in. */}
       {answer.text && (
-        <span dir="auto" className="block text-lg font-semibold wrap-break-word">
+        <span dir="auto" className="block wrap-break-word">
           {answer.text}
         </span>
       )}

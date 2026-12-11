@@ -143,7 +143,17 @@
     "change": "تغيير",
     "answer": "إجابة",
     "backToPlan": "العودة إلى خطتي",
-    "letsBuild": "هيا نبني!"
+    "letsBuild": "هيا نبني!",
+    "backToStep": "العودة إلى الخطوة {number}",
+    "changePlan": "تغيير خطتي",
+    "noPlanYet": "خطة قصيرة تساعدك على التصميم لشخص تعرفه.",
+    "makePlan": "إعداد خطتي",
+    "labels": {
+      "who": "لمن",
+      "need": "يحتاجون",
+      "idea": "فكرتي",
+      "guess": "توقّعي"
+    }
   },
   "ShortText": {
     "typeHere": "اكتب سطرًا قصيرًا",
