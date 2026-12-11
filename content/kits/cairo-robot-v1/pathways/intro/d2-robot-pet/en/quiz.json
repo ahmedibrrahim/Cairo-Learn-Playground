@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Your pet has two rules: if distance < 10, wag; else if light < 30, sleep. It's dark AND your hand is close. What does it do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It sleeps"
+        },
+        {
+          "id": "b",
+          "text": "It wags"
+        },
+        {
+          "id": "c",
+          "text": "Both at the same time"
+        }
+      ],
+      "answer": "b",
+      "explanation": "The robot checks rules from the top and does the first one that is true. The distance rule comes first, so it wags."
+    },
+    {
+      "id": "q2",
+      "prompt": "Why does a rule like \"dark and someone close\" need the and block?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both things must be true at the same time"
+        },
+        {
+          "id": "b",
+          "text": "The and block makes the robot faster"
+        },
+        {
+          "id": "c",
+          "text": "Only one sensor can be used without it"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The and block is true only when both conditions are true together."
+    },
+    {
+      "id": "q3",
+      "prompt": "Your pet works in your bedroom, but by the window it thinks it's always daytime. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Re-check the light numbers by the window and choose a new threshold"
+        },
+        {
+          "id": "b",
+          "text": "Unplug the light sensor"
+        },
+        {
+          "id": "c",
+          "text": "Make the tail longer"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Light changes from place to place, so the light number must be chosen where the pet lives."
+    }
+  ]
+}

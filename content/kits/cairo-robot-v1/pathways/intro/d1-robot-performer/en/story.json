@@ -1,0 +1,32 @@
+{
+  "character": {
+    "id": "mama",
+    "name": "Mama",
+    "avatar": "char-mama.png"
+  },
+  "cards": [
+    {
+      "text": "Big news! Khalto Mona has a new baby boy, Yassin. In seven days the whole family will celebrate his Sebou'.",
+      "image": "d1-story-1.png"
+    },
+    {
+      "text": "At a Sebou', children walk in a line with candles and lights, someone rings the brass mortar, and everyone sings and laughs.",
+      "image": "d1-story-2.png"
+    },
+    {
+      "text": "Mama smiles at your robot: \"Every celebration needs a show. Can your robot be the star?\"",
+      "image": "d1-story-3.png"
+    }
+  ],
+  "question": {
+    "prompt": "What makes a show fun to watch?",
+    "options": [
+      "Lights and colours",
+      "Moving and dancing",
+      "Sounds and music",
+      "A surprise at the end"
+    ],
+    "response": "Yes! The best shows mix all of these. You're the designer now."
+  },
+  "mission": "Design a short robot show for a family celebration, and perform it for someone you love."
+}

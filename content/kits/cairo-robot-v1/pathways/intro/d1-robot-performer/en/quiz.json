@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Why give each part of the show its own My Block?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It makes the robot faster"
+        },
+        {
+          "id": "b",
+          "text": "The main program reads like the storyboard and is easy to change"
+        },
+        {
+          "id": "c",
+          "text": "The playground needs it to upload"
+        }
+      ],
+      "answer": "b",
+      "explanation": "With My Blocks, the main program is a short list of named moves, so you can reorder or fix one part without breaking the others."
+    },
+    {
+      "id": "q2",
+      "prompt": "Your show lasts 90 seconds, but it should be 30 to 60. What could you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Make some delays shorter or repeat moves fewer times"
+        },
+        {
+          "id": "b",
+          "text": "Add more parts"
+        },
+        {
+          "id": "c",
+          "text": "Unplug the LEDs"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Shorter delays and smaller repeat numbers make the show shorter."
+    },
+    {
+      "id": "q3",
+      "prompt": "Your robot drives further away from its starting spot every time it performs. What helps?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give each forward move a matching backward move"
+        },
+        {
+          "id": "b",
+          "text": "Make the servo move more"
+        },
+        {
+          "id": "c",
+          "text": "Use a brighter light"
+        }
+      ],
+      "answer": "a",
+      "explanation": "If every forward move has a backward move of the same length, the robot ends where it started."
+    }
+  ]
+}
