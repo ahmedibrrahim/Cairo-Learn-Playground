@@ -2,12 +2,13 @@
 
 import { ArrowRight, Check, ChevronDown, PartyPopper } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/buttonClasses";
 import { cardClasses } from "@/components/ui/cardClasses";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { useSetupProgress } from "@/lib/progress/setupProgress";
+import { useHash } from "@/lib/useHash";
 
 type Props = {
   kitId: string;
@@ -16,13 +17,6 @@ type Props = {
   /** Where "Go to my missions" goes. */
   missionsHref: string;
 };
-
-// The part named at the end of the address, e.g. "#safety" -> "safety".
-function subscribeToHash(listener: () => void) {
-  window.addEventListener("hashchange", listener);
-  return () => window.removeEventListener("hashchange", listener);
-}
-const readHash = () => window.location.hash.slice(1);
 
 // The "Before you start" checklist: one card per part that opens and closes.
 // "It's ready!" ticks a part, closes it and opens the next one. Ticks are
@@ -34,7 +28,7 @@ const readHash = () => window.location.hash.slice(1);
 export function SetupChecklist({ kitId, parts, missionsHref }: Props) {
   const t = useTranslations("Setup");
   const { ready, setPartReady } = useSetupProgress(kitId);
-  const hash = useSyncExternalStore(subscribeToHash, readHash, () => "");
+  const hash = useHash(); // the part named in the address, e.g. "#safety"
   const [openParts, setOpenParts] = useState<string[] | null>(null);
   const summaries = useRef(new Map<string, HTMLElement>());
 

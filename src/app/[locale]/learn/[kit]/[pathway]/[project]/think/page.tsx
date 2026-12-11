@@ -37,7 +37,8 @@ export default async function ThinkPage({
   const tStory = await getTranslations("Story");
   const intro = getLessonPage(loaded.ref, locale, "intro");
   const story = loaded.project.hasStory ? getStory(loaded.ref, locale) : null;
-  const { previous, next } = getNeighbours(getFlow(kit, pathway, loaded.project), "think");
+  const flow = getFlow(kit, pathway, loaded.project);
+  const { previous, next } = getNeighbours(flow, "think");
 
   return (
     <main className="flex-1">
@@ -51,6 +52,7 @@ export default async function ThinkPage({
           projectId={loaded.project.id}
           think={think}
           nextHref={next?.href ?? projectHref(kit, pathway, project)}
+          steps={flow.filter((page) => page.kind === "step")}
         />
 
         <StepNav

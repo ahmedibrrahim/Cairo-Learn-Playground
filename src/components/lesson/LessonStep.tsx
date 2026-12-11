@@ -6,6 +6,7 @@ import { getFlow, getNeighbours, type FlowPage } from "@/lib/content/lessonFlow"
 import {
   getLessonPage,
   getStarter,
+  getThink,
   listImages,
   type ProjectRef,
 } from "@/lib/content/loadContent";
@@ -19,6 +20,7 @@ import { GuessCheck } from "./GuessCheck";
 import { HintCards } from "./HintCards";
 import { IDidItButton } from "./IDidItButton";
 import { Markdown } from "./Markdown";
+import { MyPlanBox } from "./MyPlanBox";
 import { StepNav } from "./StepNav";
 import { StepProgressDots } from "./StepProgressDots";
 import { TestItBox } from "./TestItBox";
@@ -33,9 +35,9 @@ type Props = {
 };
 
 // The content of a step (or the Upgrade page), shown beside the playground:
-// progress, title, "My guess" (if the step has one), download button, text,
-// Test it, "I did it!", "Was your guess right?", hints (Design steps),
-// "Not working?" and Back/Next.
+// progress, title, "My plan" (Design steps), "My guess" (if the step has one),
+// download button, text, Test it, "I did it!", "Was your guess right?", hints
+// (Design steps), "Not working?" and Back/Next.
 export async function LessonStep({ projectRef, project, locale, pageId }: Props) {
   const t = await getTranslations("Step");
   const tLesson = await getTranslations("Lesson");
@@ -49,6 +51,9 @@ export async function LessonStep({ projectRef, project, locale, pageId }: Props)
   const isUpgrade = pageId === "upgrade";
   // Guesses belong to steps; the Upgrade page never asks for one.
   const guess = isUpgrade ? undefined : page.guess;
+  // The learner's plan, on the steps of missions with Think cards.
+  const think = project.hasThink && !isUpgrade ? getThink(projectRef, locale) : null;
+  const thinkPage = flow.find((p) => p.kind === "think");
 
   const markdownProps = {
     imageBase: imageBaseUrl(projectRef),
@@ -93,6 +98,10 @@ export async function LessonStep({ projectRef, project, locale, pageId }: Props)
 
       {/* Lesson step titles use the H2 size, 24 px (section 4.2). */}
       <h1 className="mt-3 text-2xl font-bold">{page.title}</h1>
+
+      {think && thinkPage && (
+        <MyPlanBox projectId={project.id} cards={think.cards} thinkHref={`${thinkPage.href}#${pageId}`} />
+      )}
 
       {guess && <GuessCard projectId={project.id} stepId={pageId} guess={guess} />}
 

@@ -143,7 +143,17 @@
     "change": "Change",
     "answer": "Answer",
     "backToPlan": "Back to my plan",
-    "letsBuild": "Let's build!"
+    "letsBuild": "Let's build!",
+    "backToStep": "Back to step {number}",
+    "changePlan": "Change my plan",
+    "noPlanYet": "A short plan helps you design for someone you know.",
+    "makePlan": "Make my plan",
+    "labels": {
+      "who": "For",
+      "need": "They need",
+      "idea": "My idea",
+      "guess": "My guess"
+    }
   },
   "ShortText": {
     "typeHere": "Type one short line",
