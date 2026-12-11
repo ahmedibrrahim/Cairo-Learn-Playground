@@ -54,7 +54,7 @@ export function MyPlanBox({ projectId, cards, thinkHref }: Props) {
                 <div key={id} className="contents">
                   <dt className="text-muted">{t(`labels.${id}`)}</dt>
                   <dd className={answer ? "min-w-0 font-semibold" : "text-ink-3"}>
-                    {answer ? <ThinkAnswerText card={card} answer={answer} /> : t("notAnswered")}
+                    {answer ? <ThinkAnswerText projectId={projectId} card={card} answer={answer} /> : t("notAnswered")}
                   </dd>
                 </div>
               );
