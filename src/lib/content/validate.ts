@@ -4,7 +4,17 @@ import { routing } from "@/i18n/routing";
 import { parseFrontMatter } from "./frontMatter";
 import { SETUP_PAGE } from "./lessonFlow";
 import { kitDir, listFolders, pathwayDir, readJson, relative } from "./paths";
-import type { KitConfig, PathwayConfig, ProjectConfig, Quiz, Reflection, SetupConfig, Story } from "./types";
+import type {
+  Checklist,
+  KitConfig,
+  PathwayConfig,
+  ProjectConfig,
+  Quiz,
+  Reflection,
+  SetupConfig,
+  Story,
+  Think,
+} from "./types";
 
 // Checks kit.json. Like validateProject below, any problem throws an error
 // and stops `npm run build`.
@@ -123,6 +133,7 @@ export function validateProject(dir: string, project: ProjectConfig, kit: KitCon
     ...(project.hasStory ? ["story.json"] : []),
     ...(project.hasReflect ? ["reflect.json"] : []),
     ...(project.hasThink ? ["think.json"] : []),
+    ...(project.hasChecklist ? ["checklist.json"] : []),
     "quiz.json",
   ];
   for (const locale of routing.locales) {
@@ -149,14 +160,26 @@ export function validateProject(dir: string, project: ProjectConfig, kit: KitCon
     }
   }
 
-  // A story, reflection or Think file without its switch in project.json
-  // would never be shown, so ask the writer to switch it on.
+  // A story, reflection, Think or checklist file without its switch in
+  // project.json would never be shown, so ask the writer to switch it on.
   const firstFiles = filesIn(first);
-  const switches = { "story.json": "hasStory", "reflect.json": "hasReflect", "think.json": "hasThink" } as const;
+  const switches = {
+    "story.json": "hasStory",
+    "reflect.json": "hasReflect",
+    "think.json": "hasThink",
+    "checklist.json": "hasChecklist",
+  } as const;
   for (const [file, flag] of Object.entries(switches)) {
     if (!project[flag] && firstFiles.includes(file)) {
       problems.push(`${first}/${file} exists, but project.json doesn't set "${flag}": true`);
     }
+  }
+
+  // Design and Invent missions ask learners to think first and to check
+  // their own work, so they need both files.
+  if (project.category !== "explore") {
+    if (!project.hasThink) problems.push(`a ${project.category} mission needs think.json, and "hasThink": true in project.json`);
+    if (!project.hasChecklist) problems.push(`a ${project.category} mission needs checklist.json, and "hasChecklist": true in project.json`);
   }
 
   // The mission only uses modules, ports and built-in parts the kit has.
@@ -208,8 +231,10 @@ export function validateProject(dir: string, project: ProjectConfig, kit: KitCon
       }
     }
 
-    // 4. story.json and reflect.json are complete and match between languages.
+    // 4. The other JSON files are complete and match between languages.
     if (project.hasStory) checkStory(dir, project, problems);
+    if (project.hasThink) checkThink(dir, project, problems);
+    if (project.hasChecklist) checkChecklist(dir, problems);
     if (project.hasReflect) checkReflection(dir, problems);
 
     // 5. Quiz questions, options and answers match between languages.
@@ -256,6 +281,82 @@ function checkStory(dir: string, project: ProjectConfig, problems: string[]): vo
     return { locale, shape: `friend "${story.character?.id}", ${story.cards?.length ?? 0} cards, ${options.length} answers` };
   });
   compareShapes("story.json", shapes, problems);
+}
+
+// The Think cards every Design mission has: the learner's plan. Invent
+// missions use more of them (docs/LEARNING-DESIGN.md section 4).
+const DESIGN_THINK_CARDS = ["who", "need", "idea", "guess"];
+const ALL_THINK_CARDS = ["who", "need", "idea", "test-plan", "guess", "fit", "helps"];
+
+// think.json (section 5.3): cards with unique ids from the list above. Choice
+// cards need 2 to 4 options; text cards are one short line (80 characters in
+// Design, 150 in Invent). The languages must have the same cards in the same
+// order, because an answer is saved by its position.
+function checkThink(dir: string, project: ProjectConfig, problems: string[]): void {
+  const longestText = project.category === "invent" ? 150 : 80;
+  const shapes = routing.locales.map((locale) => {
+    const think = readJson<Think>(path.join(dir, locale, "think.json"));
+    const where = `${locale}/think.json`;
+    const cards = Array.isArray(think.cards) ? think.cards : [];
+    const ids = new Set<string>();
+    for (const card of cards) {
+      if (!ALL_THINK_CARDS.includes(card.id)) {
+        problems.push(`${where}: a card has id "${card.id}"; use one of ${ALL_THINK_CARDS.join(", ")}`);
+      }
+      if (ids.has(card.id)) problems.push(`${where}: the id "${card.id}" is used twice`);
+      ids.add(card.id);
+      if (!card.prompt) problems.push(`${where}: card "${card.id}" has no "prompt"`);
+      if (card.type === "choice") {
+        const count = card.options?.length ?? 0;
+        if (count < 2 || count > 4) problems.push(`${where}: card "${card.id}" needs 2 to 4 "options" (it has ${count})`);
+      } else if (card.type !== "text") {
+        problems.push(`${where}: card "${card.id}" has type "${card.type}"; use "choice" or "text"`);
+      }
+      if (card.maxChars !== undefined && !(card.maxChars > 0 && card.maxChars <= longestText)) {
+        problems.push(`${where}: card "${card.id}" has "maxChars": ${card.maxChars}; use 1 to ${longestText}`);
+      }
+    }
+    for (const id of DESIGN_THINK_CARDS) {
+      if (!ids.has(id)) problems.push(`${where} needs a card with the id "${id}"`);
+    }
+    const shape = cards
+      .map((card) => {
+        const details = [
+          card.type,
+          card.options ? `${card.options.length} options` : "",
+          card.allowText ? "allowText" : "",
+          card.maxChars ? `maxChars ${card.maxChars}` : "",
+          card.allowPhoto ? "allowPhoto" : "",
+        ];
+        return `${card.id} (${details.filter(Boolean).join(", ")})`;
+      })
+      .join(", ");
+    return { locale, shape };
+  });
+  compareShapes("think.json", shapes, problems);
+}
+
+// checklist.json (section 5.5): items with unique ids and a text, and maybe
+// an invitation to add a photo. The languages must have the same items in
+// the same order.
+function checkChecklist(dir: string, problems: string[]): void {
+  const shapes = routing.locales.map((locale) => {
+    const checklist = readJson<Checklist>(path.join(dir, locale, "checklist.json"));
+    const where = `${locale}/checklist.json`;
+    const items = Array.isArray(checklist.items) ? checklist.items : [];
+    if (items.length === 0) problems.push(`${where} needs at least one item`);
+    const ids = new Set<string>();
+    for (const item of items) {
+      if (!item.id) problems.push(`${where}: every item needs an "id"`);
+      if (ids.has(item.id)) problems.push(`${where}: the id "${item.id}" is used twice`);
+      ids.add(item.id);
+      if (!item.text) problems.push(`${where}: item "${item.id}" has no "text"`);
+    }
+    if (checklist.photo && !checklist.photo.prompt) problems.push(`${where}: "photo" needs a "prompt"`);
+    const shape = `${items.map((item) => item.id).join(", ")} (${checklist.photo ? "with" : "no"} photo)`;
+    return { locale, shape };
+  });
+  compareShapes("checklist.json", shapes, problems);
 }
 
 // reflect.json (section 5.4): questions with unique ids. emoji and choice
