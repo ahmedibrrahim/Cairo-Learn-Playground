@@ -38,20 +38,17 @@ Servo Port 4 (the playground's servo block only offers Port 4). Show this map on
    `image`, `starter` and `guess`. No other fields are used.
 5. **Rewards and journal:** nothing new; use the XP table in `docs/LEARNING-DESIGN.md`.
 
-## Known dependency: buzzer blocks
-
-E5 (steps 2 and 4) and E6 (step 3) use buzzer blocks named
-`Buzzer: Play tone [1000] Hz for [100] milliseconds`. These blocks are **not in the
-Cairo Coding Playground yet**; they need adding there, in the separate
-`Cairo-Code-Platform` repo, before E5 and E6 can be completed on a real robot. Don't change
-the playground from this repo. Until then, show E5 and E6 normally.
-
 ## Facts about the playground the lessons rely on
 
 - Category and block names in the lessons are exactly as the playground shows them in English
   (for example `DC Motors Control`, `Cairo Robot: Move Motor`, `Servo: Port 4 Rotate to`,
   `LDR: Port 3 Read as Percentage`, `Ultrasonic: Port 2 Distance in cm`, `Serial Print Line`,
   `repeat 10 times`, `to do something`).
+- The built-in buzzer has its own `Buzzer` category inside `Cairo Robot Kit V1`. The lessons
+  use `Buzzer: play tone [1000] Hz for [500] ms`, which waits until the sound has finished,
+  and `Buzzer: play sound` (ready-made sounds: `Robot start`, `Success`, `Oops`, `Siren`,
+  `Twinkle Twinkle`, `Happy Birthday`). The category also has `beep [2] times`, `play note`,
+  `rest`, `start tone` and `stop`.
 - The serial monitor has `Text` and `Plotter` views (with Line, Bars, Gauges and X-Y);
   the default speed is 115200.
 - There is no "forever" block: the playground repeats the whole program. Lessons add a

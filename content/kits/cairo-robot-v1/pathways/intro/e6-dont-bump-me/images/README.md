@@ -4,9 +4,6 @@ Placeholders are shown until these exist. Block screenshots come from the Cairo 
 Playground (English) and serve both languages. Story and character pictures follow the
 brand illustration style (BRAND-KIT section 6.2) and are never mirrored.
 
-Note: the `turn away` block uses `Buzzer: Play tone`, which doesn't exist in the
-playground yet. Take the step 3 screenshot once it is added.
-
 | File | Used in | What it shows |
 | --- | --- | --- |
 | `char-khalo-khaled.png` | story, journal | Khalo Khaled: a friendly Egyptian man in his forties with a short beard, in a teal circle |

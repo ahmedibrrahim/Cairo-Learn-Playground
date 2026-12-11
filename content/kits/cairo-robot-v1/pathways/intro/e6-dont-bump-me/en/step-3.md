@@ -9,7 +9,7 @@ Stopping is good, but the robot should find a new way to go. That takes many blo
 2. Click on `do something` and rename it to `turn away`.
 3. Inside it, put:
     - `Stop Motor` 1 and `Stop Motor` 2
-    - `Buzzer: Play tone` 1000 Hz for `100` milliseconds
+    - `Buzzer: play tone` `1000` Hz for `100` ms
     - both motors `Backward` at `50` %, `Delay` `500`
     - Motor 1 `Forward`, Motor 2 `Backward`, `Delay` `400` (your turn time from E2)
     - `Stop Motor` 1 and `Stop Motor` 2
