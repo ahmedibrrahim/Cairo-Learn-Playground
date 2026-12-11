@@ -27,6 +27,8 @@ export type MissionFacts = {
   pathwayId: string;
   category: CategoryId;
   stepIds: string[];
+  /** The ids of its Think cards (Design and Invent missions), or none. */
+  thinkCardIds: string[];
   /** Badge ids from project.json, e.g. ["first-light"]. */
   badgesOnComplete: string[];
 };
@@ -84,6 +86,14 @@ function onCategoryComplete(badgeId: string) {
     );
 }
 
+/** true if the learner answered every Think card of at least one mission. */
+function answeredAllThinkCards(facts: BadgeFacts): boolean {
+  return facts.missions.some((m) => {
+    const answers = facts.allProgress[m.projectId]?.think;
+    return Boolean(answers) && m.thinkCardIds.length > 0 && m.thinkCardIds.every((id) => answers[id]);
+  });
+}
+
 /** How many guesses were made and checked, in all missions. */
 export function checkedGuessCount(allProgress: AllProgress): number {
   return Object.values(allProgress).reduce(
@@ -117,9 +127,9 @@ export const BADGES: BadgeDefinition[] = [
     color: "bg-success-solid",
     earned: (facts) => fixCount(facts.allProgress) >= GREAT_DEBUGGER_TARGET,
   },
-  // These two need Think cards and real-person feedback (Design and Invent),
-  // which don't exist yet, so they can't be earned for now.
-  { id: "deep-thinker", icon: Brain, color: "bg-level", earned: () => false },
+  { id: "deep-thinker", icon: Brain, color: "bg-level", earned: answeredAllThinkCards },
+  // This one needs feedback from a real person (Invent missions), which
+  // doesn't exist yet, so it can't be earned for now.
   { id: "helper", icon: HeartHandshake, color: "bg-warning-solid", earned: () => false },
 ];
 

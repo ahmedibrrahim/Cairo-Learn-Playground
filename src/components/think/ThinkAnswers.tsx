@@ -12,19 +12,23 @@ type Props = {
   cards: ThinkCard[];
   /** The learner's answers, by card id. */
   answers: Record<string, ThinkAnswer>;
-  /** Opens one card (by its position) to answer or change it. */
-  onEdit: (index: number) => void;
+  /**
+   * Opens one card (by its position) to answer or change it. Without it, the
+   * list is only for reading, and skipped cards are left out.
+   */
+  onEdit?: (index: number) => void;
 };
 
 // The learner's plan: every Think card with its answer, and a button to
 // change it. A skipped card says "Not answered yet", so it is easy to come
-// back to.
+// back to. In My Invention Lab the same list is only for reading.
 export function ThinkAnswers({ projectId, cards, answers, onEdit }: Props) {
   const t = useTranslations("Think");
   return (
     <ul className="divide-y divide-line">
       {cards.map((card, index) => {
         const answer = answers[card.id];
+        if (!answer && !onEdit) return null;
         const buttonText = answer ? t("change") : t("answer");
         return (
           <li key={card.id} className="flex items-start justify-between gap-3 py-3">
@@ -36,15 +40,17 @@ export function ThinkAnswers({ projectId, cards, answers, onEdit }: Props) {
             </div>
             {/* The label says which card it is for, because every row has
                 the same short word on its button. */}
-            <button
-              type="button"
-              onClick={() => onEdit(index)}
-              aria-label={`${buttonText}: ${card.prompt}`}
-              className={buttonClasses({ variant: "ghost", className: "shrink-0" })}
-            >
-              <PencilLine className="size-5" />
-              {buttonText}
-            </button>
+            {onEdit && (
+              <button
+                type="button"
+                onClick={() => onEdit(index)}
+                aria-label={`${buttonText}: ${card.prompt}`}
+                className={buttonClasses({ variant: "ghost", className: "shrink-0" })}
+              >
+                <PencilLine className="size-5" />
+                {buttonText}
+              </button>
+            )}
           </li>
         );
       })}

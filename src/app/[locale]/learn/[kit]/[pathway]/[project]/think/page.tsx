@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { currentLocale } from "@/i18n/currentLocale";
 import { StepNav } from "@/components/lesson/StepNav";
 import { ThinkCards } from "@/components/think/ThinkCards";
+import { getBadgeFacts } from "@/lib/content/badgeFacts";
 import { getFlow, getNeighbours, projectHref } from "@/lib/content/lessonFlow";
 import { getLessonPage, getProject, getStory, getThink, listAllProjectRefs } from "@/lib/content/loadContent";
 
@@ -39,6 +40,7 @@ export default async function ThinkPage({
   const story = loaded.project.hasStory ? getStory(loaded.ref, locale) : null;
   const flow = getFlow(kit, pathway, loaded.project);
   const { previous, next } = getNeighbours(flow, "think");
+  const badgeFacts = getBadgeFacts();
 
   return (
     <main className="flex-1">
@@ -53,6 +55,8 @@ export default async function ThinkPage({
           think={think}
           nextHref={next?.href ?? projectHref(kit, pathway, project)}
           steps={flow.filter((page) => page.kind === "step")}
+          badgeMissions={badgeFacts.missions}
+          badgeCategories={badgeFacts.categories}
         />
 
         <StepNav

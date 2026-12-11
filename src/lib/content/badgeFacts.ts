@@ -1,12 +1,14 @@
+import { routing } from "@/i18n/routing";
 import type { CategoryFacts, MissionFacts } from "@/lib/rewards/badges";
-import { getKitPathways, getProject, listAllProjectRefs, listKits, listPathwayProjects } from "./loadContent";
+import { getKitPathways, getProject, getThink, listAllProjectRefs, listKits, listPathwayProjects } from "./loadContent";
 
 /**
  * What the badge rules (src/lib/rewards/badges.ts) need to know about the
  * content: every written mission, and every category of every theme, with
  * whether all its missions are written yet. A server page reads this from
  * the content files and hands it to the components that show badges (the
- * Maker Journal and the quiz result), which run in the browser.
+ * Maker Journal, the Think cards and the quiz result), which run in the
+ * browser.
  */
 export function getBadgeFacts(): { missions: MissionFacts[]; categories: CategoryFacts[] } {
   const missions = listAllProjectRefs().flatMap((ref) => {
@@ -18,6 +20,10 @@ export function getBadgeFacts(): { missions: MissionFacts[]; categories: Categor
         pathwayId: ref.pathwayId,
         category: project.category,
         stepIds: project.steps,
+        // Any language will do: the card ids are the same in all of them.
+        thinkCardIds: project.hasThink
+          ? (getThink(ref, routing.defaultLocale)?.cards.map((card) => card.id) ?? [])
+          : [],
         badgesOnComplete: project.badgesOnComplete,
       },
     ];

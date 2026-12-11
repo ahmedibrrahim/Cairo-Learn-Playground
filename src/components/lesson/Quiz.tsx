@@ -7,9 +7,9 @@ import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/buttonClasses";
 import { cardClasses } from "@/components/ui/cardClasses";
 import type { QuizQuestion } from "@/lib/content/types";
-import { BadgeCircle } from "@/components/rewards/BadgeCircle";
+import { NewBadges } from "@/components/rewards/NewBadges";
 import { useAllProgress, useProjectProgress } from "@/lib/progress/localProgress";
-import { BADGES, earnedBadgeIds, type CategoryFacts, type MissionFacts } from "@/lib/rewards/badges";
+import { earnedBadgeIds, type CategoryFacts, type MissionFacts } from "@/lib/rewards/badges";
 
 type Props = {
   projectId: string;
@@ -36,7 +36,6 @@ export function Quiz({
   badgeCategories,
 }: Props) {
   const t = useTranslations("Quiz");
-  const tRewards = useTranslations("Rewards");
   const { progress, recordQuiz } = useProjectProgress(projectId);
   const allProgress = useAllProgress();
 
@@ -117,17 +116,7 @@ export function Quiz({
         <p className="mt-2 text-lg text-muted">
           {passed ? t("passedText") : t("failedText", { passMark })}
         </p>
-        {BADGES.filter((badge) => newBadges.includes(badge.id)).map((badge) => (
-          <div
-            key={badge.id}
-            className="mx-auto mt-6 flex w-fit items-center gap-4 rounded-lg bg-brand-50 px-5 py-4 text-start"
-          >
-            <BadgeCircle icon={badge.icon} color={badge.color} earned />
-            <p className="text-lg font-bold">
-              {tRewards("newBadge", { name: tRewards(`badges.${badge.id}.name`) })}
-            </p>
-          </div>
-        ))}
+        <NewBadges ids={newBadges} className="mx-auto mt-6" />
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           {!passed && (
             <button type="button" onClick={restart} className={buttonClasses({ size: "lg" })}>
