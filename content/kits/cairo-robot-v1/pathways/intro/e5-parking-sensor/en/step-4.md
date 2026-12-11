@@ -19,8 +19,8 @@ Amm Fathy uses three warnings: "kaman" (keep coming), "kaman" faster (careful!),
 
 1. Plug the LEDs module into **Port 1**.
 2. Drag an `if` block under `set distance to`. Click its gear and add one `else if` and one `else`.
-3. **if** `distance < 10`: LEDs Red On, Green Off, `Buzzer: Play tone` 1000 Hz for `300` milliseconds, `Delay` `100`.
-4. **else if** `distance < 30`: LEDs Red Off, Green Off, `Buzzer: Play tone` 1000 Hz for `100` milliseconds, `Delay` `400`.
+3. **if** `distance < 10`: LEDs Red On, Green Off, `Buzzer: play tone` `1000` Hz for `300` ms, `Delay` `100`.
+4. **else if** `distance < 30`: LEDs Red Off, Green Off, `Buzzer: play tone` `1000` Hz for `100` ms, `Delay` `400`.
 5. **else**: LEDs Green On, Red Off, `Delay` `200`.
 
 ![if distance < 10 ... else if distance < 30 ... else ...](images/e5-step-4-blocks.png)

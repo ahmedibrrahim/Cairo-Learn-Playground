@@ -19,8 +19,8 @@ guess:
 
 1. وصّل وحدة الأضواء بـ**المنفذ 1**.
 2. اسحب بلوك `if` أسفل `set distance to`. اضغط الترس وأضف `else if` واحدًا و`else` واحدًا.
-3. **if** `distance < 10`: الأضواء Red On وGreen Off، ثم `Buzzer: Play tone` بـ1000 Hz لمدة `300` ملّي ثانية، ثم `Delay` `100`.
-4. **else if** `distance < 30`: الأضواء Red Off وGreen Off، ثم `Buzzer: Play tone` بـ1000 Hz لمدة `100` ملّي ثانية، ثم `Delay` `400`.
+3. **if** `distance < 10`: الأضواء Red On وGreen Off، ثم `Buzzer: play tone` بـ`1000` Hz لمدة `300` ms، ثم `Delay` `100`.
+4. **else if** `distance < 30`: الأضواء Red Off وGreen Off، ثم `Buzzer: play tone` بـ`1000` Hz لمدة `100` ms، ثم `Delay` `400`.
 5. **else**: الأضواء Green On وRed Off، ثم `Delay` `200`.
 
 ![if distance < 10 ... else if distance < 30 ... else ...](images/e5-step-4-blocks.png)

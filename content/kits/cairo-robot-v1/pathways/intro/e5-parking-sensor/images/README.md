@@ -4,9 +4,6 @@ Placeholders are shown until these exist. Block screenshots come from the Cairo 
 Playground (English) and serve both languages. Story and character pictures follow the
 brand illustration style (BRAND-KIT section 6.2) and are never mirrored.
 
-Note: the buzzer blocks (`Buzzer: Play tone ... Hz for ... milliseconds`) don't exist in
-the playground yet. Take the step 2 and step 4 screenshots once they are added.
-
 | File | Used in | What it shows |
 | --- | --- | --- |
 | `char-amm-fathy.png` | story, journal | Amm Fathy: a kind older Egyptian bawab in a galabeya, with a moustache, in a teal circle |

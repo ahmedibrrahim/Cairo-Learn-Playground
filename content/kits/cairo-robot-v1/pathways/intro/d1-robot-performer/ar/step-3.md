@@ -25,7 +25,7 @@ starter: d1-show-starter.cairo
 
 ## تلميح
 
-دقّة مثل الهون النحاسي: `repeat 3 times` وبداخله `Buzzer: Play tone` بـ800 Hz لمدة `150` ملّي ثانية، ثم `Delay` `150`.
+دقّة مثل الهون النحاسي: `repeat 3 times` وبداخله `Buzzer: play tone` بـ`800` Hz لمدة `150` ms، ثم `Delay` `150`.
 
 ## لا يعمل؟
 

@@ -61,11 +61,11 @@ reflection → quiz. Nothing is ever locked inside a mission.
    appear on a laptop until accounts exist.
 9. **My Invention Lab** shows the plan, the ticked items and both photos in each mission's card.
 
-## Known dependency (same as E5 and E6)
+## Buzzer blocks
 
-D1 (step 3 hint) and D2 (behaviours) use `Buzzer: Play tone ... Hz for ... milliseconds`,
-which still has to be added to the Cairo Coding Playground in its own repo. Until then, a
-learner can't honestly tick D1's checklist item "the buzzer plays at least one sound".
+D1 (step 3 hint, step 5 and the checklist item "the buzzer plays at least one sound") and D2
+(behaviours) use the playground's `Buzzer` blocks: `Buzzer: play tone ... Hz for ... ms` and
+`Buzzer: play sound`. See "Facts about the playground" in EXPLORE-MISSIONS.md.
 
 ## Words used in the lessons
 

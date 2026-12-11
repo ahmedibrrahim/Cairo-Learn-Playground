@@ -25,7 +25,7 @@ Now turn your storyboard into code. Each part becomes a **My Block**, and the ma
 
 ## Hint
 
-A ring like the brass mortar: `repeat 3 times` with `Buzzer: Play tone` 800 Hz for `150` milliseconds, then `Delay` `150`.
+A ring like the brass mortar: `repeat 3 times` with `Buzzer: play tone` `800` Hz for `150` ms, then `Delay` `150`.
 
 ## Not working?
 

@@ -9,7 +9,7 @@ image: e6-step-3-blocks.png
 2. اضغط على `do something` وغيّر الاسم إلى `turn away`.
 3. ضع داخله:
     - `Stop Motor` 1 و`Stop Motor` 2
-    - `Buzzer: Play tone` بـ1000 Hz لمدة `100` ملّي ثانية
+    - `Buzzer: play tone` بـ`1000` Hz لمدة `100` ms
     - المحركان `Backward` بسرعة `50` %، ثم `Delay` `500`
     - المحرك 1 `Forward` والمحرك 2 `Backward`، ثم `Delay` `400` (مدة الالتفاف التي وجدتها في المهمة الثانية)
     - `Stop Motor` 1 و`Stop Motor` 2
