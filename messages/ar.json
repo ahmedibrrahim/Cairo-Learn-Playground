@@ -116,7 +116,7 @@
     "screenOf": "{number} من {total}",
     "pictureSoon": "الصورة قريبًا",
     "whatDoYouThink": "ما رأيك؟",
-    "xpEarned": "{xp} نقطة خبرة",
+    "xpEarned": "{xp, plural, few {{xp} نقاط خبرة} other {{xp} نقطة خبرة}}",
     "skip": "تخطَّ الآن",
     "back": "رجوع",
     "next": "التالي",
@@ -135,7 +135,7 @@
     "next": "التالي",
     "skip": "تخطَّ الآن",
     "seePlan": "إلى خطتي",
-    "xpEarned": "{xp} نقطة خبرة",
+    "xpEarned": "{xp, plural, few {{xp} نقاط خبرة} other {{xp} نقطة خبرة}}",
     "planTitle": "خطتي",
     "planText": "تفكير رائع! المصمّمون يبدؤون دائمًا بخطة.",
     "emptyTitle": "يمكنك التخطيط في أي وقت",
@@ -187,14 +187,14 @@
     "progressLabel": "الخطوات",
     "dot": "الخطوة {number}",
     "dotDone": "الخطوة {number}، منجزة",
-    "bonusChallenge": "تحدٍّ إضافي · {xp} نقطة خبرة",
+    "bonusChallenge": "تحدٍّ إضافي · {xp, plural, few {{xp} نقاط خبرة} other {{xp} نقطة خبرة}}",
     "downloadProgram": "نزّل البرنامج",
     "downloadHelp": "افتحه في منصة البرمجة باختيار Load Cairo Code file:",
     "iDidIt": "أنجزتها!",
     "done": "تمّت",
     "greatJob": "عمل رائع!",
     "fixedIt": "أصلحتها!",
-    "xpEarned": "{xp} نقطة خبرة",
+    "xpEarned": "{xp, plural, few {{xp} نقاط خبرة} other {{xp} نقطة خبرة}}",
     "back": "السابق",
     "next": "التالي",
     "toIntro": "بداية المهمة",
@@ -222,7 +222,7 @@
       "notQuite": "الروبوتات مليئة بالمفاجآت، وهكذا يتعلّم الصنّاع!",
       "else": "المفاجآت أدلّة. انظر مرة أخرى إلى ما فعله الروبوت."
     },
-    "xpEarned": "{xp} نقطة خبرة"
+    "xpEarned": "{xp, plural, few {{xp} نقاط خبرة} other {{xp} نقطة خبرة}}"
   },
   "Workspace": {
     "tabsLabel": "الدرس ومنصة البرمجة",
@@ -245,7 +245,7 @@
     "passedTitle": "نجحت!",
     "passedText": "عمل مذهل. أنهيت هذه المهمة. ارجع إلى مهماتك لترى ما ينتظرك.",
     "failedTitle": "اقتربت!",
-    "failedText": "تحتاج إلى {passMark} إجابات صحيحة لتنجح. اقرأ الشروح وحاول مرة أخرى.",
+    "failedText": "تحتاج إلى {passMark, plural, two {إجابتين صحيحتين} few {{passMark} إجابات صحيحة} other {{passMark} إجابة صحيحة}} لتنجح. اقرأ الشروح وحاول مرة أخرى.",
     "tryAgain": "حاول مرة أخرى",
     "backToMissions": "العودة إلى مهماتي"
   },
@@ -254,7 +254,7 @@
     "intro": "ضع علامة على كل ما هو جاهز. هل ينقص شيء؟ يمكنك العودة لإضافته، أو المتابعة.",
     "progress": "الجاهز: {done} من {total}",
     "allReady": "التصميم جاهز!",
-    "xpEarned": "{xp} نقطة خبرة"
+    "xpEarned": "{xp, plural, few {{xp} نقاط خبرة} other {{xp} نقطة خبرة}}"
   },
   "Reflect": {
     "title": "تأمّل",
@@ -266,7 +266,7 @@
     "skip": "تخطَّ الآن",
     "thanksTitle": "شكرًا لأنك تأمّلت مهمتك!",
     "thanksText": "التفكير فيما صنعته يساعدك على جعله أفضل.",
-    "xpEarned": "{xp} نقطة خبرة",
+    "xpEarned": "{xp, plural, few {{xp} نقاط خبرة} other {{xp} نقطة خبرة}}",
     "yourAnswers": "إجاباتك",
     "skippedTitle": "يمكنك التأمّل في أي وقت",
     "skippedText": "عُد إلى هذه الصفحة عندما تكون جاهزًا.",
@@ -275,9 +275,9 @@
     "startAgain": "أجب عن الأسئلة"
   },
   "Rewards": {
-    "levelChip": "مستوى {level} · {xp} نقطة",
+    "levelChip": "مستوى {level} · {xp, plural, few {{xp} نقاط} other {{xp} نقطة}}",
     "levelChipShort": "مستوى {level}",
-    "levelChipLabel": "المستوى {level}، {name}، {xp} نقطة خبرة. افتح مختبر اختراعاتي",
+    "levelChipLabel": "المستوى {level}، {name}، {xp, plural, few {{xp} نقاط خبرة} other {{xp} نقطة خبرة}}. افتح مختبر اختراعاتي",
     "levelUpTitle": "مستوى جديد!",
     "levelUpText": "وصلت إلى المستوى {level}: {name}.",
     "newBadge": "حصلت على {name}!",
@@ -330,8 +330,8 @@
     "title": "مختبر اختراعاتي",
     "privacy": "لا يراه أحد غيرك. إنه محفوظ في هذا المتصفح.",
     "levelTitle": "المستوى {level}: {name}",
-    "xpTotal": "{xp} نقطة خبرة",
-    "toNext": "{xp} نقطة خبرة للوصول إلى {name}",
+    "xpTotal": "{xp, plural, few {{xp} نقاط خبرة} other {{xp} نقطة خبرة}}",
+    "toNext": "{xp, plural, few {{xp} نقاط خبرة} other {{xp} نقطة خبرة}} للوصول إلى {name}",
     "topLevel": "وصلت إلى أعلى مستوى!",
     "badgesTitle": "شاراتي",
     "badgesCount": "حصلت على {earned} من {total}",
@@ -362,7 +362,7 @@
     "quizPassed": "نجحت في الاختبار",
     "chartsTitle": "كيف أتقدّم",
     "xpChartTitle": "من أين جاءت نقاط خبرتي",
-    "xpValue": "{xp} نقطة خبرة",
+    "xpValue": "{xp, plural, few {{xp} نقاط خبرة} other {{xp} نقطة خبرة}}",
     "xpSources": {
       "story": "إجابات القصص",
       "think": "بطاقات التفكير",

@@ -66,7 +66,7 @@ Every file in `en/` must have a matching file in `ar/`. The build (and later
 | `/en/learn/cairo-robot-v1/intro/e1-hello-robot` | A mission's start page (`intro.md`) |
 | `.../e1-hello-robot/step-1`, `/upgrade` | Steps and the Upgrade challenge |
 | `.../d1-robot-performer/checklist` | The checklist (`checklist.json`) of a Design mission, after the Upgrade and before the reflection |
-| `.../e1-hello-robot/reflect` | The reflection (`reflect.json`), after the last step or the Upgrade, before the quiz |
+| `.../e1-hello-robot/reflect` | The reflection (`reflect.json`), just before the quiz |
 | `.../e1-hello-robot/quiz` | The quiz |
 
 Arabic pages are the same with `/ar` at the start. A mission's address must use the
@@ -92,6 +92,10 @@ pathway it belongs to; any other pathway shows "not found".
 - Projects listed in `pathway.json` without a folder yet show as "Coming soon".
 - Every project id must be unique across **all** kits and pathways, because saved
   progress uses the id alone. The build fails if an id is used twice.
+
+**Pages, inside one mission** (a page is left out if the mission doesn't have its file):
+
+story → Think cards → start page (`intro.md`) → steps → Upgrade → checklist → reflection → quiz
 
 Lesson pages themselves are never blocked: the locks only guide learners on the trails.
 
@@ -335,7 +339,7 @@ Every language must have the same item ids, in the same order.
 
 ## reflect.json
 
-A few short questions after the last step (and the Upgrade), before the quiz
+A few short questions after everything else in the mission, just before the quiz
 (LEARNING-DESIGN.md 5.4).
 
 ```json
