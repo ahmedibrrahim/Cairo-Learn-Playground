@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/buttonClasses";
 import { cardClasses } from "@/components/ui/cardClasses";
+import { NewBadges } from "@/components/rewards/NewBadges";
 import { Chip } from "@/components/ui/Chip";
 import { PhotoPicker } from "@/components/ui/PhotoPicker";
 import { ScreenDots } from "@/components/ui/ScreenDots";
@@ -13,7 +14,9 @@ import { ShortTextField } from "@/components/ui/ShortTextField";
 import { TapOption } from "@/components/ui/TapOption";
 import type { Think, ThinkCard } from "@/lib/content/types";
 import { useProjectProgress, type ThinkAnswer } from "@/lib/progress/localProgress";
+import type { CategoryFacts, MissionFacts } from "@/lib/rewards/badges";
 import { XP } from "@/lib/rewards/rules";
+import { useNewBadges } from "@/lib/rewards/useNewBadges";
 import { useHash } from "@/lib/useHash";
 import { ThinkAnswers } from "./ThinkAnswers";
 
@@ -27,6 +30,9 @@ type Props = {
   nextHref: string;
   /** The mission's steps, to go back to the one the learner came from. */
   steps: { id: string; href: string }[];
+  /** What the badge rules need to know about missions and categories. */
+  badgeMissions: MissionFacts[];
+  badgeCategories: CategoryFacts[];
 };
 
 // The Think cards before a Design mission (docs/LEARNING-DESIGN.md section
@@ -36,13 +42,15 @@ type Props = {
 // - Every card can be skipped: skipping earns no XP but never blocks.
 // - Answers are saved as the learner taps or types, so nothing is lost if
 //   they leave halfway.
+// - Answering every card earns the Deep Thinker badge, announced on "My plan".
 // A learner who comes back later starts on "My plan" and can change any card.
 // If they came from the "My plan" box on a step (the address then ends with
 // "#step-3"), the last button goes straight back to that step. Going through
 // the mission start instead could close the playground, and their blocks.
-export function ThinkCards({ projectId, think, nextHref, steps }: Props) {
+export function ThinkCards({ projectId, think, nextHref, steps, badgeMissions, badgeCategories }: Props) {
   const t = useTranslations("Think");
   const { progress, answerThink, setThinkPhoto } = useProjectProgress(projectId);
+  const { newBadges, track } = useNewBadges({ missions: badgeMissions, categories: badgeCategories });
   const { cards } = think;
   const answers = progress.think;
   const planScreen = cards.length;
@@ -72,14 +80,14 @@ export function ThinkCards({ projectId, think, nextHref, steps }: Props) {
   // also fixes which screen we are on.
   function save(card: ThinkCard, answer: TypedAnswer) {
     setChosenScreen(screen);
-    answerThink(card.id, answer);
+    track(() => answerThink(card.id, answer));
   }
 
   // Saving a photo takes a moment, and the learner may already be on another
   // card by then, so this never moves them back.
   function savePhotoAnswer(card: ThinkCard, hasPhoto: boolean) {
     setChosenScreen((current) => current ?? screen);
-    setThinkPhoto(card.id, hasPhoto);
+    track(() => setThinkPhoto(card.id, hasPhoto));
   }
 
   const card = cards[screen];
@@ -114,7 +122,13 @@ export function ThinkCards({ projectId, think, nextHref, steps }: Props) {
             onPhoto={(hasPhoto) => savePhotoAnswer(card, hasPhoto)}
           />
         ) : (
-          <PlanScreen projectId={projectId} think={think} answers={answers} onEdit={(index) => goTo(index, true)} />
+          <PlanScreen
+            projectId={projectId}
+            think={think}
+            answers={answers}
+            newBadges={newBadges}
+            onEdit={(index) => goTo(index, true)}
+          />
         )}
       </div>
 
@@ -259,17 +273,21 @@ function CardScreen({
   );
 }
 
-// The last screen: the learner's whole plan and the XP it earned. If every
-// card was skipped, a kind line instead (and no XP).
+// The last screen: the learner's whole plan, the XP it earned, and the badge
+// for answering every card. If every card was skipped, a kind line instead
+// (and no XP).
 function PlanScreen({
   projectId,
   think,
   answers,
+  newBadges,
   onEdit,
 }: {
   projectId: string;
   think: Think;
   answers: Record<string, ThinkAnswer>;
+  /** Badges earned on this visit, by id. */
+  newBadges: string[];
   onEdit: (index: number) => void;
 }) {
   const t = useTranslations("Think");
@@ -286,6 +304,7 @@ function PlanScreen({
           </Chip>
         </p>
       )}
+      <NewBadges ids={newBadges} className="mt-5 motion-safe:animate-pop" />
       <div className="mt-4">
         <ThinkAnswers projectId={projectId} cards={think.cards} answers={answers} onEdit={onEdit} />
       </div>

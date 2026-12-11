@@ -9,10 +9,12 @@ import { getBadgeFacts } from "@/lib/content/badgeFacts";
 import { getFriend } from "@/lib/content/friend";
 import { missionStartHref, projectCode, projectHref } from "@/lib/content/lessonFlow";
 import {
+  getChecklist,
   getLessonPage,
   getProject,
   getReflection,
   getStory,
+  getThink,
   listAllProjectRefs,
   type ProjectRef,
 } from "@/lib/content/loadContent";
@@ -25,8 +27,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // The Maker Journal (docs/LEARNING-DESIGN.md section 7): the learner's
 // level, badges, and everything they thought and made in each mission.
-// This server part reads the mission texts (story question, guesses,
-// reflection questions) in the page's language. MakerJournal runs in the
+// This server part reads the mission texts (story question, Think cards,
+// guesses, checklist, reflection questions) in the page's language. MakerJournal runs in the
 // browser and matches them to the answers saved there.
 export default async function JournalPage() {
   const locale = await currentLocale();
@@ -77,6 +79,8 @@ function journalMission(
   locale: Locale,
 ): JournalMission {
   const story = project.hasStory ? getStory(ref, locale) : null;
+  const think = project.hasThink ? getThink(ref, locale) : null;
+  const checklist = project.hasChecklist ? getChecklist(ref, locale) : null;
   const reflection = project.hasReflect ? getReflection(ref, locale) : null;
 
   const stepTitles: JournalMission["stepTitles"] = {};
@@ -97,7 +101,9 @@ function journalMission(
     stepTitles,
     friend: getFriend(ref, project, locale),
     storyQuestion: story ? { prompt: story.question.prompt, options: story.question.options } : null,
+    think: think?.cards ?? null,
     guesses,
+    checklist: checklist?.items ?? null,
     reflection: reflection?.questions ?? null,
   };
 }

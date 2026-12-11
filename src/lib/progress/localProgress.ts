@@ -103,6 +103,19 @@ function parse(raw: string | null): AllProgress {
   }
 }
 
+// Fill in missing fields, so every mission's progress has the full shape.
+function fillIn(all: AllProgress): AllProgress {
+  return Object.fromEntries(Object.entries(all).map(([id, progress]) => [id, { ...EMPTY, ...progress }]));
+}
+
+/**
+ * Progress for every project at this moment, for code that runs after a tap.
+ * To show progress on a page, use useAllProgress: it follows every change.
+ */
+export function readAllProgress(): AllProgress {
+  return fillIn(parse(readRaw()));
+}
+
 function update(projectId: string, change: (p: ProjectProgress) => ProjectProgress) {
   const all = parse(readRaw());
   const before = { ...EMPTY, ...all[projectId] };
@@ -147,15 +160,7 @@ export function isProjectFinished(progress: ProjectProgress, stepIds: string[]):
  */
 export function useAllProgress() {
   const raw = useSyncExternalStore(subscribe, readRaw, () => null);
-  return useMemo(() => {
-    const all = parse(raw);
-    // Fill in missing fields, so every entry has the full shape.
-    const filled: AllProgress = {};
-    for (const [projectId, progress] of Object.entries(all)) {
-      filled[projectId] = { ...EMPTY, ...progress };
-    }
-    return filled;
-  }, [raw]);
+  return useMemo(() => fillIn(parse(raw)), [raw]);
 }
 
 /**
