@@ -2,7 +2,7 @@ import { Star } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Chip } from "@/components/ui/Chip";
 import type { Locale } from "@/i18n/routing";
-import { getFlow, getNeighbours, type FlowPage } from "@/lib/content/lessonFlow";
+import { getFlow, getNeighbours, linkLabel, type FlowPage } from "@/lib/content/lessonFlow";
 import {
   getLessonPage,
   getStarter,
@@ -65,11 +65,10 @@ export async function LessonStep({ projectRef, project, locale, pageId }: Props)
   // Upgrade (a bonus), Next says "skip to ..." because the learner may not
   // have done it.
   const buttonText = (target: FlowPage, direction: "back" | "next") => {
-    if (target.kind === "intro") return t("toIntro");
-    if (target.kind === "upgrade") return t("toUpgrade");
-    if (target.kind === "reflect") return isUpgrade ? t("skipToReflect") : t("toReflect");
-    if (target.kind === "quiz") return isUpgrade ? t("skipToQuiz") : t("toQuiz");
-    return direction === "back" ? t("back") : t("next");
+    if (isUpgrade && target.kind === "checklist") return t("skipToChecklist");
+    if (isUpgrade && target.kind === "reflect") return t("skipToReflect");
+    if (isUpgrade && target.kind === "quiz") return t("skipToQuiz");
+    return t(linkLabel(target, direction));
   };
   const navLabel = (target: FlowPage | null, direction: "back" | "next") =>
     target ? { href: target.href, label: buttonText(target, direction) } : null;

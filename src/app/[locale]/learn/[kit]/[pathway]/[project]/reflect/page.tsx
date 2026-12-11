@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { currentLocale } from "@/i18n/currentLocale";
 import { StepNav } from "@/components/lesson/StepNav";
 import { ReflectionCards } from "@/components/reflect/ReflectionCards";
-import { getFlow, getNeighbours } from "@/lib/content/lessonFlow";
+import { getFlow, getNeighbours, linkLabel } from "@/lib/content/lessonFlow";
 import { getLessonPage, getProject, getReflection, listAllProjectRefs } from "@/lib/content/loadContent";
 
 // Build one reflection page per mission that has a reflect.json.
@@ -57,11 +57,7 @@ export default async function ReflectPage({
         <StepNav
           // Names the page it leads to, so it isn't confused with the
           // question's own Back button above.
-          previous={
-            previous
-              ? { href: previous.href, label: previous.kind === "upgrade" ? tStep("toUpgrade") : tStep("back") }
-              : null
-          }
+          previous={previous && { href: previous.href, label: tStep(linkLabel(previous, "back")) }}
           next={null}
         />
       </div>

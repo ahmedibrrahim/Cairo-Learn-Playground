@@ -13,7 +13,7 @@ export function StepNav({ previous, next }: { previous: NavLink; next: NavLink }
     <nav className="mt-10 flex items-center justify-between gap-4 border-t border-line pt-6">
       {previous ? (
         <Link href={previous.href} className={buttonClasses({ variant: "secondary" })}>
-          <ArrowLeft className="size-5 rtl:-scale-x-100" />
+          <ArrowLeft className="size-5 shrink-0 rtl:-scale-x-100" />
           {previous.label}
         </Link>
       ) : (
@@ -22,7 +22,7 @@ export function StepNav({ previous, next }: { previous: NavLink; next: NavLink }
       {next && (
         <Link href={next.href} className={buttonClasses()}>
           {next.label}
-          <ArrowRight className="size-5 rtl:-scale-x-100" />
+          <ArrowRight className="size-5 shrink-0 rtl:-scale-x-100" />
         </Link>
       )}
     </nav>

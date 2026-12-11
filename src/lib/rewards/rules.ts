@@ -25,7 +25,7 @@ export const XP = {
   quizPassed: 30,
   /** Finishing the Upgrade (bonus) challenge. */
   upgradeDone: 30,
-  /** Completing a Design mission's checklist (later). */
+  /** Ticking every item on a Design mission's checklist. */
   designChecklist: 40,
   /** Recording "Does it help?" feedback in an Invent mission (later). */
   inventFeedback: 40,
