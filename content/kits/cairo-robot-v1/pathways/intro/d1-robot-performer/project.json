@@ -1,0 +1,42 @@
+{
+  "id": "d1-robot-performer",
+  "order": 7,
+  "category": "design",
+  "minutes": 120,
+  "difficulty": 2,
+  "concepts": [
+    "planning-a-sequence",
+    "my-blocks",
+    "repeat-loop",
+    "timing"
+  ],
+  "modules": [
+    {
+      "module": "leds",
+      "port": 1
+    },
+    {
+      "module": "servo",
+      "port": 4
+    }
+  ],
+  "builtIn": [
+    "motors",
+    "buzzer"
+  ],
+  "character": "mama",
+  "steps": [
+    "step-1",
+    "step-2",
+    "step-3",
+    "step-4",
+    "step-5"
+  ],
+  "hasStory": true,
+  "hasThink": true,
+  "hasChecklist": true,
+  "hasReflect": true,
+  "hasUpgrade": true,
+  "badgesOnComplete": [],
+  "unlocks": "d2-robot-pet"
+}

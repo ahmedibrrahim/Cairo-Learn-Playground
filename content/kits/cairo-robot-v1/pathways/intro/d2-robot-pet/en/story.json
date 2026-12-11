@@ -1,0 +1,32 @@
+{
+  "character": {
+    "id": "malak",
+    "name": "Malak",
+    "avatar": "char-malak.png"
+  },
+  "cards": [
+    {
+      "text": "This is Malak, your little sister. She is 6, and she loves animals more than anything.",
+      "image": "d2-story-1.png"
+    },
+    {
+      "text": "Every morning she says hello to the street cats on the way to school. But when one comes close, she sneezes and sneezes: she's allergic.",
+      "image": "d2-story-2.png"
+    },
+    {
+      "text": "\"If only I had a pet that doesn't make me sneeze!\" she says. You look at your robot. Could it be a pet, with a personality of its own?",
+      "image": "d2-story-3.png"
+    }
+  ],
+  "question": {
+    "prompt": "What makes a pet feel alive?",
+    "options": [
+      "It notices when you come close",
+      "It has moods",
+      "It sleeps when it gets dark",
+      "It makes funny sounds"
+    ],
+    "response": "Exactly! Your robot can do all of these with its two sensors."
+  },
+  "mission": "Design a robot pet with its own personality, using its light and distance sensors."
+}

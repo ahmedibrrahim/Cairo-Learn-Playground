@@ -1,0 +1,44 @@
+{
+  "cards": [
+    {
+      "id": "who",
+      "type": "choice",
+      "prompt": "Who is your show for?",
+      "options": [
+        "Baby Yassin's Sebou' guests",
+        "Teta Samira's Eid visitors",
+        "Omar and his friends on match night"
+      ],
+      "allowText": true
+    },
+    {
+      "id": "need",
+      "type": "choice",
+      "prompt": "What do they need from your show?",
+      "options": [
+        "Something to make them laugh",
+        "A way to celebrate together",
+        "A warm welcome for the guests"
+      ],
+      "allowText": true
+    },
+    {
+      "id": "idea",
+      "type": "text",
+      "prompt": "My show idea, and why (you can add a photo of your sketch)",
+      "maxChars": 80,
+      "allowPhoto": true
+    },
+    {
+      "id": "guess",
+      "type": "choice",
+      "prompt": "My guess: how will I know the show worked?",
+      "options": [
+        "People clap or cheer",
+        "Someone asks to see it again",
+        "The kids copy the robot's dance"
+      ],
+      "allowText": true
+    }
+  ]
+}

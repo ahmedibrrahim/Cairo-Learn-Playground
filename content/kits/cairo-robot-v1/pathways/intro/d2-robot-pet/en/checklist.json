@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "id": "two-sensors",
+      "text": "My pet uses both the light sensor and the ultrasonic sensor."
+    },
+    {
+      "id": "variables",
+      "text": "I stored each sensor reading in a variable: light and distance."
+    },
+    {
+      "id": "rules",
+      "text": "My pet has at least three behaviours, each one chosen by an if, else if or else."
+    },
+    {
+      "id": "reactions",
+      "text": "My pet reacts with movement, and with at least one of: lights, servo or buzzer."
+    },
+    {
+      "id": "written-rules",
+      "text": "I wrote my rules as \"When ..., my pet ...\" sentences."
+    },
+    {
+      "id": "real-room",
+      "text": "My pet works in the room where it lives, after I re-checked my numbers there."
+    }
+  ],
+  "photo": {
+    "prompt": "Add a photo of your pet with its person (optional)",
+    "optional": true
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "questions": [
+    {
+      "id": "feel",
+      "type": "emoji",
+      "prompt": "How did this mission feel?",
+      "options": [
+        "😄",
+        "🙂",
+        "😕"
+      ]
+    },
+    {
+      "id": "helped",
+      "type": "choice",
+      "prompt": "Did your show make your audience happy?",
+      "options": [
+        "Yes!",
+        "A little",
+        "Not yet"
+      ]
+    },
+    {
+      "id": "tricky",
+      "type": "choice",
+      "prompt": "What would you change in your next show?",
+      "options": [
+        "Add more moves",
+        "Make it longer",
+        "A better costume",
+        "Nothing, it was perfect"
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "prompt": "Your audience's favourite part (optional)",
+      "maxChars": 80,
+      "optional": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "id": "time",
+      "text": "My show lasts 30 to 60 seconds and runs from start to end without help."
+    },
+    {
+      "id": "moves",
+      "text": "My robot makes at least two different moves, like march and spin."
+    },
+    {
+      "id": "lights",
+      "text": "My LEDs show at least one light pattern that fits the show."
+    },
+    {
+      "id": "servo-sound",
+      "text": "My servo moves a prop at least once, and the buzzer plays at least one sound."
+    },
+    {
+      "id": "blocks",
+      "text": "I used at least one repeat block and two My Blocks."
+    },
+    {
+      "id": "costume",
+      "text": "My robot is dressed to fit my show and my audience."
+    }
+  ],
+  "photo": {
+    "prompt": "Add a photo of your robot in its costume (optional)",
+    "optional": true
+  }
+}

@@ -64,7 +64,8 @@ learned while helping Mostafa.
 These files sit next to the existing ones in each mission folder, with one copy per
 language in `en/` and `ar/` (same ids, different text). All are optional except where a
 category needs them (Explore → `story.json` and `reflect.json`; Design → also
-`think.json`; Invent → full `think.json`).
+`think.json` and `checklist.json`, plus hints in the steps; Invent → full `think.json`
+and `checklist.json`).
 
 **`project.json` additions:** `character` (the friend's id), `hasStory`, `hasReflect`, and
 `hasThink` (Design/Invent). The old per-mission `rewards` block is removed: XP values are
@@ -141,6 +142,41 @@ cards are answered or skipped.
   ]
 }
 ```
+
+### 5.5 `checklist.json` (Design and Invent, after the last step and the Upgrade, before the reflection)
+
+```json
+{
+  "items": [
+    { "id": "time", "text": "My show lasts 30 to 60 seconds and runs from start to end without help." },
+    { "id": "moves", "text": "My robot makes at least two different moves, like march and spin." }
+  ],
+  "photo": { "prompt": "Add a photo of your robot in its costume (optional)", "optional": true }
+}
+```
+
+The learner ticks each requirement themselves (there is no automatic check yet) and can
+add one photo. Ticking every item earns the "Design checklist complete" XP once. The
+ticks and the photo go to the Maker Journal. Same ids, same number of items and the same
+order in every language. `project.json` switches it on with `hasChecklist: true`.
+
+### 5.6 Hints in Design steps
+
+Design steps are semi-guided: they don't give every block, but each step can have
+**hints**. In a step file, every `## Hint` heading (Arabic `## تلميح`) starts one hint;
+its text runs to the next `##` heading. Hints come after the "Test it" paragraph and
+**before** `## Not working?`.
+
+Show hints closed, as "Need a hint? (1 of 3)". Opening one reveals only that hint and
+offers the next. Opening hints never costs XP: asking for help is part of building.
+Explore steps don't use hints (they give every block already).
+
+### 5.7 Page order for Design missions
+
+story → Think cards → intro → step-1 ... step-N → upgrade → checklist → reflect → quiz.
+The Think cards come straight after the story, so learners think before they see the
+build. On every Design step, show a small **"My plan"** box with the learner's Think card
+answers (who, need, idea, guess), so they can design for their person while they build.
 
 ## 6. Rewards (hybrid model)
 

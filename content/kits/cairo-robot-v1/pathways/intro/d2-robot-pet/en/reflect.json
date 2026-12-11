@@ -1,0 +1,42 @@
+{
+  "questions": [
+    {
+      "id": "feel",
+      "type": "emoji",
+      "prompt": "How did this mission feel?",
+      "options": [
+        "😄",
+        "🙂",
+        "😕"
+      ]
+    },
+    {
+      "id": "helped",
+      "type": "choice",
+      "prompt": "Did your pet make its person smile?",
+      "options": [
+        "Yes!",
+        "A little",
+        "Not yet"
+      ]
+    },
+    {
+      "id": "tricky",
+      "type": "choice",
+      "prompt": "What would you change in your pet next time?",
+      "options": [
+        "A new behaviour",
+        "A better body",
+        "Smarter rules",
+        "Nothing, it's perfect"
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "prompt": "Your pet's name (optional)",
+      "maxChars": 80,
+      "optional": true
+    }
+  ]
+}

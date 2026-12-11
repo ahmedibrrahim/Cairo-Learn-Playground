@@ -1,0 +1,44 @@
+{
+  "cards": [
+    {
+      "id": "who",
+      "type": "choice",
+      "prompt": "Who is your robot pet for?",
+      "options": [
+        "Malak, who can't have a real pet",
+        "Teta Samira, who feels lonely in the afternoons",
+        "Amm Fathy, who wants a guard for the garage at night"
+      ],
+      "allowText": true
+    },
+    {
+      "id": "need",
+      "type": "choice",
+      "prompt": "What do they need from the pet?",
+      "options": [
+        "A playful friend",
+        "Company and a smile",
+        "Someone to keep watch"
+      ],
+      "allowText": true
+    },
+    {
+      "id": "idea",
+      "type": "text",
+      "prompt": "My pet's personality, and why (you can add a photo of your sketch)",
+      "maxChars": 80,
+      "allowPhoto": true
+    },
+    {
+      "id": "guess",
+      "type": "choice",
+      "prompt": "My guess: how will I know the pet works?",
+      "options": [
+        "It reacts the same way every time I test it",
+        "My person smiles or talks to it",
+        "It surprises me in a good way"
+      ],
+      "allowText": true
+    }
+  ]
+}
