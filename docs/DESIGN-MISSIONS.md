@@ -1,7 +1,7 @@
-# Design missions D1–D2 — brief for building
+# Design missions D1–D2
 
-This brief explains the two Design missions of the "Intro to Cairo Robot Kit" theme and the
-new parts the platform needs for them. The lesson files are in
+This page explains the two Design missions of the "Intro to Cairo Robot Kit" theme and the
+parts of the platform made for them, which are all built. The lesson files are in
 `content/kits/cairo-robot-v1/pathways/intro/d1-robot-performer/` and `.../d2-robot-pet/`.
 They follow `content/CONTENT_FORMAT.md` and `docs/LEARNING-DESIGN.md` (sections 5.3, 5.5,
 5.6 and 5.7 are the ones that matter here).
@@ -31,35 +31,41 @@ Each mission folder has, in `en/` and `ar/`: `story.json`, `think.json`, `intro.
 `reflect.json`, `quiz.json`. Plus `project.json`, `images/README.md`, and for D1
 `starters/d1-show-starter.cairo`.
 
-## What the platform needs to build
+## What the platform has for them
 
-1. **Think cards page** (`.../d1-robot-performer/think`): after the story, before the intro.
-   One card per screen, as in LEARNING-DESIGN.md 5.3: tap an option, or write one short line
-   if `allowText` is true; the `idea` card is one line (max 80 characters) plus an optional
-   photo. Every card can be skipped ("Skip for now"). Each answered card earns its XP once.
-   Answering all four without skipping counts towards the **Deep Thinker** badge
-   (`src/lib/rewards/badges.ts` already has a placeholder).
-2. **"My plan" box** on every Design step: shows the learner's four Think answers.
-3. **Hints**: render each `## Hint` / `## تلميح` section as a closed card,
-   "Need a hint? (1 of 3)", opening one at a time (LEARNING-DESIGN.md 5.6). They sit before
-   the "Not working?" panel.
-4. **Checklist page** (`.../checklist`), after the Upgrade and before the reflection:
-   tick boxes for each item, one optional photo, and the "Design checklist complete" XP when
-   all are ticked (LEARNING-DESIGN.md 5.5). New `project.json` switch: `hasChecklist`.
-5. **Page order and validation**: update `src/lib/content/lessonFlow.ts` and `validate.ts`
-   for `think` and `checklist` (the same rules as `story.json`: the switch and the file must
-   match, the same ids and option counts in every language). Update
-   `content/CONTENT_FORMAT.md` and `src/lib/content/types.ts` to match.
-6. **Unlocking**: D1 opens after E6, D2 after D1, and the Designer badge comes after D2.
-   I1 (Invent) stays "Coming soon", so the theme can't be finished yet.
-7. **Photos** from the Think `idea` card and the checklist are saved in the browser for now,
-   like the rest of the progress, shown in My Invention Lab, and kept small
-   (resize before saving).
+A learner goes through: story → Think cards → intro → 5 steps → Upgrade → checklist →
+reflection → quiz. Nothing is ever locked inside a mission.
+
+1. **Think cards page** (`.../d1-robot-performer/think`,
+   `src/components/think/ThinkCards.tsx`): one card per screen, then "My plan" with every
+   answer. Every card can be skipped. Each answered card earns its XP once; a photo alone
+   counts on the `idea` card. Answering all four cards of one mission earns the
+   **Deep Thinker** badge, announced on "My plan".
+2. **"My plan" box** on every step (`src/components/lesson/MyPlanBox.tsx`): the learner's four
+   answers. It is not on the Upgrade page. "Change my plan" leads straight back to the same
+   step, because the playground closes if the learner goes too far away from it.
+3. **Hints** (`src/components/lesson/HintCards.tsx`): each `## Hint` / `## تلميح` section is a
+   closed card, "Need a hint? (1 of 3)". Opening one offers the next. Opened hints are not
+   saved and never cost XP.
+4. **Checklist page** (`.../checklist`, `src/components/checklist/DesignChecklist.tsx`): one
+   tick box per item and one optional photo. Ticking every item earns 40 XP, and un-ticking
+   one takes it back. The reflection is always open.
+5. **Page order and validation** (`src/lib/content/lessonFlow.ts` and `validate.ts`): the
+   build stops with a clear message if a switch and its file don't match, or if English and
+   Arabic differ in ids, options, hints or checklist items.
+6. **Unlocking**: D1 opens after E6, D2 after D1, and the **Designer** badge comes after D2's
+   quiz. I1 (Invent) is still "Coming soon", so the theme can't be finished yet.
+7. **Quiz**: 3 questions, and 2 right answers are enough to pass.
+8. **Photos** (`src/lib/progress/photos.ts`): made smaller (1000 pixels on the longest side)
+   and kept in the learner's browser, never uploaded. So a photo added on a phone doesn't
+   appear on a laptop until accounts exist.
+9. **My Invention Lab** shows the plan, the ticked items and both photos in each mission's card.
 
 ## Known dependency (same as E5 and E6)
 
 D1 (step 3 hint) and D2 (behaviours) use `Buzzer: Play tone ... Hz for ... milliseconds`,
-which still has to be added to the Cairo Coding Playground in its own repo.
+which still has to be added to the Cairo Coding Playground in its own repo. Until then, a
+learner can't honestly tick D1's checklist item "the buzzer plays at least one sound".
 
 ## Words used in the lessons
 

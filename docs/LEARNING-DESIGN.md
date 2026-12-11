@@ -40,7 +40,9 @@ learned while helping Mostafa.
 - **Short text only.** A text answer is one line: max 80 characters in Explore and Design,
   max 150 in Invent. Show a friendly counter, never an error.
 - **Photos instead of words.** Design and Invent cards may ask for a photo of a paper
-  sketch or the build (optional in Design, encouraged in Invent).
+  sketch or the build (optional in Design, encouraged in Invent). A photo alone counts as an
+  answer. Photos are made smaller, lose hidden details such as the place they were taken,
+  and stay in the learner's browser: nothing is uploaded.
 - **No wrong answers in thinking cards.** Story questions, guesses and Think cards are
   never marked wrong. Quizzes are the only place with right and wrong answers.
 - **One question per screen**, large buttons, a progress dot row, and a "Skip for now"
@@ -90,7 +92,8 @@ global (section 6), so every mission rewards the same actions the same way.
 ```
 
 Render as swipeable cards (one per screen, Next/Back, dots), then the tap question, then
-the mission line with a "Let's build!" button that leads to the mission intro.
+the mission line with a "Let's build!" button that leads to the mission intro. In Design
+missions the button says "Let's plan!" and leads to the Think cards.
 Characters are reusable: their avatars live in `content/characters/` once there are several.
 
 ### 5.2 `guess` in a step's front matter (Explore)
@@ -128,8 +131,13 @@ Both answers go to the Maker Journal. There is no stored right answer: the robot
 
 Card `type`: `choice` (tap one, optional extra line if `allowText`), `text` (one short
 line, `maxChars`), `photo` (camera/upload), `ask` (Invent `helps` card: the learner records
-what the real person said, as a tap rating + one line). The build steps unlock when the
-cards are answered or skipped.
+what the real person said, as a tap rating + one line). `choice` and `text` work today;
+`photo` and `ask` come with the Invent mission.
+
+The cards **guide, they never lock**: every card can be skipped, and the build steps are
+always open, like every other lesson page. An answer is a tap, a short line, a photo (if
+`allowPhoto`), or any of them together. After the last card, "My plan" shows all the
+answers, and the learner can change any of them at any time.
 
 ### 5.4 `reflect.json` (all categories, shown after the last step, before the quiz)
 
@@ -156,7 +164,8 @@ cards are answered or skipped.
 ```
 
 The learner ticks each requirement themselves (there is no automatic check yet) and can
-add one photo. Ticking every item earns the "Design checklist complete" XP once. The
+add one photo. Ticking every item earns the "Design checklist complete" XP once;
+un-ticking one takes it back. The checklist never blocks the reflection. The
 ticks and the photo go to the Maker Journal. Same ids, same number of items and the same
 order in every language. `project.json` switches it on with `hasChecklist: true`.
 
@@ -177,6 +186,8 @@ story → Think cards → intro → step-1 ... step-N → upgrade → checklist 
 The Think cards come straight after the story, so learners think before they see the
 build. On every Design step, show a small **"My plan"** box with the learner's Think card
 answers (who, need, idea, guess), so they can design for their person while they build.
+Its "Change my plan" link opens the Think cards and leads straight back to the same step,
+so the learner keeps the blocks they were working on.
 
 ## 6. Rewards (hybrid model)
 
