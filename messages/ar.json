@@ -128,6 +128,8 @@
     "testIt": "جرّب",
     "tip": "نصيحة:",
     "notWorking": "لا يعمل؟",
+    "needHint": "{total, plural, one {أحتاج إلى تلميح} other {أحتاج إلى تلميح ({number} من {total})}}",
+    "hintNumber": "{total, plural, one {تلميح} other {التلميح {number} من {total}}}",
     "imagePlaceholder": "الصورة قريبًا"
   },
   "Step": {

@@ -3,7 +3,9 @@ import path from "node:path";
 import { routing } from "@/i18n/routing";
 import { parseFrontMatter } from "./frontMatter";
 import { SETUP_PAGE } from "./lessonFlow";
+import { HINT_HEADINGS, NOT_WORKING_HEADINGS, TEST_IT_MARKERS } from "./markers";
 import { kitDir, listFolders, pathwayDir, readJson, relative } from "./paths";
+import { isHeading, splitStep } from "./splitStep";
 import type {
   Checklist,
   KitConfig,
@@ -194,14 +196,15 @@ export function validateProject(dir: string, project: ProjectConfig, kit: KitCon
 
   // Stop here if there are problems already: the checks below need every file.
   if (problems.length === 0) {
-    // 3. Every Markdown file has a title, starter programs exist, and a
-    //    "guess:" block has a prompt and 2 to 4 options.
-    const guessShapes: Record<string, string> = {}; // "en/step-3.md" -> "3 options"
+    // 3. Every Markdown file has a title, starter programs exist, a "guess:"
+    //    block has a prompt and 2 to 4 options, and hints are in their place.
+    const pageShapes: Record<string, string> = {}; // "en/step-3.md" -> "no guess and 3 hints"
     for (const locale of routing.locales) {
       for (const file of required.filter((f) => f.endsWith(".md"))) {
         const filePath = path.join(dir, locale, file);
-        const { data, blocks } = parseFrontMatter(fs.readFileSync(filePath, "utf8"), relative(filePath));
+        const { data, blocks, body } = parseFrontMatter(fs.readFileSync(filePath, "utf8"), relative(filePath));
         if (!data.title) problems.push(`${locale}/${file} has no title`);
+        checkHints(`${locale}/${file}`, body, project, problems);
         if (data.starter && !fs.existsSync(path.join(dir, "starters", data.starter))) {
           problems.push(`${locale}/${file} uses starter "${data.starter}", but starters/${data.starter} is missing`);
         }
@@ -218,15 +221,16 @@ export function validateProject(dir: string, project: ProjectConfig, kit: KitCon
             problems.push(`${locale}/${file}: "guess:" needs 2 to 4 "options:" (it has ${options.length})`);
           }
         }
-        guessShapes[`${locale}/${file}`] = guess
+        const guessShape = guess
           ? `a guess with ${Array.isArray(guess.options) ? guess.options.length : 0} options`
           : "no guess";
+        pageShapes[`${locale}/${file}`] = `${guessShape} and ${splitStep(body).hints.length} hints`;
       }
     }
     for (const locale of others) {
       for (const file of required.filter((f) => f.endsWith(".md"))) {
-        const a = guessShapes[`${first}/${file}`];
-        const b = guessShapes[`${locale}/${file}`];
+        const a = pageShapes[`${first}/${file}`];
+        const b = pageShapes[`${locale}/${file}`];
         if (a !== b) problems.push(`${file}: ${first}/ has ${a}, but ${locale}/ has ${b}`);
       }
     }
@@ -281,6 +285,36 @@ function checkStory(dir: string, project: ProjectConfig, problems: string[]): vo
     return { locale, shape: `friend "${story.character?.id}", ${story.cards?.length ?? 0} cards, ${options.length} answers` };
   });
   compareShapes("story.json", shapes, problems);
+}
+
+// Hints (section 5.6): "## Hint" headings in the steps of Design and Invent
+// missions, after the "Test it" paragraph and before "## Not working?".
+function checkHints(where: string, body: string, project: ProjectConfig, problems: string[]): void {
+  const lines = body.replace(/\r\n/g, "\n").split("\n");
+
+  // "## Hints", "### Hint" and so on would show as normal text with the hint
+  // already open, so ask for the exact heading.
+  for (const line of lines) {
+    if (/^#+\s*(hints?|تلميح)/i.test(line) && !isHeading(line, HINT_HEADINGS)) {
+      problems.push(`${where}: the heading "${line.trim()}" must be exactly ${HINT_HEADINGS.map((h) => `"## ${h}"`).join(" or ")}`);
+    }
+  }
+
+  const hintLines = lines.flatMap((line, i) => (isHeading(line, HINT_HEADINGS) ? [i] : []));
+  if (hintLines.length === 0) return;
+
+  if (project.category === "explore") {
+    problems.push(`${where} has hints, but Explore steps give every block, so they don't use hints`);
+  }
+  if (where.endsWith("/intro.md")) problems.push(`${where} has hints, but only steps can have them`);
+
+  const testIt = lines.findIndex((line) => TEST_IT_MARKERS.some((marker) => line.startsWith(marker)));
+  const notWorking = lines.findIndex((line) => isHeading(line, NOT_WORKING_HEADINGS));
+  if (testIt > hintLines[0]) problems.push(`${where}: hints must come after the "Test it" paragraph`);
+  if (notWorking !== -1 && notWorking < hintLines[hintLines.length - 1]) {
+    problems.push(`${where}: hints must come before "## Not working?"`);
+  }
+  if (splitStep(body).hints.some((hint) => hint === "")) problems.push(`${where} has an empty hint`);
 }
 
 // The Think cards every Design mission has: the learner's plan. Invent

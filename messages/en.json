@@ -128,6 +128,8 @@
     "testIt": "Test it",
     "tip": "Tip:",
     "notWorking": "Not working?",
+    "needHint": "{total, plural, one {Need a hint?} other {Need a hint? ({number} of {total})}}",
+    "hintNumber": "{total, plural, one {Hint} other {Hint {number} of {total}}}",
     "imagePlaceholder": "Picture coming soon"
   },
   "Step": {

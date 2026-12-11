@@ -14,8 +14,11 @@ export function generateStaticParams() {
 }
 
 
-/** Share of correct answers needed to pass a quiz (3 of 4 = 75%). */
-const PASS_RATIO = 0.75;
+/**
+ * Share of correct answers needed to pass a quiz: two thirds, rounded up.
+ * So one wrong answer is fine: 2 of 3 (Design) or 3 of 4 (Explore).
+ */
+const PASS_RATIO = 2 / 3;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Quiz");
