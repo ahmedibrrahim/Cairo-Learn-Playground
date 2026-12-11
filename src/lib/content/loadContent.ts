@@ -15,6 +15,7 @@ import {
 } from "./paths";
 import type {
   CategoryId,
+  Checklist,
   KitConfig,
   LessonPage,
   PathwayConfig,
@@ -23,6 +24,7 @@ import type {
   Reflection,
   SetupConfig,
   Story,
+  Think,
 } from "./types";
 import { validateKit, validateProject, validateSetup, validateUniqueProjectIds } from "./validate";
 
@@ -193,6 +195,18 @@ export function toGuess(block: FrontMatterBlock | undefined): LessonPage["guess"
 export const getStory = cache((ref: ProjectRef, locale: Locale): Story | null => {
   const filePath = path.join(projectDir(ref.kitId, ref.pathwayId, ref.projectId), locale, "story.json");
   return fs.existsSync(filePath) ? readJson<Story>(filePath) : null;
+});
+
+/** Reads think.json (the Think cards after the story), or null if the mission has none. */
+export const getThink = cache((ref: ProjectRef, locale: Locale): Think | null => {
+  const filePath = path.join(projectDir(ref.kitId, ref.pathwayId, ref.projectId), locale, "think.json");
+  return fs.existsSync(filePath) ? readJson<Think>(filePath) : null;
+});
+
+/** Reads checklist.json (what the mission asks for), or null if the mission has none. */
+export const getChecklist = cache((ref: ProjectRef, locale: Locale): Checklist | null => {
+  const filePath = path.join(projectDir(ref.kitId, ref.pathwayId, ref.projectId), locale, "checklist.json");
+  return fs.existsSync(filePath) ? readJson<Checklist>(filePath) : null;
 });
 
 /** Reads reflect.json (the questions before the quiz), or null if the mission has none. */

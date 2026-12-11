@@ -38,9 +38,11 @@ content/
             project.json                <- project settings: category, time, concepts, friend, steps
             en/                         <- English files
               story.json                <- the friend and their need, before the intro (optional)
+              think.json                <- the Think cards, after the story (Design and Invent)
               intro.md                  <- project start page
               step-1.md ... step-5.md   <- one file per step (a step may have a "guess")
               upgrade.md                <- optional extra challenge after the last step
+              checklist.json            <- what the robot should do, ticked by the learner (Design and Invent)
               reflect.json              <- short reflection questions before the quiz (optional)
               quiz.json                 <- the quiz
             ar/                         <- Arabic files, same names as en/
@@ -176,7 +178,8 @@ The build fails if a part is missing in a language.
 | `steps` | Step file names in order, without `.md` |
 | `hasStory` | `true` if `story.json` exists (in every language). Explore missions need one |
 | `hasReflect` | `true` if `reflect.json` exists (in every language). Every category needs one |
-| `hasThink` | `true` if `think.json` exists (Design and Invent; not shown yet) |
+| `hasThink` | `true` if `think.json` exists (in every language). Design and Invent missions need one |
+| `hasChecklist` | `true` if `checklist.json` exists (in every language). Design and Invent missions need one |
 | `hasUpgrade` | `true` if `upgrade.md` exists |
 | `badgesOnComplete` | Badge ids awarded when the project is finished, e.g. `first-light` |
 | `unlocks` | The project id that opens when this one is finished. Keep it matching the order in `pathway.json`: the site unlocks missions in that order (see "Order and unlocking") |
@@ -274,6 +277,55 @@ The friend and their need, shown before the mission intro (LEARNING-DESIGN.md 5.
 
 Every language must have the same friend id, the same number of cards and the same
 number of options, in the same order (the learner's answer is saved by its position).
+
+## think.json
+
+The Think cards of a Design or Invent mission, so learners think before they build
+(LEARNING-DESIGN.md sections 4 and 5.3). Explore missions don't have one.
+
+```json
+{
+  "cards": [
+    { "id": "who", "type": "choice", "prompt": "Who is your show for?",
+      "options": ["Baby Yassin's Sebou' guests", "Teta Samira's Eid visitors"], "allowText": true },
+    { "id": "idea", "type": "text", "prompt": "My show idea, and why", "maxChars": 80, "allowPhoto": true }
+  ]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Which card it is. Design missions need `who`, `need`, `idea` and `guess`. Invent missions can also use `test-plan`, `fit` and `helps` |
+| `type` | `choice` (tap one) or `text` (one short line). The `photo` and `ask` types in LEARNING-DESIGN.md come later, with the Invent mission |
+| `prompt` | The question |
+| `options` | 2 to 4 choices, for `choice` |
+| `allowText` | `true` if a `choice` card also lets the learner write one short line |
+| `maxChars` | The longest line: up to 80 in Design (also used when it is left out), up to 150 in Invent |
+| `allowPhoto` | `true` if the learner may add a photo, such as a paper sketch |
+
+Every language must have the same cards, types and number of options, in the same order
+(a tapped answer is saved by its position). No answer is wrong, and any card can be skipped.
+
+## checklist.json
+
+What the finished robot should do, in a Design or Invent mission (LEARNING-DESIGN.md 5.5).
+Learners tick each item themselves.
+
+```json
+{
+  "items": [
+    { "id": "time", "text": "My show lasts 30 to 60 seconds and runs from start to end without help." }
+  ],
+  "photo": { "prompt": "Add a photo of your robot in its costume (optional)", "optional": true }
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `items` | One line per requirement, each with an `id` (unique in the file) and a `text`, written as the learner would say it ("My robot ...") |
+| `photo` | Optional. The `prompt` that invites the learner to add one photo. `optional` is always `true`: a photo is never required |
+
+Every language must have the same item ids, in the same order.
 
 ## reflect.json
 

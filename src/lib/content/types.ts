@@ -75,8 +75,10 @@ export type ProjectConfig = {
   hasStory?: boolean;
   /** true if en/reflect.json and ar/reflect.json exist (shown before the quiz). */
   hasReflect?: boolean;
-  /** true if en/think.json and ar/think.json exist (Design and Invent, later). */
+  /** true if en/think.json and ar/think.json exist (Design and Invent missions). */
   hasThink?: boolean;
+  /** true if en/checklist.json and ar/checklist.json exist (Design and Invent missions). */
+  hasChecklist?: boolean;
   hasUpgrade: boolean;
   /** Badge ids earned when the mission is finished, e.g. ["first-light"]. */
   badgesOnComplete: string[];
@@ -135,6 +137,41 @@ export type StoryQuestion = {
   options: string[];
   /** What the friend says after any answer. */
   response: string;
+};
+
+/**
+ * think.json: the Think cards of a Design or Invent mission, so learners think
+ * before they build (docs/LEARNING-DESIGN.md section 5.3).
+ */
+export type Think = { cards: ThinkCard[] };
+
+export type ThinkCard = {
+  /** Which card it is, e.g. "who" (LEARNING-DESIGN.md section 4 lists them all). */
+  id: string;
+  /**
+   * choice: tap one; text: one short line. (Invent missions will add "photo"
+   * and "ask" cards later.)
+   */
+  type: "choice" | "text";
+  prompt: string;
+  /** The choices, for choice cards. */
+  options?: string[];
+  /** true if a choice card also lets the learner write one short line. */
+  allowText?: boolean;
+  /** The longest line allowed (80 in Design, 150 in Invent). */
+  maxChars?: number;
+  /** true if the learner may add a photo, e.g. of a paper sketch. */
+  allowPhoto?: boolean;
+};
+
+/**
+ * checklist.json: what a Design or Invent mission asks for. Learners tick
+ * each item themselves, before the reflection (section 5.5).
+ */
+export type Checklist = {
+  items: { id: string; text: string }[];
+  /** An invitation to add one photo of the finished robot. */
+  photo?: { prompt: string; optional?: boolean };
 };
 
 /** reflect.json: a few short questions after the last step, before the quiz. */
