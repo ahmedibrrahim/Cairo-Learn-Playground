@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpen, Plug } from "lucide-react";
+import { ArrowLeft, BookOpen, Brain, Plug } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -49,6 +49,8 @@ export default async function ProjectIntroPage({
   const flow = getFlow(kitId, pathwayId, project);
   const story = project.hasStory ? getStory(ref, locale) : null;
   const tStory = await getTranslations("Story");
+  const thinkPage = flow.find((page) => page.kind === "think");
+  const tThink = await getTranslations("Think");
 
   return (
     <main className="flex-1">
@@ -67,6 +69,13 @@ export default async function ProjectIntroPage({
             <Link href={flow[0].href} className={buttonClasses({ variant: "ghost" })}>
               <BookOpen className="size-5" />
               {tStory("storyLink", { name: story.character.name })}
+            </Link>
+          )}
+          {/* Back to the Think cards (Design missions), to read or change them. */}
+          {thinkPage && (
+            <Link href={thinkPage.href} className={buttonClasses({ variant: "ghost" })}>
+              <Brain className="size-5" />
+              {tThink("title")}
             </Link>
           )}
         </div>

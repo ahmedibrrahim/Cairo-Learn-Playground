@@ -21,8 +21,10 @@ type Props = {
   imageBase: string;
   /** Picture files that exist (others show a placeholder). */
   availableImages: string[];
-  /** The mission intro, where "Let's build!" goes. */
-  introHref: string;
+  /** The page after the story: the Think cards (Design) or the mission intro. */
+  nextHref: string;
+  /** true if the Think cards come next: then the button says "Let's plan!". */
+  planNext: boolean;
   /** The theme's missions trail, for the back button. */
   missionsHref: string;
 };
@@ -37,7 +39,7 @@ type Props = {
 // It runs in the browser ("use client") because it saves the answer in this
 // browser. A learner who comes back later starts on the last screen, with
 // their answer, and can see the story again.
-export function StoryCards({ projectId, story, imageBase, availableImages, introHref, missionsHref }: Props) {
+export function StoryCards({ projectId, story, imageBase, availableImages, nextHref, planNext, missionsHref }: Props) {
   const t = useTranslations("Story");
   const tProject = useTranslations("Project");
   const { progress, answerStory } = useProjectProgress(projectId);
@@ -143,8 +145,8 @@ export function StoryCards({ projectId, story, imageBase, availableImages, intro
               </p>
             )}
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link href={introHref} className={buttonClasses({ size: "lg" })}>
-                {t("letsBuild")}
+              <Link href={nextHref} className={buttonClasses({ size: "lg" })}>
+                {planNext ? t("letsPlan") : t("letsBuild")}
                 <ArrowRight className="size-5 rtl:-scale-x-100" />
               </Link>
               <button type="button" onClick={() => goTo(0)} className={buttonClasses({ variant: "ghost" })}>

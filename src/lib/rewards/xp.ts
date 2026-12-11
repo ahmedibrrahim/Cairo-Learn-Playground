@@ -8,7 +8,7 @@ import { XP } from "./rules";
 // - when accounts arrive, the same rules can run on the server.
 
 /** The kinds of things that earn XP, e.g. for the journal's "Where your XP came from" chart. */
-export const XP_SOURCES = ["story", "steps", "guesses", "fixes", "reflection", "quiz", "upgrade"] as const;
+export const XP_SOURCES = ["story", "think", "steps", "guesses", "fixes", "reflection", "quiz", "upgrade"] as const;
 export type XpSource = (typeof XP_SOURCES)[number];
 
 /** XP earned in one mission, by kind. */
@@ -16,6 +16,7 @@ export function missionXpBySource(progress: ProjectProgress): Record<XpSource, n
   const checkedGuesses = Object.values(progress.guesses).filter((g) => g.check).length;
   return {
     story: progress.story ? XP.storyAnswer : 0,
+    think: Object.keys(progress.think).length * XP.thinkCard,
     steps: progress.steps.length * XP.stepDone,
     guesses: checkedGuesses * XP.guessChecked,
     fixes: progress.fixed.length * XP.fixed,

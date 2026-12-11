@@ -1,0 +1,72 @@
+"use client";
+
+import { PencilLine } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { buttonClasses } from "@/components/ui/buttonClasses";
+import type { ThinkCard } from "@/lib/content/types";
+import type { ThinkAnswer } from "@/lib/progress/localProgress";
+
+type Props = {
+  cards: ThinkCard[];
+  /** The learner's answers, by card id. */
+  answers: Record<string, ThinkAnswer>;
+  /** Opens one card (by its position) to answer or change it. */
+  onEdit: (index: number) => void;
+};
+
+// The learner's plan: every Think card with its answer, and a button to
+// change it. A skipped card says "Not answered yet", so it is easy to come
+// back to.
+export function ThinkAnswers({ cards, answers, onEdit }: Props) {
+  const t = useTranslations("Think");
+  return (
+    <ul className="divide-y divide-line">
+      {cards.map((card, index) => {
+        const answer = answers[card.id];
+        const buttonText = answer ? t("change") : t("answer");
+        return (
+          <li key={card.id} className="flex items-start justify-between gap-3 py-3">
+            <div className="min-w-0 flex-1">
+              <p className="text-base text-muted">{card.prompt}</p>
+              <p className="mt-1">
+                {answer ? (
+                  <ThinkAnswerText card={card} answer={answer} />
+                ) : (
+                  <span className="text-lg text-ink-3">{t("notAnswered")}</span>
+                )}
+              </p>
+            </div>
+            {/* The label says which card it is for, because every row has
+                the same short word on its button. */}
+            <button
+              type="button"
+              onClick={() => onEdit(index)}
+              aria-label={`${buttonText}: ${card.prompt}`}
+              className={buttonClasses({ variant: "ghost", className: "shrink-0" })}
+            >
+              <PencilLine className="size-5" />
+              {buttonText}
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+// One answer: the tapped choice, then the learner's own words, if any. Taps
+// are saved as the option's position, so they show in the page's language.
+export function ThinkAnswerText({ card, answer }: { card: ThinkCard; answer: ThinkAnswer }) {
+  const choice = answer.choice === undefined ? undefined : card.options?.[answer.choice];
+  return (
+    <>
+      {choice && <span className="block text-lg font-semibold">{choice}</span>}
+      {/* dir="auto": a typed line follows the language it was typed in. */}
+      {answer.text && (
+        <span dir="auto" className="block text-lg font-semibold wrap-break-word">
+          {answer.text}
+        </span>
+      )}
+    </>
+  );
+}

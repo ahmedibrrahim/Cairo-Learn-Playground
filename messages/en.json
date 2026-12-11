@@ -121,8 +121,33 @@
     "next": "Next",
     "yourMission": "Your mission",
     "yourAnswer": "You said: {answer}",
+    "letsPlan": "Let's plan!",
     "letsBuild": "Let's build!",
     "seeAgain": "See the story again"
+  },
+  "Think": {
+    "title": "Think cards",
+    "intro": "Think first, then build. Tap an answer or write one short line. There are no wrong answers.",
+    "cardOf": "Card {number} of {total}",
+    "ownWords": "In my own words (optional)",
+    "back": "Back",
+    "next": "Next",
+    "skip": "Skip for now",
+    "seePlan": "See my plan",
+    "xpEarned": "+{xp} XP",
+    "planTitle": "My plan",
+    "planText": "Great thinking! Designers always start with a plan.",
+    "emptyTitle": "You can plan any time",
+    "emptyText": "Your plan is still empty. Answer a card now, or come back later.",
+    "notAnswered": "Not answered yet",
+    "change": "Change",
+    "answer": "Answer",
+    "backToPlan": "Back to my plan",
+    "letsBuild": "Let's build!"
+  },
+  "ShortText": {
+    "typeHere": "Type one short line",
+    "charCount": "{count} / {max}"
   },
   "Lesson": {
     "testIt": "Test it",
@@ -205,8 +230,6 @@
     "next": "Next",
     "finish": "Finish",
     "skip": "Skip for now",
-    "typeHere": "Type one short line",
-    "charCount": "{count} / {max}",
     "thanksTitle": "Thanks for looking back!",
     "thanksText": "Thinking about what you made helps you make it even better.",
     "xpEarned": "+{xp} XP",
@@ -308,6 +331,7 @@
     "xpValue": "{xp} XP",
     "xpSources": {
       "story": "Story answers",
+      "think": "Think cards",
       "steps": "Steps done",
       "guesses": "Guesses checked",
       "fixes": "Fixes",
