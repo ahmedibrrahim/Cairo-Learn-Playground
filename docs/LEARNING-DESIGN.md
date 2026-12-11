@@ -25,8 +25,8 @@ A failed test is a step, not a mistake.
 | **Think before building** | One tap question in the story | 4 Think cards: Who · Need · Idea · My guess | 7 Think cards: the full set (section 4) |
 | **Guess** | 1–2 "My guess" cards inside steps, before an upload | "My guess" is one of the Think cards | "My guess" is one of the Think cards |
 | **Build** | Fully guided steps with complete block pictures | Semi-guided phases, partial starters, hints | Brief + checklist only |
-| **Test** | "Test it" in each step | Checklist + "Was your guess right?" | Test result + "Does it help?" asked to the real person |
-| **Reflect** | 2 tap questions + 1 optional short line | "Did it help?" + "What would you change?" | Feedback from the person + one improvement made |
+| **Test** | "Test it" in each step | "Test it" in each step + the checklist | Test result + "Does it help?" asked to the real person |
+| **Reflect** | 2 tap questions + 1 optional short line | "Did it help?", in the mission's own words (this also looks back at the guess) + "What would you change?" | Feedback from the person + one improvement made |
 | **Writing** | None required | Optional, up to 1 short line per card | Up to 3 short answers + photos |
 
 **Explore example:** "Meet Mostafa. He loves biology and wants a butterfly that lights up
@@ -111,6 +111,9 @@ Show the guess card **before** the step's instructions are unlocked or before th
 line (render it at the top of the step). After the learner presses "I did it!", ask
 **"Was your guess right?"** with three taps: "Yes!", "Not quite", "Something else happened".
 Both answers go to the Maker Journal. There is no stored right answer: the robot shows it.
+
+Design missions don't ask this: their guess is a Think card, "how will I know it works?", and
+the reflection looks back at it, e.g. "Did your show make your audience happy?"
 
 ### 5.3 `think.json` (Design and Invent)
 

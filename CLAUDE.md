@@ -47,24 +47,29 @@ src/app/[locale]/        pages for /en and /ar
     learn/                       "Choose your robot" (one card per kit)
     learn/[kit]/                 "Choose a theme": the kit's pathways, as a trail
     learn/[kit]/[pathway]/       one theme's missions, as a trail that unlocks in order
-    learn/[kit]/[pathway]/[project]/...   a mission: story, intro, steps, upgrade, reflect, quiz
+    learn/[kit]/[pathway]/[project]/...   a mission: story, think, intro, steps, upgrade,
+                                 checklist, reflect, quiz (think and checklist: Design, Invent)
     journal/                     the Maker Journal, shown to learners as "My Invention Lab": level,
                                  charts, badges and each mission's answers (opened from the level chip)
-src/components/          React components (kits/, themes/, missions/, trail/, lesson/, story/,
-                         reflect/, journal/, rewards/, ui/)
-src/lib/progress/        learner progress (browser-only for now) and theme/mission unlock rules
+src/components/          React components (kits/, setup/, themes/, missions/, trail/, lesson/, story/,
+                         think/, checklist/, reflect/, journal/, rewards/, ui/)
+src/lib/progress/        learner progress and photos (browser-only for now) and theme/mission
+                         unlock rules
 src/lib/rewards/         XP amounts, levels and badges, worked out from the saved progress
 src/lib/supabase/        Supabase clients (browser + server)
 src/lib/content/         reading MDX lessons from content/
 messages/en.json         English interface text
 messages/ar.json         Arabic interface text
 content/kits/<kit>/pathways/<pathway>/<project>/
-    project.json         category, minutes, concepts, character, hasStory/hasReflect, badges, unlocks
+    project.json         category, minutes, concepts, character, hasStory/hasThink/hasChecklist/
+                         hasReflect, badges, unlocks
     en/intro.md, en/step-1.md ...   English lesson files (front matter + Markdown)
-    en/story.json, en/think.json, en/reflect.json   story, Think cards, reflection
+    en/story.json, en/think.json, en/checklist.json, en/reflect.json
+                         story, Think cards, checklist, reflection
     ar/...                          the same files in Arabic
     images/  starters/   block pictures, story pictures and .cairo starter programs
 docs/LEARNING-DESIGN.md  the learning approach, content files for it, and rewards
+docs/DESIGN-MISSIONS.md  the Design missions D1–D2 and the parts built for them
 supabase/migrations/     every database change, as SQL files
 scripts/                 small Node scripts such as content:sync
 ```
@@ -133,7 +138,8 @@ scripts/                 small Node scripts such as content:sync
   load when you work on lessons, missions, progress or rewards).
 - Every mission follows **Story → Think → Guess → Build → Test → Reflect**, with more
   thinking in each category: Explore = a story with a friend + guess cards + guided steps;
-  Design = 4 Think cards (Who, Need, Idea, My guess) before a semi-guided build;
+  Design = 4 Think cards (Who, Need, Idea, My guess) before a semi-guided build with hints,
+  then a checklist;
   Invent = all 7 Think cards, including testing with a real person.
 - Learners tap more than they type: text is optional and one short line.
 - Rewards: XP and levels for steps, guesses, Think cards, reflections, fixing after a
