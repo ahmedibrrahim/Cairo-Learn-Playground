@@ -65,6 +65,7 @@ Every file in `en/` must have a matching file in `ar/`. The build (and later
 | `/en/learn/cairo-robot-v1/intro/d1-robot-performer/think` | The Think cards (`think.json`) of a Design mission, after the story |
 | `/en/learn/cairo-robot-v1/intro/e1-hello-robot` | A mission's start page (`intro.md`) |
 | `.../e1-hello-robot/step-1`, `/upgrade` | Steps and the Upgrade challenge |
+| `.../d1-robot-performer/checklist` | The checklist (`checklist.json`) of a Design mission, after the Upgrade and before the reflection |
 | `.../e1-hello-robot/reflect` | The reflection (`reflect.json`), after the last step or the Upgrade, before the quiz |
 | `.../e1-hello-robot/quiz` | The quiz |
 
@@ -314,7 +315,7 @@ Every language must have the same cards, types and number of options, in the sam
 ## checklist.json
 
 What the finished robot should do, in a Design or Invent mission (LEARNING-DESIGN.md 5.5).
-Learners tick each item themselves.
+Learners tick each item themselves. Ticking them all earns XP, but the next page is always open.
 
 ```json
 {

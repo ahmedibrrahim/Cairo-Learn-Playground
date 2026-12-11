@@ -41,6 +41,12 @@ export type ProjectProgress = {
   helpOpened: string[];
   /** Steps finished after opening "Not working?" ("I fixed it!"). */
   fixed: string[];
+  /**
+   * The checklist (Design missions): the ids of the ticked items, and
+   * whether every item was ticked. `complete` is saved too, because the XP
+   * rules can't see how many items a checklist has.
+   */
+  checklist?: { ticked: string[]; complete: boolean };
   /** Reflection answers by question id (an option position, or a short text), and when. */
   reflection?: { answers: Record<string, number | string>; at: string };
 };
@@ -224,6 +230,17 @@ export function useProjectProgress(projectId: string) {
     [projectId],
   );
 
+  /** The learner ticked or un-ticked a checklist item. `itemIds` are all the list's items. */
+  const setChecklistItem = useCallback(
+    (itemId: string, isTicked: boolean, itemIds: string[]) =>
+      update(projectId, (p) => {
+        const before = p.checklist?.ticked ?? [];
+        const ticked = itemIds.filter((id) => (id === itemId ? isTicked : before.includes(id)));
+        return { ...p, checklist: { ticked, complete: ticked.length === itemIds.length } };
+      }),
+    [projectId],
+  );
+
   /** The learner finished the reflection. */
   const saveReflection = useCallback(
     (answers: Record<string, number | string>) =>
@@ -256,6 +273,7 @@ export function useProjectProgress(projectId: string) {
     setGuess,
     checkGuess,
     markHelpOpened,
+    setChecklistItem,
     saveReflection,
   };
 }

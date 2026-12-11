@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { currentLocale } from "@/i18n/currentLocale";
+import { DesignChecklist } from "@/components/checklist/DesignChecklist";
+import { StepNav } from "@/components/lesson/StepNav";
+import { getFlow, getNeighbours, linkLabel } from "@/lib/content/lessonFlow";
+import { getChecklist, getLessonPage, getProject, listAllProjectRefs } from "@/lib/content/loadContent";
+
+// Build one checklist page per mission that has a checklist.json.
+export function generateStaticParams() {
+  return listAllProjectRefs()
+    .filter((ref) => getProject(ref.kitId, ref.pathwayId, ref.projectId)?.project.hasChecklist)
+    .map(({ kitId, pathwayId, projectId }) => ({ kit: kitId, pathway: pathwayId, project: projectId }));
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Checklist");
+  return { title: t("title") };
+}
+
+// Checking the finished robot against what the mission asks for, after the
+// Upgrade and before the reflection (docs/LEARNING-DESIGN.md section 5.5).
+// This part runs on the server and reads checklist.json; DesignChecklist
+// runs in the browser to save the ticks.
+export default async function ChecklistPage({
+  params,
+}: PageProps<"/[locale]/learn/[kit]/[pathway]/[project]/checklist">) {
+  const { kit, pathway, project } = await params;
+  const loaded = getProject(kit, pathway, project);
+  const locale = await currentLocale();
+  const checklist = loaded?.project.hasChecklist ? getChecklist(loaded.ref, locale) : null;
+  if (!loaded || !checklist) notFound();
+
+  const t = await getTranslations("Checklist");
+  const tStep = await getTranslations("Step");
+  const intro = getLessonPage(loaded.ref, locale, "intro");
+  const { previous, next } = getNeighbours(getFlow(kit, pathway, loaded.project), "checklist");
+
+  return (
+    <main className="flex-1">
+      <div className="mx-auto max-w-reading px-4 py-10 sm:px-6">
+        {/* The mission's name, then the page title and a muted intro line. */}
+        <p className="font-semibold text-brand-700">{intro.title}</p>
+        <h1 className="mt-1 text-h1-mobile font-bold sm:text-h1">{t("title")}</h1>
+        <p className="mt-2 mb-8 text-lg text-muted">{t("intro")}</p>
+
+        <DesignChecklist projectId={loaded.project.id} items={checklist.items} />
+
+        <StepNav
+          previous={previous && { href: previous.href, label: tStep(linkLabel(previous, "back")) }}
+          next={next && { href: next.href, label: tStep(linkLabel(next, "next")) }}
+        />
+      </div>
+    </main>
+  );
+}

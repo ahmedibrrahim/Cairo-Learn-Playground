@@ -5,7 +5,7 @@ import { currentLocale } from "@/i18n/currentLocale";
 import { Quiz } from "@/components/lesson/Quiz";
 import { StepNav } from "@/components/lesson/StepNav";
 import { getBadgeFacts } from "@/lib/content/badgeFacts";
-import { getFlow, getNeighbours, pathwayHref } from "@/lib/content/lessonFlow";
+import { getFlow, getNeighbours, linkLabel, pathwayHref } from "@/lib/content/lessonFlow";
 import { getLessonPage, getProject, getQuiz, listProjectParams } from "@/lib/content/loadContent";
 
 // Build this page for every written project.
@@ -59,11 +59,7 @@ export default async function QuizPage({
         />
 
         <StepNav
-          previous={
-            previous
-              ? { href: previous.href, label: previous.kind === "reflect" ? tStep("toReflect") : tStep("back") }
-              : null
-          }
+          previous={previous && { href: previous.href, label: tStep(linkLabel(previous, "back")) }}
           next={null}
         />
       </div>

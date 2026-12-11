@@ -105,6 +105,7 @@
     "moduleOnPort": "{name} → Port {port}",
     "start": "Start",
     "continueAt": "Continue at step {number}",
+    "goToChecklist": "Go to the checklist",
     "goToReflect": "Reflect on your mission",
     "goToQuiz": "Go to the quiz",
     "review": "Mission finished! Review the steps"
@@ -184,8 +185,10 @@
     "next": "Next",
     "toIntro": "Mission start",
     "toUpgrade": "Upgrade challenge",
+    "toChecklist": "Design checklist",
     "toReflect": "Reflect on your mission",
     "toQuiz": "Go to the quiz",
+    "skipToChecklist": "To the checklist",
     "skipToReflect": "To Reflect",
     "skipToQuiz": "To the quiz"
   },
@@ -231,6 +234,13 @@
     "failedText": "You need {passMark} right answers to pass. Read the explanations and try again.",
     "tryAgain": "Try again",
     "backToMissions": "Back to my missions"
+  },
+  "Checklist": {
+    "title": "Design checklist",
+    "intro": "Tick everything that's ready. Something missing? You can go back and add it, or carry on.",
+    "progress": "{done} of {total} ready",
+    "allReady": "Your design is ready!",
+    "xpEarned": "+{xp} XP"
   },
   "Reflect": {
     "title": "Reflect",
@@ -345,6 +355,7 @@
       "steps": "Steps done",
       "guesses": "Guesses checked",
       "fixes": "Fixes",
+      "checklist": "Design checklists",
       "reflection": "Reflections",
       "quiz": "Quizzes passed",
       "upgrade": "Bonus challenges"
