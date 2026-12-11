@@ -16,6 +16,7 @@ import { XP } from "@/lib/rewards/rules";
 import { DownloadStarterButton } from "./DownloadStarterButton";
 import { GuessCard } from "./GuessCard";
 import { GuessCheck } from "./GuessCheck";
+import { HintCards } from "./HintCards";
 import { IDidItButton } from "./IDidItButton";
 import { Markdown } from "./Markdown";
 import { StepNav } from "./StepNav";
@@ -33,7 +34,8 @@ type Props = {
 
 // The content of a step (or the Upgrade page), shown beside the playground:
 // progress, title, "My guess" (if the step has one), download button, text,
-// Test it, "I did it!", "Was your guess right?", "Not working?" and Back/Next.
+// Test it, "I did it!", "Was your guess right?", hints (Design steps),
+// "Not working?" and Back/Next.
 export async function LessonStep({ projectRef, project, locale, pageId }: Props) {
   const t = await getTranslations("Step");
   const tLesson = await getTranslations("Lesson");
@@ -111,6 +113,16 @@ export async function LessonStep({ projectRef, project, locale, pageId }: Props)
       <IDidItButton projectId={project.id} pageId={pageId} />
 
       {guess && <GuessCheck projectId={project.id} stepId={pageId} guess={guess} />}
+
+      {/* key: a new step always starts with its hints closed. */}
+      {parts.hints.length > 0 && (
+        <HintCards
+          key={pageId}
+          hints={parts.hints.map((hint, index) => (
+            <Markdown key={index} source={hint} {...markdownProps} />
+          ))}
+        />
+      )}
 
       {parts.troubleshooting && (
         <TroubleshootingPanel

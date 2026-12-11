@@ -231,6 +231,10 @@ Writing conventions the renderer must support:
 - **Test it**: a paragraph starting with `**Test it:**` (English) or `**جرّب:**` (Arabic)
   is the step's check. Render it as a highlighted box near the "I did it!" button.
   A bullet list right after it goes in the box too.
+- **Hint** (Design and Invent steps): every `## Hint` heading (English) or `## تلميح` (Arabic)
+  starts one hint; its text runs to the next `##` heading. Hints come after the "Test it"
+  paragraph and before `## Not working?`. They open one at a time ("Need a hint? (1 of 3)").
+  Both languages need the same number of hints. Explore steps don't use them.
 - **Not working?**: a `## Not working?` heading (English) or `## لا يعمل؟` (Arabic)
   starts the troubleshooting section. Everything after it, to the end of the file,
   goes into a collapsible panel that is closed by default.
@@ -373,6 +377,7 @@ order. There are no right or wrong answers here: the quiz is the only place with
 }
 ```
 
+Learners pass with two thirds of the answers right, rounded up: 2 of 3, or 3 of 4.
 Question and option ids are the same in `en/quiz.json` and `ar/quiz.json`; only the text differs.
 Put the options in the same order in both, and mix where the right answer is, so it
 isn't always the first one.

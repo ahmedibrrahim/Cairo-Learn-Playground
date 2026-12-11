@@ -9,7 +9,7 @@ A pet with three rules has many things that can go wrong. Test like an engineer:
 2. **Test rule 2 only:** cover and uncover the light sensor, with no hand near the front.
 3. **Test the "otherwise" part:** leave the pet alone in normal light. Is it doing what you planned?
 4. **Test them together:** cover the light sensor *and* bring your hand close. Which rule wins? Is that what you wanted?
-5. Every time something goes wrong, fix it, then press "I fixed it!" when it works.
+5. When something goes wrong, open "Not working?" below for ideas, and fix it. When it works, press "I did it!".
 
 **Test it:** All three rules work, and you know which rule wins when two happen at once.
 

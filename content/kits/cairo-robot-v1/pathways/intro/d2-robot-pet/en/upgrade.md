@@ -6,7 +6,7 @@ Real pets remember. Give yours a **happiness** score that grows when someone pla
 
 - Create a number variable called `happiness`.
 - When a hand comes close: `change happiness by 1`.
-- If `happiness` is more than `10`, play a happy dance, then `set happiness to 0`.
+- If `happiness` is `10` or more, play a happy dance, then `set happiness to 0`.
 - Show `happiness` in the plotter to watch it grow.
 
 **Test it:** Play with your pet ten times. Does it do its happy dance on the tenth time?
