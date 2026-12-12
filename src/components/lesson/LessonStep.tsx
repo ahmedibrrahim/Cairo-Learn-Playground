@@ -74,7 +74,7 @@ export async function LessonStep({ projectRef, project, locale, pageId }: Props)
     if (isUpgrade && target.kind === "checklist") return t("skipToChecklist");
     if (isUpgrade && target.kind === "reflect") return t("skipToReflect");
     if (isUpgrade && target.kind === "quiz") return t("skipToQuiz");
-    return t(linkLabel(target, direction));
+    return t(linkLabel(target, direction, project.category));
   };
   const navLabel = (target: FlowPage | null, direction: "back" | "next") =>
     target ? { href: target.href, label: buttonText(target, direction) } : null;

@@ -57,7 +57,7 @@ export default async function ReflectPage({
         <StepNav
           // Names the page it leads to, so it isn't confused with the
           // question's own Back button above.
-          previous={previous && { href: previous.href, label: tStep(linkLabel(previous, "back")) }}
+          previous={previous && { href: previous.href, label: tStep(linkLabel(previous, "back", loaded.project.category)) }}
           next={null}
         />
       </div>

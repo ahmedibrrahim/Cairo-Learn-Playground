@@ -72,7 +72,7 @@ export default async function QuizPage({
         />
 
         <StepNav
-          previous={previous && { href: previous.href, label: tStep(linkLabel(previous, "back")) }}
+          previous={previous && { href: previous.href, label: tStep(linkLabel(previous, "back", loaded.project.category)) }}
           next={null}
         />
       </div>

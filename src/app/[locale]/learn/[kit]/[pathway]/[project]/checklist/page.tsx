@@ -70,8 +70,8 @@ export default async function ChecklistPage({
         )}
 
         <StepNav
-          previous={previous && { href: previous.href, label: tStep(linkLabel(previous, "back")) }}
-          next={next && { href: next.href, label: tStep(linkLabel(next, "next")) }}
+          previous={previous && { href: previous.href, label: tStep(linkLabel(previous, "back", category)) }}
+          next={next && { href: next.href, label: tStep(linkLabel(next, "next", category)) }}
         />
       </div>
     </main>
