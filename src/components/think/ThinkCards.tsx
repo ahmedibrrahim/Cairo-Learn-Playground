@@ -28,15 +28,21 @@ type Props = {
   think: Think;
   /** The mission intro, where "Let's build!" goes. */
   nextHref: string;
-  /** The mission's steps, to go back to the one the learner came from. */
+  /**
+   * The mission's steps: to go back to the one the learner came from, and to
+   * open the step where a card with "showIn" is answered (Invent).
+   */
   steps: { id: string; href: string }[];
   /** What the badge rules need to know about missions and categories. */
   badgeMissions: MissionFacts[];
   badgeCategories: CategoryFacts[];
 };
 
-// The Think cards before a Design mission (docs/LEARNING-DESIGN.md section
-// 5.3): one card per screen, then "My plan" with every answer.
+// The Think cards before a Design or Invent mission (docs/LEARNING-DESIGN.md
+// section 5.3): one card per screen, then "My plan" with every answer.
+// - Invent cards with "showIn" (Does it work? Does it help?) are answered
+//   inside their step, once the robot exists, so they get no screen here.
+//   "My plan" still lists them, with a link to that step.
 // - A card is answered with a tap, one short line, a photo (if the card takes
 //   one), or any of them together. No answer is wrong.
 // - Every card can be skipped: skipping earns no XP but never blocks.
@@ -51,7 +57,8 @@ export function ThinkCards({ projectId, think, nextHref, steps, badgeMissions, b
   const t = useTranslations("Think");
   const { progress, answerThink, setThinkPhoto } = useProjectProgress(projectId);
   const { newBadges, track } = useNewBadges({ missions: badgeMissions, categories: badgeCategories });
-  const { cards } = think;
+  // The cards answered on this page, one screen each. The plan comes after them.
+  const cards = think.cards.filter((card) => !card.showIn);
   const answers = progress.think;
   const planScreen = cards.length;
 
@@ -127,7 +134,8 @@ export function ThinkCards({ projectId, think, nextHref, steps, badgeMissions, b
             think={think}
             answers={answers}
             newBadges={newBadges}
-            onEdit={(index) => goTo(index, true)}
+            steps={steps}
+            onEdit={(cardId) => goTo(cards.findIndex((c) => c.id === cardId), true)}
           />
         )}
       </div>
@@ -281,6 +289,7 @@ function PlanScreen({
   think,
   answers,
   newBadges,
+  steps,
   onEdit,
 }: {
   projectId: string;
@@ -288,7 +297,8 @@ function PlanScreen({
   answers: Record<string, ThinkAnswer>;
   /** Badges earned on this visit, by id. */
   newBadges: string[];
-  onEdit: (index: number) => void;
+  steps: { id: string; href: string }[];
+  onEdit: (cardId: string) => void;
 }) {
   const t = useTranslations("Think");
   const answeredCount = think.cards.filter((card) => answers[card.id]).length;
@@ -306,7 +316,7 @@ function PlanScreen({
       )}
       <NewBadges ids={newBadges} className="mt-5 motion-safe:animate-pop" />
       <div className="mt-4">
-        <ThinkAnswers projectId={projectId} cards={think.cards} answers={answers} onEdit={onEdit} />
+        <ThinkAnswers projectId={projectId} cards={think.cards} answers={answers} steps={steps} onEdit={onEdit} />
       </div>
     </>
   );

@@ -41,6 +41,12 @@ export default async function ThinkPage({
   const flow = getFlow(kit, pathway, loaded.project);
   const { previous, next } = getNeighbours(flow, "think");
   const badgeFacts = getBadgeFacts();
+  // In Invent, the learner first talks to their own person, with the
+  // questions from the story (e.g. Engineer Hoda's three questions).
+  const introLine =
+    loaded.project.category === "invent" && story
+      ? t("introInvent", { name: story.character.name })
+      : t("intro");
 
   return (
     <main className="flex-1">
@@ -48,7 +54,7 @@ export default async function ThinkPage({
         {/* The mission's name, then the page title and a muted intro line. */}
         <p className="font-semibold text-brand-700">{intro.title}</p>
         <h1 className="mt-1 text-h1-mobile font-bold sm:text-h1">{t("title")}</h1>
-        <p className="mt-2 mb-8 text-lg text-muted">{t("intro")}</p>
+        <p className="mt-2 mb-8 text-lg text-muted">{introLine}</p>
 
         <ThinkCards
           projectId={loaded.project.id}

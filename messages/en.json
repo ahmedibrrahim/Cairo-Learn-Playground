@@ -129,6 +129,7 @@
   "Think": {
     "title": "Think cards",
     "intro": "Think first, then build. Tap an answer or write one short line. There are no wrong answers.",
+    "introInvent": "Talk to your person first, using {name}'s three questions. Then answer the cards. You can change them any time.",
     "cardOf": "Card {number} of {total}",
     "ownWords": "In my own words (optional)",
     "back": "Back",
@@ -141,8 +142,10 @@
     "emptyTitle": "You can plan any time",
     "emptyText": "Your plan is still empty. Answer a card now, or come back later.",
     "notAnswered": "Not answered yet",
+    "answerInStep": "You'll answer this in step {number}",
     "change": "Change",
     "answer": "Answer",
+    "goToStep": "Go to step {number}",
     "backToPlan": "Back to my plan",
     "letsBuild": "Let's build!",
     "backToStep": "Back to step {number}",
