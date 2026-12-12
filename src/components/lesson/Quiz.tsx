@@ -1,6 +1,6 @@
 "use client";
 
-import { BicepsFlexed, CircleCheck, CircleX, Lightbulb, PartyPopper } from "lucide-react";
+import { BicepsFlexed, CircleCheck, CircleX, Flag, Lightbulb, PartyPopper } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
@@ -8,7 +8,8 @@ import { buttonClasses } from "@/components/ui/buttonClasses";
 import { cardClasses } from "@/components/ui/cardClasses";
 import type { QuizQuestion } from "@/lib/content/types";
 import { NewBadges } from "@/components/rewards/NewBadges";
-import { useAllProgress, useProjectProgress } from "@/lib/progress/localProgress";
+import { useAllProgress, useProjectProgress, type AllProgress } from "@/lib/progress/localProgress";
+import { isThemeDone, type MissionInfo } from "@/lib/progress/trailStatus";
 import { earnedBadgeIds, type CategoryFacts, type MissionFacts } from "@/lib/rewards/badges";
 
 type Props = {
@@ -21,6 +22,8 @@ type Props = {
   /** What the badge rules need to know about missions and categories. */
   badgeMissions: MissionFacts[];
   badgeCategories: CategoryFacts[];
+  /** The mission's theme: its name, and all its missions, to know when passing finishes the theme. */
+  theme: { title: string; missions: MissionInfo[] };
 };
 
 // The "Reflect" quiz: one question at a time. The learner picks an answer,
@@ -34,6 +37,7 @@ export function Quiz({
   finishHref,
   badgeMissions,
   badgeCategories,
+  theme,
 }: Props) {
   const t = useTranslations("Quiz");
   const { progress, recordQuiz } = useProjectProgress(projectId);
@@ -46,6 +50,8 @@ export function Quiz({
   const [finished, setFinished] = useState(false);
   // Badges this quiz has just earned, shown on the result card.
   const [newBadges, setNewBadges] = useState<string[]>([]);
+  // true when passing this quiz finished the last mission of the theme.
+  const [themeComplete, setThemeComplete] = useState(false);
 
   const question = questions[index];
   const isLast = index === questions.length - 1;
@@ -61,7 +67,14 @@ export function Quiz({
     if (isLast) {
       // `score` already includes this question (it was added in check()).
       const passed = score >= passMark;
-      setNewBadges(passed ? badgesFromPassing() : []);
+      const afterPassing = { ...allProgress, [projectId]: { ...progress, quizPassed: true } };
+      setNewBadges(passed ? badgesFromPassing(afterPassing) : []);
+      // Only when this pass is the one that finishes the theme: lesson pages
+      // are never locked, so a learner may pass the last mission's quiz
+      // before finishing the others.
+      setThemeComplete(
+        passed && !isThemeDone(theme.missions, allProgress) && isThemeDone(theme.missions, afterPassing),
+      );
       recordQuiz(score, passed);
       setFinished(true);
       return;
@@ -76,12 +89,11 @@ export function Quiz({
   // Badges are worked out from progress, so we compare the list before and
   // after passing. Passing again later adds nothing, so a badge is only
   // announced once.
-  function badgesFromPassing(): string[] {
-    const badgesWith = (all: typeof allProgress) =>
+  function badgesFromPassing(afterPassing: AllProgress): string[] {
+    const badgesWith = (all: AllProgress) =>
       earnedBadgeIds({ allProgress: all, missions: badgeMissions, categories: badgeCategories });
     const before = badgesWith(allProgress);
-    const after = badgesWith({ ...allProgress, [projectId]: { ...progress, quizPassed: true } });
-    return after.filter((id) => !before.includes(id));
+    return badgesWith(afterPassing).filter((id) => !before.includes(id));
   }
 
   function restart() {
@@ -90,6 +102,7 @@ export function Quiz({
     setChecked(false);
     setScore(0);
     setFinished(false);
+    setThemeComplete(false);
   }
 
   if (finished) {
@@ -116,6 +129,17 @@ export function Quiz({
         <p className="mt-2 text-lg text-muted">
           {passed ? t("passedText") : t("failedText", { passMark })}
         </p>
+        {/* The whole theme is finished: a calm, warm message, no ranking.
+            The pop only plays for learners who allow motion. */}
+        {passed && themeComplete && (
+          <div className="mx-auto mt-6 max-w-md rounded-lg bg-brand-50 px-5 py-4 motion-safe:animate-pop">
+            <p className="flex items-center justify-center gap-2 text-xl font-bold text-brand-700">
+              <Flag aria-hidden="true" className="size-6 shrink-0" />
+              {t("themeCompleteTitle")}
+            </p>
+            <p className="mt-2 text-lg">{t("themeCompleteText", { theme: theme.title })}</p>
+          </div>
+        )}
         <NewBadges ids={newBadges} className="mx-auto mt-6" />
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           {!passed && (

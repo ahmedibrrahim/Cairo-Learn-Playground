@@ -252,6 +252,8 @@
     "score": "أجبت إجابة صحيحة عن {score} من {total}.",
     "passedTitle": "نجحت!",
     "passedText": "عمل مذهل. أنهيت هذه المهمة. ارجع إلى مهماتك لترى ما ينتظرك.",
+    "themeCompleteTitle": "أكملت الموضوع!",
+    "themeCompleteText": "أنهيت «{theme}»، من أول ضوء يومض إلى اختراع حقيقي. موضوعات جديدة قادمة قريبًا.",
     "failedTitle": "اقتربت!",
     "failedText": "تحتاج إلى {passMark, plural, two {إجابتين صحيحتين} few {{passMark} إجابات صحيحة} other {{passMark} إجابة صحيحة}} لتنجح. اقرأ الشروح وحاول مرة أخرى.",
     "tryAgain": "حاول مرة أخرى",

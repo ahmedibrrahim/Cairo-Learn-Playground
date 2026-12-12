@@ -252,6 +252,8 @@
     "score": "You got {score} of {total} right.",
     "passedTitle": "You passed!",
     "passedText": "Amazing work. You finished this mission. Go back to your missions to see what's next.",
+    "themeCompleteTitle": "Theme complete!",
+    "themeCompleteText": "You finished {theme}, from your first blinking light to a real invention. New themes are coming soon.",
     "failedTitle": "Almost there!",
     "failedText": "You need {passMark} right answers to pass. Read the explanations and try again.",
     "tryAgain": "Try again",

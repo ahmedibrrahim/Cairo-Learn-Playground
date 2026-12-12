@@ -54,7 +54,7 @@ reflection → quiz. Nothing is ever locked inside a mission.
    build stops with a clear message if a switch and its file don't match, or if English and
    Arabic differ in ids, options, hints or checklist items.
 6. **Unlocking**: D1 opens after E6, D2 after D1, and the **Designer** badge comes after D2's
-   quiz. I1 (Invent) is still "Coming soon", so the theme can't be finished yet.
+   quiz. I1 (Invent) opens after D2 (see `docs/INVENT-MISSION.md`).
 7. **Quiz**: 3 questions, and 2 right answers are enough to pass.
 8. **Photos** (`src/lib/progress/photos.ts`): made smaller (1000 pixels on the longest side)
    and kept in the learner's browser, never uploaded. So a photo added on a phone doesn't

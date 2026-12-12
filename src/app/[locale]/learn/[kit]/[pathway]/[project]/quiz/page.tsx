@@ -6,7 +6,14 @@ import { Quiz } from "@/components/lesson/Quiz";
 import { StepNav } from "@/components/lesson/StepNav";
 import { getBadgeFacts } from "@/lib/content/badgeFacts";
 import { getFlow, getNeighbours, linkLabel, pathwayHref } from "@/lib/content/lessonFlow";
-import { getLessonPage, getProject, getQuiz, listProjectParams } from "@/lib/content/loadContent";
+import {
+  getLessonPage,
+  getPathway,
+  getProject,
+  getQuiz,
+  listPathwayProjectSteps,
+  listProjectParams,
+} from "@/lib/content/loadContent";
 
 // Build this page for every written project.
 export function generateStaticParams() {
@@ -40,6 +47,11 @@ export default async function QuizPage({
   const badgeFacts = getBadgeFacts();
   const intro = getLessonPage(loaded.ref, locale, "intro");
   const { previous } = getNeighbours(getFlow(kit, pathway, loaded.project), "quiz");
+  // getProject found the mission in this pathway, so the pathway exists.
+  const theme = {
+    title: getPathway(kit, pathway)?.title[locale] ?? "",
+    missions: listPathwayProjectSteps(kit, pathway),
+  };
 
   return (
     <main className="flex-1">
@@ -56,6 +68,7 @@ export default async function QuizPage({
           finishHref={pathwayHref(kit, pathway)}
           badgeMissions={badgeFacts.missions}
           badgeCategories={badgeFacts.categories}
+          theme={theme}
         />
 
         <StepNav
