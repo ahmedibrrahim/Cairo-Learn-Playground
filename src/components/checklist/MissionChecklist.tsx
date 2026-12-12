@@ -4,21 +4,23 @@ import { PartyPopper, Star } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Chip } from "@/components/ui/Chip";
 import { ProgressBar } from "@/components/ui/ProgressBar";
-import type { Checklist } from "@/lib/content/types";
+import type { CategoryId, Checklist } from "@/lib/content/types";
 import { useProjectProgress } from "@/lib/progress/localProgress";
 import { XP } from "@/lib/rewards/rules";
 
 type Props = {
   projectId: string;
   items: Checklist["items"];
+  /** "design" or "invent": the words of the title and of the "all ready" line. */
+  category: CategoryId;
 };
 
-// What a Design mission asks for (docs/LEARNING-DESIGN.md section 5.5): one
-// tick box per item, ticked by the learner, because there is no automatic
-// check yet. Ticks are saved straight away. Ticking every item earns XP, and
-// un-ticking one takes it back, like un-marking a step. Nothing here blocks
-// the next page.
-export function DesignChecklist({ projectId, items }: Props) {
+// What a Design or Invent mission asks for (docs/LEARNING-DESIGN.md section
+// 5.5): one tick box per item, ticked by the learner, because there is no
+// automatic check yet. Ticks are saved straight away. Ticking every item earns
+// XP, and un-ticking one takes it back, like un-marking a step. Nothing here
+// blocks the next page.
+export function MissionChecklist({ projectId, items, category }: Props) {
   const t = useTranslations("Checklist");
   const { progress, setChecklistItem } = useProjectProgress(projectId);
   const itemIds = items.map((item) => item.id);
@@ -35,7 +37,7 @@ export function DesignChecklist({ projectId, items }: Props) {
       {/* A fieldset groups the tick boxes, and its legend gives the group a
           name for screen readers. The page title already shows it. */}
       <fieldset className="mt-5 space-y-3">
-        <legend className="sr-only">{t("title")}</legend>
+        <legend className="sr-only">{category === "invent" ? t("titleInvent") : t("title")}</legend>
         {items.map((item) => {
           const isTicked = ticked.includes(item.id);
           return (
@@ -67,9 +69,9 @@ export function DesignChecklist({ projectId, items }: Props) {
         {ticked.length === items.length && (
           <span className="inline-flex flex-wrap items-center gap-2 motion-safe:animate-pop">
             <PartyPopper className="size-5" />
-            {t("allReady")}
+            {category === "invent" ? t("allReadyInvent") : t("allReady")}
             <Chip tone="xp" icon={<Star />}>
-              {t("xpEarned", { xp: XP.designChecklist })}
+              {t("xpEarned", { xp: XP.checklistComplete })}
             </Chip>
           </span>
         )}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "You made a reminder robot for Teta. She says \"It's lovely!\", but she never uses it. What should you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add more lights so it's more fun"
+        },
+        {
+          "id": "b",
+          "text": "Watch her use it, and ask what would make it easier"
+        },
+        {
+          "id": "c",
+          "text": "Start a new robot for someone else"
+        }
+      ],
+      "answer": "b",
+      "explanation": "\"Lovely\" is kind, but it doesn't tell you what to fix. Watching and asking shows you why she doesn't use it, so your next change really helps."
+    },
+    {
+      "id": "q2",
+      "prompt": "You wrote four rules and uploaded them all at once. The robot does strange things. What's the best next step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Test one rule at a time, and save each one that works"
+        },
+        {
+          "id": "b",
+          "text": "Add a fifth rule to fix it"
+        },
+        {
+          "id": "c",
+          "text": "Change all the numbers at once"
+        }
+      ],
+      "answer": "a",
+      "explanation": "With one rule at a time, you always know which part is wrong. Saving each working version means you can go back if something breaks."
+    },
+    {
+      "id": "q3",
+      "prompt": "Your plant helper works in your bedroom, but on the balcony it waves its flag all day. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The servo is broken"
+        },
+        {
+          "id": "b",
+          "text": "The ultrasonic sensor can see the plant"
+        },
+        {
+          "id": "c",
+          "text": "The light is different there, so you need to check your light number again"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Light changes from place to place. Watch the plotter on the balcony and choose a new number there, like Khalto Mona's fanoos in Night Light."
+    }
+  ]
+}

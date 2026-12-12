@@ -31,9 +31,14 @@ export function WorkspaceShell({ playgroundUrl, children }: Props) {
     setTab("step");
   }
 
-  // ...and scroll the step back to its top.
+  // ...and scroll the step back to its top. A link can also point at a part
+  // of the step, like ".../step-3#think-card-fit" from "My plan" (Invent):
+  // then show that part instead.
   useEffect(() => {
-    stepPanel.current?.scrollTo({ top: 0 });
+    const hash = decodeURIComponent(window.location.hash.slice(1));
+    const target = hash ? document.getElementById(hash) : null;
+    if (target && stepPanel.current?.contains(target)) target.scrollIntoView({ block: "start" });
+    else stepPanel.current?.scrollTo({ top: 0 });
   }, [pathname]);
 
   // The active tab is Teal 700 with a 3 px teal line under it (brand kit

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import type { CategoryId } from "@/lib/content/types";
 import { isProjectFinished, type AllProgress } from "@/lib/progress/localProgress";
+import { hasPersonFeedback } from "./xp";
 
 // The badges a learner can earn (docs/LEARNING-DESIGN.md section 6).
 // A badge looks like the logo: a solid circle in a brand or gamification
@@ -94,6 +95,14 @@ function answeredAllThinkCards(facts: BadgeFacts): boolean {
   });
 }
 
+/** true if the learner recorded what their real person said in an Invent mission ("Does it help?"). */
+function recordedPersonFeedback(facts: BadgeFacts): boolean {
+  return facts.missions.some((m) => {
+    const progress = facts.allProgress[m.projectId];
+    return m.category === "invent" && Boolean(progress) && hasPersonFeedback(progress);
+  });
+}
+
 /** How many guesses were made and checked, in all missions. */
 export function checkedGuessCount(allProgress: AllProgress): number {
   return Object.values(allProgress).reduce(
@@ -128,9 +137,7 @@ export const BADGES: BadgeDefinition[] = [
     earned: (facts) => fixCount(facts.allProgress) >= GREAT_DEBUGGER_TARGET,
   },
   { id: "deep-thinker", icon: Brain, color: "bg-level", earned: answeredAllThinkCards },
-  // This one needs feedback from a real person (Invent missions), which
-  // doesn't exist yet, so it can't be earned for now.
-  { id: "helper", icon: HeartHandshake, color: "bg-warning-solid", earned: () => false },
+  { id: "helper", icon: HeartHandshake, color: "bg-warning-solid", earned: recordedPersonFeedback },
 ];
 
 /** The ids of every badge the learner has earned. */

@@ -129,20 +129,27 @@
   "Think": {
     "title": "Think cards",
     "intro": "Think first, then build. Tap an answer or write one short line. There are no wrong answers.",
+    "introInvent": "Talk to your person first, using {name}'s three questions. Then answer the cards. You can change them any time.",
     "cardOf": "Card {number} of {total}",
+    "cardLabel": "Think card",
     "ownWords": "In my own words (optional)",
+    "photoIfYes": "Want a photo? Ask your person first, and add one only if they say yes.",
+    "quote": "“{text}”",
     "back": "Back",
     "next": "Next",
     "skip": "Skip for now",
     "seePlan": "See my plan",
     "xpEarned": "+{xp} XP",
+    "feedbackXp": "+{xp} XP for asking your person",
     "planTitle": "My plan",
     "planText": "Great thinking! Designers always start with a plan.",
     "emptyTitle": "You can plan any time",
     "emptyText": "Your plan is still empty. Answer a card now, or come back later.",
     "notAnswered": "Not answered yet",
+    "answerInStep": "You'll answer this in step {number}",
     "change": "Change",
     "answer": "Answer",
+    "goToStep": "Go to step {number}",
     "backToPlan": "Back to my plan",
     "letsBuild": "Let's build!",
     "backToStep": "Back to step {number}",
@@ -153,7 +160,10 @@
       "who": "For",
       "need": "They need",
       "idea": "My idea",
-      "guess": "My guess"
+      "test-plan": "My test plan",
+      "guess": "My guess",
+      "fit": "Does it work?",
+      "helps": "Does it help?"
     }
   },
   "ShortText": {
@@ -172,7 +182,8 @@
     "cantSave": "Your photo couldn't be saved. This device may be full. You can carry on without a photo.",
     "cantRemove": "Your photo is still here. Try removing it again.",
     "sketchAlt": "Photo of my sketch",
-    "robotAlt": "Photo of my robot"
+    "robotAlt": "Photo of my robot",
+    "personAlt": "Photo of my person with my robot"
   },
   "Lesson": {
     "testIt": "Test it",
@@ -200,6 +211,7 @@
     "toIntro": "Mission start",
     "toUpgrade": "Upgrade challenge",
     "toChecklist": "Design checklist",
+    "toChecklistInvent": "Invent checklist",
     "toReflect": "Reflect on your mission",
     "toQuiz": "Go to the quiz",
     "skipToChecklist": "To the checklist",
@@ -244,6 +256,8 @@
     "score": "You got {score} of {total} right.",
     "passedTitle": "You passed!",
     "passedText": "Amazing work. You finished this mission. Go back to your missions to see what's next.",
+    "themeCompleteTitle": "Theme complete!",
+    "themeCompleteText": "You finished {theme}, from your first blinking light to a real invention. New themes are coming soon.",
     "failedTitle": "Almost there!",
     "failedText": "You need {passMark} right answers to pass. Read the explanations and try again.",
     "tryAgain": "Try again",
@@ -251,9 +265,11 @@
   },
   "Checklist": {
     "title": "Design checklist",
+    "titleInvent": "Invent checklist",
     "intro": "Tick everything that's ready. Something missing? You can go back and add it, or carry on.",
     "progress": "{done} of {total} ready",
     "allReady": "Your design is ready!",
+    "allReadyInvent": "Your invention is ready!",
     "xpEarned": "+{xp} XP"
   },
   "Reflect": {
@@ -318,11 +334,11 @@
       },
       "deep-thinker": {
         "name": "Deep Thinker",
-        "how": "Answer every Think card in one Design mission."
+        "how": "Answer every Think card in one Design or Invent mission."
       },
       "helper": {
         "name": "Helper",
-        "how": "Coming soon with Invent missions: test your robot with a real person."
+        "how": "Ask your person \"Does it help?\" in an Invent mission, and tap their answer."
       }
     }
   },
@@ -345,10 +361,13 @@
     "missionTitle": "{code} · {title}",
     "helping": "You're helping {name}",
     "helped": "You helped {name}",
+    "inventingFor": "Inventing for:",
+    "inventedFor": "Invented for:",
     "finished": "Finished",
     "stepsDone": "{done} of {total} steps",
     "storyAnswer": "{name}'s question",
     "guessLabel": "Step {number} · My guess",
+    "stepCardLabel": "Step {number} · {label}",
     "checks": {
       "yes": "My guess was right!",
       "notQuite": "My guess was not quite right",
@@ -359,6 +378,7 @@
     "fixedStep": "Step {number}: {title}",
     "reflection": "My reflection",
     "upgradeDone": "Bonus challenge done",
+    "selfReview": "My self-review",
     "quizPassed": "Quiz passed",
     "chartsTitle": "How I'm growing",
     "xpChartTitle": "Where my XP came from",
@@ -366,10 +386,11 @@
     "xpSources": {
       "story": "Story answers",
       "think": "Think cards",
+      "feedback": "Feedback from real people",
       "steps": "Steps done",
       "guesses": "Guesses checked",
       "fixes": "Fixes",
-      "checklist": "Design checklists",
+      "checklist": "Checklists",
       "reflection": "Reflections",
       "quiz": "Quizzes passed",
       "upgrade": "Bonus challenges"

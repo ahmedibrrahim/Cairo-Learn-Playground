@@ -62,10 +62,10 @@ Every file in `en/` must have a matching file in `ar/`. The build (and later
 | `/en/learn/cairo-robot-v1/before-you-start` | "Before you start": the set-up checklist. Add `#safety` (or another part's name) to open that part |
 | `/en/learn/cairo-robot-v1/intro` | One theme's missions, as a trail |
 | `/en/learn/cairo-robot-v1/intro/e1-hello-robot/story` | The friend's story (`story.json`). Missions with a story open here from the trail |
-| `/en/learn/cairo-robot-v1/intro/d1-robot-performer/think` | The Think cards (`think.json`) of a Design mission, after the story |
+| `/en/learn/cairo-robot-v1/intro/d1-robot-performer/think` | The Think cards (`think.json`) of a Design or Invent mission, after the story (cards with `showIn` appear inside their step instead) |
 | `/en/learn/cairo-robot-v1/intro/e1-hello-robot` | A mission's start page (`intro.md`) |
 | `.../e1-hello-robot/step-1`, `/upgrade` | Steps and the Upgrade challenge |
-| `.../d1-robot-performer/checklist` | The checklist (`checklist.json`) of a Design mission, after the Upgrade and before the reflection |
+| `.../d1-robot-performer/checklist` | The checklist (`checklist.json`) of a Design or Invent mission, after the Upgrade and before the reflection |
 | `.../e1-hello-robot/reflect` | The reflection (`reflect.json`), just before the quiz |
 | `.../e1-hello-robot/quiz` | The quiz |
 
@@ -305,16 +305,30 @@ The Think cards of a Design or Invent mission, so learners think before they bui
 
 | Field | Meaning |
 | --- | --- |
-| `id` | Which card it is. Design missions need `who`, `need`, `idea` and `guess`. Invent missions can also use `test-plan`, `fit` and `helps` |
-| `type` | `choice` (tap one) or `text` (one short line). The `photo` and `ask` types in LEARNING-DESIGN.md come later, with the Invent mission |
+| `id` | Which card it is. Design missions need `who`, `need`, `idea` and `guess`. Invent missions need all seven: those four plus `test-plan`, `fit` and `helps`, which only Invent missions use |
+| `type` | `choice` (tap one), `text` (one short line) or `ask` (only the `helps` card of an Invent mission: the learner records what their real person said, as a tap rating plus one short line). Any card can take a photo with `allowPhoto` |
 | `prompt` | The question |
-| `options` | 2 to 4 choices, for `choice` |
-| `allowText` | `true` if a `choice` card also lets the learner write one short line |
+| `options` | 2 to 4 choices, for `choice` and `ask` |
+| `allowText` | `true` if a `choice` or `ask` card also lets the learner write one short line |
+| `textPrompt` | Optional. The label of that short line, e.g. "What did they say?". Without it, the line is labelled "In my own words (optional)" |
 | `maxChars` | The longest line: up to 80 in Design (also used when it is left out), up to 150 in Invent |
 | `allowPhoto` | `true` if the learner may add a photo, such as a paper sketch. A photo alone counts as an answer. Photos are saved only in the learner's browser and are never uploaded |
+| `showIn` | Invent only. A step id from `project.json` → `steps`, e.g. `"step-3"`. The card is shown **inside that step**, under the "Test it" box, instead of on the Think cards page. It is the same card and the same saved answer. `fit` and `helps` need it; a step can show only one card |
 
 Every language must have the same cards, types and number of options, in the same order
-(a tapped answer is saved by its position). No answer is wrong, and any card can be skipped.
+(a tapped answer is saved by its position), and the same `showIn` steps. No answer is
+wrong, and any card can be skipped.
+
+An Invent example, for a card shown inside step 4:
+
+```json
+{ "id": "helps", "type": "ask", "showIn": "step-4", "prompt": "Does it help? Ask them!",
+  "options": ["It helps a lot", "It helps a bit", "Not yet"],
+  "allowText": true, "textPrompt": "What did they say?", "maxChars": 150, "allowPhoto": true }
+```
+
+The build fails if a card uses `ask`, `showIn`, `test-plan`, `fit` or `helps` outside an
+Invent mission, if a `showIn` step doesn't exist, or if two cards use the same step.
 
 ## checklist.json
 
@@ -334,8 +348,33 @@ Learners tick each item themselves. Ticking them all earns XP, but the next page
 | --- | --- |
 | `items` | One line per requirement, each with an `id` (unique in the file) and a `text`, written as the learner would say it ("My robot ...") |
 | `photo` | Optional. The `prompt` that invites the learner to add one photo. `optional` is always `true`: a photo is never required. It is saved only in the learner's browser |
+| `rubric` | Optional, Invent only. A self-review shown under the items (see below) |
 
 Every language must have the same item ids, in the same order.
+
+**The rubric** (Invent): the learner rates their own work on a few criteria, one tap each.
+It is never marked, never required and earns no XP; it goes to My Invention Lab.
+
+```json
+"rubric": {
+  "prompt": "Now check your own work. Be honest: this is just for you.",
+  "levels": ["Getting there", "Done", "Above and beyond"],
+  "criteria": [
+    { "id": "helps", "name": "It helps my person",
+      "levels": ["The idea is a little linked to my person", "It clearly helps my person",
+                 "My person says it helps, and used it more than once"] }
+  ]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `prompt` | The line above the criteria |
+| `levels` | The names of the levels, shown as tap buttons: 2 to 4, usually 3 |
+| `criteria` | Each has an `id` (unique in the rubric), a `name`, and `levels`: one description per level, in the same order. The chosen level's description is shown under the buttons |
+
+Every language must have the same criterion ids and the same number of levels, in the
+same order. The build fails if a criterion has more or fewer `levels` than the rubric.
 
 ## reflect.json
 

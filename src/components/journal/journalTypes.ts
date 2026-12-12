@@ -1,4 +1,4 @@
-import type { CategoryId, Checklist, Friend, ReflectQuestion, ThinkCard } from "@/lib/content/types";
+import type { CategoryId, Checklist, Friend, ReflectQuestion, Rubric, ThinkCard } from "@/lib/content/types";
 
 // The texts of one written mission, in the page's language, that the Maker
 // Journal needs to show a learner's saved answers. The server page reads
@@ -26,6 +26,8 @@ export type JournalMission = {
   guesses: Record<string, { prompt: string; options: string[] }>;
   /** The checklist's items, if the mission has one (Design and Invent). */
   checklist: Checklist["items"] | null;
+  /** The checklist's self-review rubric, if it has one (Invent). */
+  rubric: Rubric | null;
   /** The reflection questions, if the mission has a reflection. */
   reflection: ReflectQuestion[] | null;
 };

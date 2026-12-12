@@ -238,7 +238,7 @@ export function validateProject(dir: string, project: ProjectConfig, kit: KitCon
     // 4. The other JSON files are complete and match between languages.
     if (project.hasStory) checkStory(dir, project, problems);
     if (project.hasThink) checkThink(dir, project, problems);
-    if (project.hasChecklist) checkChecklist(dir, problems);
+    if (project.hasChecklist) checkChecklist(dir, project, problems);
     if (project.hasReflect) checkReflection(dir, problems);
 
     // 5. Quiz questions, options and answers match between languages.
@@ -318,49 +318,95 @@ function checkHints(where: string, body: string, project: ProjectConfig, problem
 }
 
 // The Think cards every Design mission has: the learner's plan. Invent
-// missions use more of them (docs/LEARNING-DESIGN.md section 4).
+// missions use all seven (docs/LEARNING-DESIGN.md section 4): the three
+// extra ones only make sense there, because they need a real person.
 const DESIGN_THINK_CARDS = ["who", "need", "idea", "guess"];
+const INVENT_ONLY_CARDS = ["test-plan", "fit", "helps"];
 const ALL_THINK_CARDS = ["who", "need", "idea", "test-plan", "guess", "fit", "helps"];
 
+// The Invent cards that can only be answered once the robot exists, so they
+// are shown inside a step ("showIn") instead of on the Think cards page.
+const CARDS_SHOWN_IN_STEPS = ["fit", "helps"];
+
 // think.json (section 5.3): cards with unique ids from the list above. Choice
-// cards need 2 to 4 options; text cards are one short line (80 characters in
-// Design, 150 in Invent). The languages must have the same cards in the same
-// order, because an answer is saved by its position.
+// and ask cards need 2 to 4 options; text cards are one short line (80
+// characters in Design, 150 in Invent). The languages must have the same
+// cards in the same order, because an answer is saved by its position.
 function checkThink(dir: string, project: ProjectConfig, problems: string[]): void {
-  const longestText = project.category === "invent" ? 150 : 80;
+  const isInvent = project.category === "invent";
+  const longestText = isInvent ? 150 : 80;
   const shapes = routing.locales.map((locale) => {
     const think = readJson<Think>(path.join(dir, locale, "think.json"));
     const where = `${locale}/think.json`;
     const cards = Array.isArray(think.cards) ? think.cards : [];
     const ids = new Set<string>();
+    // Which card each step shows, e.g. "step-3" -> "fit".
+    const cardInStep = new Map<string, string>();
     for (const card of cards) {
       if (!ALL_THINK_CARDS.includes(card.id)) {
         problems.push(`${where}: a card has id "${card.id}"; use one of ${ALL_THINK_CARDS.join(", ")}`);
       }
+      if (!isInvent && INVENT_ONLY_CARDS.includes(card.id)) {
+        problems.push(`${where}: the "${card.id}" card is only for Invent missions`);
+      }
       if (ids.has(card.id)) problems.push(`${where}: the id "${card.id}" is used twice`);
       ids.add(card.id);
       if (!card.prompt) problems.push(`${where}: card "${card.id}" has no "prompt"`);
-      if (card.type === "choice") {
+
+      if (card.type === "choice" || card.type === "ask") {
         const count = card.options?.length ?? 0;
         if (count < 2 || count > 4) problems.push(`${where}: card "${card.id}" needs 2 to 4 "options" (it has ${count})`);
       } else if (card.type !== "text") {
-        problems.push(`${where}: card "${card.id}" has type "${card.type}"; use "choice" or "text"`);
+        problems.push(`${where}: card "${card.id}" has type "${card.type}"; use "choice", "text" or "ask"`);
       }
+      // "ask" records what a real person said, which only happens in Invent.
+      if (card.type === "ask" && (!isInvent || card.id !== "helps")) {
+        problems.push(`${where}: card "${card.id}" has type "ask", which only the "helps" card of an Invent mission can use`);
+      }
+
       if (card.maxChars !== undefined && !(card.maxChars > 0 && card.maxChars <= longestText)) {
         problems.push(`${where}: card "${card.id}" has "maxChars": ${card.maxChars}; use 1 to ${longestText}`);
       }
+      // A text card's prompt is already the label of its line.
+      if (card.textPrompt !== undefined && (card.type === "text" || !card.allowText || !card.textPrompt.trim())) {
+        problems.push(`${where}: card "${card.id}" has a "textPrompt", which needs "allowText": true, a choice or ask card, and some words`);
+      }
+
+      if (card.showIn !== undefined) {
+        if (!isInvent) {
+          problems.push(`${where}: card "${card.id}" has "showIn", which only Invent missions use`);
+        } else if (!project.steps.includes(card.showIn)) {
+          problems.push(`${where}: card "${card.id}" has "showIn": "${card.showIn}", but project.json "steps" has no such step`);
+        }
+        const other = cardInStep.get(card.showIn);
+        if (other) {
+          problems.push(`${where}: cards "${other}" and "${card.id}" both have "showIn": "${card.showIn}"; a step can show only one card`);
+        }
+        cardInStep.set(card.showIn, card.id);
+      }
     }
-    for (const id of DESIGN_THINK_CARDS) {
+
+    for (const id of isInvent ? ALL_THINK_CARDS : DESIGN_THINK_CARDS) {
       if (!ids.has(id)) problems.push(`${where} needs a card with the id "${id}"`);
     }
+    if (isInvent) {
+      for (const id of CARDS_SHOWN_IN_STEPS) {
+        const card = cards.find((c) => c.id === id);
+        if (card && !card.showIn) problems.push(`${where}: card "${id}" needs "showIn": the step it is answered in, e.g. "step-3"`);
+      }
+    }
+
     const shape = cards
       .map((card) => {
         const details = [
           card.type,
           card.options ? `${card.options.length} options` : "",
           card.allowText ? "allowText" : "",
+          // Only whether there is one: its words are different in each language.
+          card.textPrompt ? "textPrompt" : "",
           card.maxChars ? `maxChars ${card.maxChars}` : "",
           card.allowPhoto ? "allowPhoto" : "",
+          card.showIn ? `showIn ${card.showIn}` : "",
         ];
         return `${card.id} (${details.filter(Boolean).join(", ")})`;
       })
@@ -371,9 +417,10 @@ function checkThink(dir: string, project: ProjectConfig, problems: string[]): vo
 }
 
 // checklist.json (section 5.5): items with unique ids and a text, and maybe
-// an invitation to add a photo. The languages must have the same items in
-// the same order.
-function checkChecklist(dir: string, problems: string[]): void {
+// an invitation to add a photo. Invent missions may add a self-review rubric.
+// The languages must have the same items, and the same rubric criteria and
+// number of levels, in the same order.
+function checkChecklist(dir: string, project: ProjectConfig, problems: string[]): void {
   const shapes = routing.locales.map((locale) => {
     const checklist = readJson<Checklist>(path.join(dir, locale, "checklist.json"));
     const where = `${locale}/checklist.json`;
@@ -387,10 +434,42 @@ function checkChecklist(dir: string, problems: string[]): void {
       if (!item.text) problems.push(`${where}: item "${item.id}" has no "text"`);
     }
     if (checklist.photo && !checklist.photo.prompt) problems.push(`${where}: "photo" needs a "prompt"`);
-    const shape = `${items.map((item) => item.id).join(", ")} (${checklist.photo ? "with" : "no"} photo)`;
+    const rubricShape = checklist.rubric ? checkRubric(where, checklist.rubric, project, problems) : "no rubric";
+    const shape = `${items.map((item) => item.id).join(", ")} (${checklist.photo ? "with" : "no"} photo, ${rubricShape})`;
     return { locale, shape };
   });
   compareShapes("checklist.json", shapes, problems);
+}
+
+// The rubric of an Invent checklist: a prompt, 2 to 4 level names (usually
+// "Getting there", "Done", "Above and beyond"), and criteria with unique ids,
+// a name, and one description for each level. Returns its shape, to compare
+// between languages.
+function checkRubric(where: string, rubric: NonNullable<Checklist["rubric"]>, project: ProjectConfig, problems: string[]): string {
+  if (project.category !== "invent") problems.push(`${where} has a "rubric", which only Invent missions use`);
+  if (!rubric.prompt) problems.push(`${where}: "rubric" needs a "prompt"`);
+
+  const levels = Array.isArray(rubric.levels) ? rubric.levels : [];
+  if (levels.length < 2 || levels.length > 4) problems.push(`${where}: "rubric" needs 2 to 4 "levels" (it has ${levels.length})`);
+  if (levels.some((level) => !level)) problems.push(`${where}: "rubric" has an empty level name`);
+
+  const criteria = Array.isArray(rubric.criteria) ? rubric.criteria : [];
+  if (criteria.length === 0) problems.push(`${where}: "rubric" needs at least one criterion in "criteria"`);
+  const ids = new Set<string>();
+  for (const criterion of criteria) {
+    if (!criterion.id) problems.push(`${where}: every rubric criterion needs an "id"`);
+    if (ids.has(criterion.id)) problems.push(`${where}: the rubric criterion id "${criterion.id}" is used twice`);
+    ids.add(criterion.id);
+    if (!criterion.name) problems.push(`${where}: rubric criterion "${criterion.id}" has no "name"`);
+    const count = Array.isArray(criterion.levels) ? criterion.levels.length : 0;
+    if (count !== levels.length) {
+      problems.push(`${where}: rubric criterion "${criterion.id}" has ${count} "levels", but the rubric has ${levels.length}; give it one description per level`);
+    }
+    if (criterion.levels?.some((level) => !level)) problems.push(`${where}: rubric criterion "${criterion.id}" has an empty level`);
+  }
+
+  const criteriaShape = criteria.map((c) => `${c.id} (${Array.isArray(c.levels) ? c.levels.length : 0} levels)`).join(", ");
+  return `a rubric with ${levels.length} levels: ${criteriaShape}`;
 }
 
 // reflect.json (section 5.4): questions with unique ids. emoji and choice

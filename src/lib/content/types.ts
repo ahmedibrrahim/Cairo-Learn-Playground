@@ -149,19 +149,27 @@ export type ThinkCard = {
   /** Which card it is, e.g. "who" (LEARNING-DESIGN.md section 4 lists them all). */
   id: string;
   /**
-   * choice: tap one; text: one short line. (Invent missions will add "photo"
-   * and "ask" cards later.)
+   * choice: tap one; text: one short line; ask (only the "helps" card of an
+   * Invent mission): what a real person said, as a tap rating plus one line.
    */
-  type: "choice" | "text";
+  type: "choice" | "text" | "ask";
   prompt: string;
-  /** The choices, for choice cards. */
+  /** The choices, for choice and ask cards. */
   options?: string[];
-  /** true if a choice card also lets the learner write one short line. */
+  /** true if a choice or ask card also lets the learner write one short line. */
   allowText?: boolean;
+  /** The label of that line, e.g. "What did they say?". Without it: "In my own words (optional)". */
+  textPrompt?: string;
   /** The longest line allowed (80 in Design, 150 in Invent). */
   maxChars?: number;
   /** true if the learner may add a photo, e.g. of a paper sketch. */
   allowPhoto?: boolean;
+  /**
+   * Invent missions only: a step id from project.json, e.g. "step-3". The
+   * card is shown inside that step instead of on the Think cards page. It is
+   * the same card, with the same saved answer.
+   */
+  showIn?: string;
 };
 
 /**
@@ -172,6 +180,21 @@ export type Checklist = {
   items: { id: string; text: string }[];
   /** An invitation to add one photo of the finished robot. */
   photo?: { prompt: string; optional?: boolean };
+  /** Invent missions only: the learner rates their own work. */
+  rubric?: Rubric;
+};
+
+/**
+ * A self-review rubric: a few criteria, each rated on the same levels. One
+ * tap per criterion; it is never marked, never required and earns no XP.
+ */
+export type Rubric = {
+  /** The line above the criteria, e.g. "Now check your own work." */
+  prompt: string;
+  /** The level names, e.g. ["Getting there", "Done", "Above and beyond"]. */
+  levels: string[];
+  /** Each criterion has one description per level, in the same order as `levels`. */
+  criteria: { id: string; name: string; levels: string[] }[];
 };
 
 /** reflect.json: a few short questions after the last step, before the quiz. */

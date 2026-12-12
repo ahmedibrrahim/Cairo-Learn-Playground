@@ -1,4 +1,4 @@
-import type { ProjectConfig } from "./types";
+import type { CategoryId, ProjectConfig } from "./types";
 
 // The order of pages in a project, used for the Next/Back buttons:
 // story (if any) -> think (if any) -> intro -> step-1 ... step-N
@@ -86,15 +86,17 @@ export function getNeighbours(flow: FlowPage[], pageId: string) {
  * The words for a Back or Next button, as a key under "Step" in
  * messages/*.json. They name the page the button leads to, so it isn't
  * confused with a card's own Back button. Other pages get "Back" or "Next".
+ * The checklist is called "Design checklist" or "Invent checklist", like its
+ * page, so `category` is the mission's.
  */
-export function linkLabel(target: FlowPage, direction: "back" | "next") {
+export function linkLabel(target: FlowPage, direction: "back" | "next", category: CategoryId) {
   switch (target.kind) {
     case "intro":
       return "toIntro";
     case "upgrade":
       return "toUpgrade";
     case "checklist":
-      return "toChecklist";
+      return category === "invent" ? "toChecklistInvent" : "toChecklist";
     case "reflect":
       return "toReflect";
     case "quiz":

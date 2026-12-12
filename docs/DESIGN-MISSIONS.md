@@ -47,14 +47,14 @@ reflection → quiz. Nothing is ever locked inside a mission.
 3. **Hints** (`src/components/lesson/HintCards.tsx`): each `## Hint` / `## تلميح` section is a
    closed card, "Need a hint? (1 of 3)". Opening one offers the next. Opened hints are not
    saved and never cost XP.
-4. **Checklist page** (`.../checklist`, `src/components/checklist/DesignChecklist.tsx`): one
+4. **Checklist page** (`.../checklist`, `src/components/checklist/MissionChecklist.tsx`): one
    tick box per item and one optional photo. Ticking every item earns 40 XP, and un-ticking
    one takes it back. The reflection is always open.
 5. **Page order and validation** (`src/lib/content/lessonFlow.ts` and `validate.ts`): the
    build stops with a clear message if a switch and its file don't match, or if English and
    Arabic differ in ids, options, hints or checklist items.
 6. **Unlocking**: D1 opens after E6, D2 after D1, and the **Designer** badge comes after D2's
-   quiz. I1 (Invent) is still "Coming soon", so the theme can't be finished yet.
+   quiz. I1 (Invent) opens after D2 (see `docs/INVENT-MISSION.md`).
 7. **Quiz**: 3 questions, and 2 right answers are enough to pass.
 8. **Photos** (`src/lib/progress/photos.ts`): made smaller (1000 pixels on the longest side)
    and kept in the learner's browser, never uploaded. So a photo added on a phone doesn't

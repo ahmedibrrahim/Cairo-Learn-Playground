@@ -1,0 +1,51 @@
+{
+  "id": "i1-robot-for-a-real-need",
+  "order": 9,
+  "category": "invent",
+  "minutes": 300,
+  "difficulty": 3,
+  "concepts": [
+    "user-interview",
+    "planning-a-robot",
+    "testing-with-a-user",
+    "improving-after-testing"
+  ],
+  "modules": [
+    {
+      "module": "leds",
+      "port": 1
+    },
+    {
+      "module": "ultrasonic",
+      "port": 2
+    },
+    {
+      "module": "ldr",
+      "port": 3
+    },
+    {
+      "module": "servo",
+      "port": 4
+    }
+  ],
+  "builtIn": [
+    "motors",
+    "buzzer"
+  ],
+  "character": "hoda",
+  "steps": [
+    "step-1",
+    "step-2",
+    "step-3",
+    "step-4",
+    "step-5",
+    "step-6"
+  ],
+  "hasStory": true,
+  "hasThink": true,
+  "hasChecklist": true,
+  "hasReflect": true,
+  "hasUpgrade": true,
+  "badgesOnComplete": [],
+  "unlocks": null
+}

@@ -1,0 +1,39 @@
+{
+  "character": {
+    "id": "hoda",
+    "name": "Engineer Hoda",
+    "avatar": "char-hoda.png"
+  },
+  "cards": [
+    {
+      "text": "This is Engineer Hoda, Mama's colleague at the hospital. She designs machines that help nurses and patients.",
+      "image": "i1-story-1.png"
+    },
+    {
+      "text": "She looks at your robot and smiles. \"You helped Laila, Teta Samira, Omar, Khalto Mona, Amm Fathy, Khalo Khaled, Mama and Malak. That's what engineers do!\"",
+      "image": "i1-story-2.png"
+    },
+    {
+      "text": "\"Do you want to know my secret? I never start with the machine. I start with a person, and I listen.\"",
+      "image": "i1-story-3.png"
+    },
+    {
+      "text": "\"Find someone you know and ask them three things: What is hard for you? When and where does it happen? What would make it easier?\"",
+      "image": "i1-story-4.png"
+    },
+    {
+      "text": "\"Then invent a robot for them, test it with them, and make it better. That's how real inventions are made.\"",
+      "image": "i1-story-5.png"
+    }
+  ],
+  "question": {
+    "prompt": "What's the best way to find out what someone needs?",
+    "options": [
+      "Ask them",
+      "Watch them",
+      "Ask and watch"
+    ],
+    "response": "Hoda nods: \"Asking and watching are both great. I do both: I ask, I watch, then I ask again.\""
+  },
+  "mission": "Invent a robot that helps a real person you know, test it with them, and make it better."
+}

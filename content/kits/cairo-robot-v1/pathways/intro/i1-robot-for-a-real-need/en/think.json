@@ -1,0 +1,90 @@
+{
+  "cards": [
+    {
+      "id": "who",
+      "type": "choice",
+      "prompt": "Who will you invent for?",
+      "options": [
+        "Someone in my family",
+        "A friend or classmate",
+        "A neighbour",
+        "Someone at my school or club"
+      ],
+      "allowText": true,
+      "maxChars": 150
+    },
+    {
+      "id": "need",
+      "type": "choice",
+      "prompt": "What did they tell you is hard for them?",
+      "options": [
+        "Remembering to do something",
+        "Noticing something in time",
+        "Carrying or moving things",
+        "Feeling safe, happy or less alone"
+      ],
+      "allowText": true,
+      "maxChars": 150
+    },
+    {
+      "id": "idea",
+      "type": "text",
+      "prompt": "My robot idea, and how it helps them (add a photo of your sketch)",
+      "maxChars": 150,
+      "allowPhoto": true
+    },
+    {
+      "id": "test-plan",
+      "type": "choice",
+      "prompt": "How will I test it?",
+      "options": [
+        "I'll try every rule myself, then watch my person use it",
+        "I'll test it in the real place where it will be used",
+        "I'll test it at different times, like day and night"
+      ],
+      "allowText": true,
+      "maxChars": 150
+    },
+    {
+      "id": "guess",
+      "type": "choice",
+      "prompt": "My guess: what will happen when my person tries it?",
+      "options": [
+        "It will work first time",
+        "It will work, but they'll want changes",
+        "Something will go wrong, and I'll fix it"
+      ],
+      "allowText": true,
+      "maxChars": 150
+    },
+    {
+      "id": "fit",
+      "type": "choice",
+      "showIn": "step-3",
+      "prompt": "Does it work? If not, what happened?",
+      "options": [
+        "Yes, every time",
+        "Sometimes",
+        "Not yet"
+      ],
+      "allowText": true,
+      "textPrompt": "What happened? (optional)",
+      "maxChars": 150
+    },
+    {
+      "id": "helps",
+      "type": "ask",
+      "showIn": "step-4",
+      "prompt": "Does it help? Ask them!",
+      "options": [
+        "It helps a lot",
+        "It helps a bit",
+        "Not yet"
+      ],
+      "allowText": true,
+      "textPrompt": "What did they say?",
+      "maxChars": 150,
+      "allowPhoto": true
+    }
+  ]
+}
