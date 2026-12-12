@@ -131,7 +131,9 @@
     "intro": "Think first, then build. Tap an answer or write one short line. There are no wrong answers.",
     "introInvent": "Talk to your person first, using {name}'s three questions. Then answer the cards. You can change them any time.",
     "cardOf": "Card {number} of {total}",
+    "cardLabel": "Think card",
     "ownWords": "In my own words (optional)",
+    "photoIfYes": "Want a photo? Ask your person first, and add one only if they say yes.",
     "back": "Back",
     "next": "Next",
     "skip": "Skip for now",
@@ -156,6 +158,7 @@
       "who": "For",
       "need": "They need",
       "idea": "My idea",
+      "test-plan": "My test plan",
       "guess": "My guess"
     }
   },
@@ -175,7 +178,8 @@
     "cantSave": "Your photo couldn't be saved. This device may be full. You can carry on without a photo.",
     "cantRemove": "Your photo is still here. Try removing it again.",
     "sketchAlt": "Photo of my sketch",
-    "robotAlt": "Photo of my robot"
+    "robotAlt": "Photo of my robot",
+    "personAlt": "Photo of my person with my robot"
   },
   "Lesson": {
     "testIt": "Test it",

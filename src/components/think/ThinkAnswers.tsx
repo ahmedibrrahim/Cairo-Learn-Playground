@@ -7,6 +7,7 @@ import { buttonClasses } from "@/components/ui/buttonClasses";
 import { SavedPhoto } from "@/components/ui/SavedPhoto";
 import type { ThinkCard } from "@/lib/content/types";
 import type { ThinkAnswer } from "@/lib/progress/localProgress";
+import { stepCardAnchor } from "./StepThinkCard";
 
 type Props = {
   projectId: string;
@@ -35,7 +36,11 @@ export function ThinkAnswers({ projectId, cards, answers, onEdit, steps = [] }: 
         const answer = answers[card.id];
         if (!answer && !onEdit) return null;
         const stepIndex = card.showIn ? steps.findIndex((step) => step.id === card.showIn) : -1;
-        const step = stepIndex === -1 ? null : { number: stepIndex + 1, href: steps[stepIndex].href };
+        // The link opens the step right at the card.
+        const step =
+          stepIndex === -1
+            ? null
+            : { number: stepIndex + 1, href: `${steps[stepIndex].href}#${stepCardAnchor(card.id)}` };
         const buttonText = answer ? t("change") : step ? t("goToStep", { number: step.number }) : t("answer");
         const buttonContent = (
           <>
@@ -110,7 +115,13 @@ export function ThinkAnswerText({
         </span>
       )}
       {answer.photo && (
-        <SavedPhoto projectId={projectId} slot={`think-${card.id}`} alt={t("sketchAlt")} className="my-1 max-h-40" />
+        <SavedPhoto
+          projectId={projectId}
+          slot={`think-${card.id}`}
+          // An "ask" card's photo shows the learner's person, not a sketch.
+          alt={card.type === "ask" ? t("personAlt") : t("sketchAlt")}
+          className="my-1 max-h-40"
+        />
       )}
     </>
   );

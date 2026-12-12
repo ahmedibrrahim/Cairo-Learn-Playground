@@ -1,7 +1,9 @@
 import { Star } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { StepThinkCard } from "@/components/think/StepThinkCard";
 import { Chip } from "@/components/ui/Chip";
 import type { Locale } from "@/i18n/routing";
+import { getBadgeFacts } from "@/lib/content/badgeFacts";
 import { getFlow, getNeighbours, linkLabel, type FlowPage } from "@/lib/content/lessonFlow";
 import {
   getLessonPage,
@@ -35,9 +37,10 @@ type Props = {
 };
 
 // The content of a step (or the Upgrade page), shown beside the playground:
-// progress, title, "My plan" (Design steps), "My guess" (if the step has one),
-// download button, text, Test it, "I did it!", "Was your guess right?", hints
-// (Design steps), "Not working?" and Back/Next.
+// progress, title, "My plan" (Design and Invent steps), "My guess" (if the
+// step has one), download button, text, Test it, a Think card (Invent steps
+// whose id a card's "showIn" names), "I did it!", "Was your guess right?",
+// hints (Design and Invent steps), "Not working?" and Back/Next.
 export async function LessonStep({ projectRef, project, locale, pageId }: Props) {
   const t = await getTranslations("Step");
   const tLesson = await getTranslations("Lesson");
@@ -54,6 +57,9 @@ export async function LessonStep({ projectRef, project, locale, pageId }: Props)
   // The learner's plan, on the steps of missions with Think cards.
   const think = project.hasThink && !isUpgrade ? getThink(projectRef, locale) : null;
   const thinkPage = flow.find((p) => p.kind === "think");
+  // The Think card answered in this step, if any (Invent: "Does it work?" in step 3).
+  const stepCard = think?.cards.find((card) => card.showIn === pageId);
+  const badgeFacts = stepCard ? getBadgeFacts() : null;
 
   const markdownProps = {
     imageBase: imageBaseUrl(projectRef),
@@ -116,6 +122,15 @@ export async function LessonStep({ projectRef, project, locale, pageId }: Props)
         <TestItBox label={tLesson("testIt")}>
           <Markdown source={parts.testIt} {...markdownProps} />
         </TestItBox>
+      )}
+
+      {stepCard && badgeFacts && (
+        <StepThinkCard
+          projectId={project.id}
+          card={stepCard}
+          badgeMissions={badgeFacts.missions}
+          badgeCategories={badgeFacts.categories}
+        />
       )}
 
       <IDidItButton projectId={project.id} pageId={pageId} />

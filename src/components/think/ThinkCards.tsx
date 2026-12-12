@@ -8,10 +8,7 @@ import { buttonClasses } from "@/components/ui/buttonClasses";
 import { cardClasses } from "@/components/ui/cardClasses";
 import { NewBadges } from "@/components/rewards/NewBadges";
 import { Chip } from "@/components/ui/Chip";
-import { PhotoPicker } from "@/components/ui/PhotoPicker";
 import { ScreenDots } from "@/components/ui/ScreenDots";
-import { ShortTextField } from "@/components/ui/ShortTextField";
-import { TapOption } from "@/components/ui/TapOption";
 import type { Think, ThinkCard } from "@/lib/content/types";
 import { useProjectProgress, type ThinkAnswer } from "@/lib/progress/localProgress";
 import type { CategoryFacts, MissionFacts } from "@/lib/rewards/badges";
@@ -19,9 +16,7 @@ import { XP } from "@/lib/rewards/rules";
 import { useNewBadges } from "@/lib/rewards/useNewBadges";
 import { useHash } from "@/lib/useHash";
 import { ThinkAnswers } from "./ThinkAnswers";
-
-/** The parts of an answer that are tapped or typed (a photo is saved on its own). */
-type TypedAnswer = Pick<ThinkAnswer, "choice" | "text">;
+import { ThinkCardFields, type TypedAnswer } from "./ThinkCardFields";
 
 type Props = {
   projectId: string;
@@ -120,7 +115,7 @@ export function ThinkCards({ projectId, think, nextHref, steps, badgeMissions, b
         className={cardClasses({ radius: "xl", className: "mt-3 p-5 focus-visible:outline-offset-4 sm:p-8" })}
       >
         {card ? (
-          <CardScreen
+          <ThinkCardFields
             key={card.id}
             projectId={projectId}
             card={card}
@@ -186,97 +181,6 @@ export function ThinkCards({ projectId, think, nextHref, steps, badgeMissions, b
           )}
         </div>
       )}
-    </>
-  );
-}
-
-// One Think card: tap choices (with a line for the learner's own words, if
-// the card allows it), or one short line of text. Some cards also take a
-// photo, such as a paper sketch.
-function CardScreen({
-  projectId,
-  card,
-  answer,
-  onAnswer,
-  onPhoto,
-}: {
-  projectId: string;
-  card: ThinkCard;
-  answer: ThinkAnswer | undefined;
-  onAnswer: (answer: TypedAnswer) => void;
-  onPhoto: (hasPhoto: boolean) => void;
-}) {
-  const t = useTranslations("Think");
-  const tPhoto = useTranslations("Photo");
-  const id = `think-${card.id}`;
-  const { choice, text = "" } = answer ?? {};
-
-  const textField = (
-    <ShortTextField
-      id={`${id}-text`}
-      value={text}
-      maxChars={card.maxChars}
-      onChange={(value) => onAnswer({ choice, text: value })}
-    />
-  );
-
-  return (
-    <>
-      {card.type === "text" ? (
-        <>
-          <h2 className="mb-5 text-2xl font-bold">
-            <label htmlFor={`${id}-text`}>{card.prompt}</label>
-          </h2>
-          {textField}
-        </>
-      ) : (
-        <>
-          <h2 id={id} className="text-2xl font-bold">
-            {card.prompt}
-          </h2>
-          <div role="group" aria-labelledby={id} className="mt-5 grid gap-3">
-            {(card.options ?? []).map((option, index) => (
-              // Tapping the chosen answer again clears it, for learners who
-              // would rather write their own.
-              <TapOption
-                key={index}
-                selected={choice === index}
-                onSelect={() => onAnswer({ choice: choice === index ? undefined : index, text })}
-              >
-                {option}
-              </TapOption>
-            ))}
-          </div>
-          {card.allowText && (
-            <div className="mt-5">
-              <label htmlFor={`${id}-text`} className="mb-2 block font-semibold">
-                {t("ownWords")}
-              </label>
-              {textField}
-            </div>
-          )}
-        </>
-      )}
-
-      {card.allowPhoto && (
-        <div className="mt-5">
-          <PhotoPicker
-            projectId={projectId}
-            slot={`think-${card.id}`}
-            alt={tPhoto("sketchAlt")}
-            onChange={onPhoto}
-          />
-        </div>
-      )}
-
-      {/* aria-live: the XP is read out when it appears. */}
-      <p aria-live="polite" className="mt-3 min-h-6">
-        {answer && (
-          <Chip tone="xp" icon={<Star />}>
-            {t("xpEarned", { xp: XP.thinkCard })}
-          </Chip>
-        )}
-      </p>
     </>
   );
 }
