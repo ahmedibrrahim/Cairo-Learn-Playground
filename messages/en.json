@@ -134,6 +134,7 @@
     "cardLabel": "Think card",
     "ownWords": "In my own words (optional)",
     "photoIfYes": "Want a photo? Ask your person first, and add one only if they say yes.",
+    "quote": "“{text}”",
     "back": "Back",
     "next": "Next",
     "skip": "Skip for now",
@@ -160,7 +161,9 @@
       "need": "They need",
       "idea": "My idea",
       "test-plan": "My test plan",
-      "guess": "My guess"
+      "guess": "My guess",
+      "fit": "Does it work?",
+      "helps": "Does it help?"
     }
   },
   "ShortText": {
@@ -357,10 +360,13 @@
     "missionTitle": "{code} · {title}",
     "helping": "You're helping {name}",
     "helped": "You helped {name}",
+    "inventingFor": "Inventing for:",
+    "inventedFor": "Invented for:",
     "finished": "Finished",
     "stepsDone": "{done} of {total} steps",
     "storyAnswer": "{name}'s question",
     "guessLabel": "Step {number} · My guess",
+    "stepCardLabel": "Step {number} · {label}",
     "checks": {
       "yes": "My guess was right!",
       "notQuite": "My guess was not quite right",
@@ -371,6 +377,7 @@
     "fixedStep": "Step {number}: {title}",
     "reflection": "My reflection",
     "upgradeDone": "Bonus challenge done",
+    "selfReview": "My self-review",
     "quizPassed": "Quiz passed",
     "chartsTitle": "How I'm growing",
     "xpChartTitle": "Where my XP came from",

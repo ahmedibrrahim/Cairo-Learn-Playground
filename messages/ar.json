@@ -134,6 +134,7 @@
     "cardLabel": "بطاقة تفكير",
     "ownWords": "بكلماتي (اختياري)",
     "photoIfYes": "تريد صورة؟ اسأل الشخص أولًا، وأضفها فقط إذا وافق.",
+    "quote": "«{text}»",
     "back": "رجوع",
     "next": "التالي",
     "skip": "تخطَّ الآن",
@@ -160,7 +161,9 @@
       "need": "يحتاجون",
       "idea": "فكرتي",
       "test-plan": "خطة الاختبار",
-      "guess": "توقّعي"
+      "guess": "توقّعي",
+      "fit": "هل يعمل؟",
+      "helps": "هل يساعد؟"
     }
   },
   "ShortText": {
@@ -357,10 +360,13 @@
     "missionTitle": "{code} · {title}",
     "helping": "أنت تساعد {name}",
     "helped": "ساعدت {name}",
+    "inventingFor": "تخترع من أجل:",
+    "inventedFor": "اخترعت من أجل:",
     "finished": "اكتملت",
     "stepsDone": "{done} من {total} خطوات",
     "storyAnswer": "سؤال {name}",
     "guessLabel": "الخطوة {number} · توقّعي",
+    "stepCardLabel": "الخطوة {number} · {label}",
     "checks": {
       "yes": "كان توقّعي صحيحًا!",
       "notQuite": "لم يكن توقّعي صحيحًا تمامًا",
@@ -371,6 +377,7 @@
     "fixedStep": "الخطوة {number}: {title}",
     "reflection": "تأمّلي",
     "upgradeDone": "أنجزت التحدي الإضافي",
+    "selfReview": "تقييمي الذاتي",
     "quizPassed": "نجحت في الاختبار",
     "chartsTitle": "كيف أتقدّم",
     "xpChartTitle": "من أين جاءت نقاط خبرتي",

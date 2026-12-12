@@ -104,6 +104,7 @@ export function ThinkAnswerText({
   answer: ThinkAnswer;
 }) {
   const t = useTranslations("Photo");
+  const tThink = useTranslations("Think");
   const choice = answer.choice === undefined ? undefined : card.options?.[answer.choice];
   return (
     <>
@@ -111,7 +112,8 @@ export function ThinkAnswerText({
       {/* dir="auto": a typed line follows the language it was typed in. */}
       {answer.text && (
         <span dir="auto" className="block wrap-break-word">
-          {answer.text}
+          {/* On an "ask" card these are the words of the learner's person. */}
+          {card.type === "ask" ? tThink("quote", { text: answer.text }) : answer.text}
         </span>
       )}
       {answer.photo && (

@@ -6,6 +6,9 @@ import {
   Brain,
   Check,
   ChevronDown,
+  ClipboardCheck,
+  FlaskConical,
+  HeartHandshake,
   Lightbulb,
   ListChecks,
   MessageCircleHeart,
@@ -20,11 +23,12 @@ import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/buttonClasses";
 import { ReflectionAnswers } from "@/components/reflect/ReflectionAnswers";
 import { FriendAvatar } from "@/components/story/FriendAvatar";
-import { ThinkAnswers } from "@/components/think/ThinkAnswers";
+import { ThinkAnswerText, ThinkAnswers } from "@/components/think/ThinkAnswers";
 import { cardClasses } from "@/components/ui/cardClasses";
 import { Chip } from "@/components/ui/Chip";
 import { SavedPhoto } from "@/components/ui/SavedPhoto";
-import { isProjectFinished, type ProjectProgress } from "@/lib/progress/localProgress";
+import type { Rubric, ThinkCard } from "@/lib/content/types";
+import { isProjectFinished, type ProjectProgress, type ThinkAnswer } from "@/lib/progress/localProgress";
 import { usePhoto } from "@/lib/progress/photos";
 import type { JournalMission } from "./journalTypes";
 
@@ -35,11 +39,13 @@ type Props = {
   defaultOpen: boolean;
 };
 
-// One mission in the Maker Journal: the friend the learner is helping, then
-// everything they thought and did, in the order of the mission: their story
-// answer, their plan, each guess (and whether it was right), "I fixed it!"
-// moments, the bonus challenge, the checklist, the reflection and the quiz.
-// Only what the learner has actually done is shown.
+// One mission in the Maker Journal: the friend the learner is helping (in
+// Invent, the person they invent for), then everything they thought and did,
+// in the order of the mission: their story answer, their plan, each guess
+// (and whether it was right), the cards answered inside steps (Invent: "Does
+// it work?" and "Does it help?", with what their person said), "I fixed it!"
+// moments, the bonus challenge, the checklist, the self-review (Invent), the
+// reflection and the quiz. Only what the learner has actually done is shown.
 //
 // Each card opens and closes (the latest mission starts open). <details>
 // and <summary> are built into the browser: they work with a keyboard and
@@ -55,6 +61,18 @@ export function JournalMissionCard({ mission, progress, defaultOpen }: Props) {
   const guessSteps = mission.stepIds.filter((id) => progress.guesses[id] && mission.guesses[id]);
   const fixedSteps = mission.stepIds.filter((id) => progress.fixed.includes(id));
 
+  // The plan is the Think cards answered before building. Cards answered
+  // inside a step ("showIn", Invent) get a line of their own, in step order.
+  const planCards = mission.think?.filter((card) => !card.showIn) ?? [];
+  const stepCards = (mission.think ?? [])
+    .filter((card) => card.showIn && progress.think[card.id])
+    .sort((a, b) => stepNumber(a.showIn ?? "") - stepNumber(b.showIn ?? ""));
+  const hasPlan = planCards.some((card) => progress.think[card.id]);
+
+  // In Invent, the learner helps their own person, not the story's friend.
+  const isInvent = mission.category === "invent";
+  const person = isInvent ? personName(mission.think, progress.think.who) : null;
+
   return (
     <details open={defaultOpen} className={cardClasses({ radius: "xl", className: "group" })}>
       {/* The row that opens and closes the card. A <summary> may only hold
@@ -63,10 +81,20 @@ export function JournalMissionCard({ mission, progress, defaultOpen }: Props) {
         {mission.friend && <FriendAvatar name={mission.friend.name} imageUrl={mission.friend.avatarUrl} />}
         <span className="min-w-0 flex-1">
           <h3 className="text-xl font-bold">{t("missionTitle", { code: mission.code, title: mission.title })}</h3>
-          {mission.friend && (
-            <span className="block text-muted">
-              {finished ? t("helped", { name: mission.friend.name }) : t("helping", { name: mission.friend.name })}
-            </span>
+          {isInvent ? (
+            person && (
+              <span className="block text-muted">
+                {finished ? t("inventedFor") : t("inventingFor")}{" "}
+                {/* <bdi>: words typed in another language keep their own direction. */}
+                <bdi className="font-semibold text-ink">{person}</bdi>
+              </span>
+            )
+          ) : (
+            mission.friend && (
+              <span className="block text-muted">
+                {finished ? t("helped", { name: mission.friend.name }) : t("helping", { name: mission.friend.name })}
+              </span>
+            )
           )}
           <span className="mt-2 block">
             {finished ? (
@@ -91,9 +119,9 @@ export function JournalMissionCard({ mission, progress, defaultOpen }: Props) {
             </Moment>
           )}
 
-          {mission.think && Object.keys(progress.think).length > 0 && (
+          {hasPlan && (
             <Moment icon={Brain} label={tThink("planTitle")}>
-              <ThinkAnswers projectId={mission.projectId} cards={mission.think} answers={progress.think} />
+              <ThinkAnswers projectId={mission.projectId} cards={planCards} answers={progress.think} />
             </Moment>
           )}
 
@@ -108,6 +136,22 @@ export function JournalMissionCard({ mission, progress, defaultOpen }: Props) {
               </Moment>
             );
           })}
+
+          {stepCards.map((card) => (
+            <Moment
+              key={card.id}
+              icon={card.type === "ask" ? HeartHandshake : FlaskConical}
+              label={t("stepCardLabel", {
+                number: stepNumber(card.showIn ?? ""),
+                // A short label if there is one ("Does it work?"), else the card's question.
+                label: tThink.has(`labels.${card.id}`) ? tThink(`labels.${card.id}`) : card.prompt,
+              })}
+            >
+              <p className="text-lg font-semibold">
+                <ThinkAnswerText projectId={mission.projectId} card={card} answer={progress.think[card.id]} />
+              </p>
+            </Moment>
+          ))}
 
           {fixedSteps.map((stepId) => (
             <Moment key={stepId} icon={Wrench} label={t("fixedLabel")}>
@@ -126,6 +170,8 @@ export function JournalMissionCard({ mission, progress, defaultOpen }: Props) {
               tickedIds={progress.checklist?.ticked ?? []}
             />
           )}
+
+          {mission.rubric && <RubricMoment rubric={mission.rubric} chosen={progress.checklist?.rubric ?? {}} />}
 
           {progress.reflection && mission.reflection && (
             <Moment icon={MessageCircleHeart} label={t("reflection")}>
@@ -183,6 +229,43 @@ function ChecklistMoment({
       )}
     </Moment>
   );
+}
+
+// The learner's self-review (Invent): each criterion they rated, with the
+// level they chose and what it means. It appears once one is rated.
+function RubricMoment({ rubric, chosen }: { rubric: Rubric; chosen: Record<string, number> }) {
+  const t = useTranslations("Journal");
+  const rated = rubric.criteria.filter((criterion) => chosen[criterion.id] !== undefined);
+  if (rated.length === 0) return null;
+
+  return (
+    <Moment icon={ClipboardCheck} label={t("selfReview")}>
+      <ul className="mt-1 space-y-2">
+        {rated.map((criterion) => {
+          const level = chosen[criterion.id];
+          return (
+            <li key={criterion.id}>
+              <p className="text-base">
+                {criterion.name}: <span className="font-semibold">{rubric.levels[level]}</span>
+              </p>
+              <p className="text-base text-ink-3">{criterion.levels[level]}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </Moment>
+  );
+}
+
+/**
+ * Who an Invent mission is for: the learner's own words on the "who" card
+ * (e.g. "Teta Samira"), or else the option they tapped. null if not answered.
+ */
+function personName(cards: ThinkCard[] | null, answer: ThinkAnswer | undefined): string | null {
+  if (!answer) return null;
+  if (answer.text?.trim()) return answer.text.trim();
+  const card = cards?.find((c) => c.id === "who");
+  return answer.choice === undefined ? null : (card?.options?.[answer.choice] ?? null);
 }
 
 // One line of the journal: a small icon, a label, and the details under it.

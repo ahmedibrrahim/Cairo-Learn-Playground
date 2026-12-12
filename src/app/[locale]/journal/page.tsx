@@ -104,6 +104,7 @@ function journalMission(
     think: think?.cards ?? null,
     guesses,
     checklist: checklist?.items ?? null,
+    rubric: checklist?.rubric ?? null,
     reflection: reflection?.questions ?? null,
   };
 }
