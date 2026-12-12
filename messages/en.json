@@ -139,6 +139,7 @@
     "skip": "Skip for now",
     "seePlan": "See my plan",
     "xpEarned": "+{xp} XP",
+    "feedbackXp": "+{xp} XP for asking your person",
     "planTitle": "My plan",
     "planText": "Great thinking! Designers always start with a plan.",
     "emptyTitle": "You can plan any time",
@@ -325,11 +326,11 @@
       },
       "deep-thinker": {
         "name": "Deep Thinker",
-        "how": "Answer every Think card in one Design mission."
+        "how": "Answer every Think card in one Design or Invent mission."
       },
       "helper": {
         "name": "Helper",
-        "how": "Coming soon with Invent missions: test your robot with a real person."
+        "how": "Ask your person \"Does it help?\" in an Invent mission, and tap their answer."
       }
     }
   },
@@ -373,6 +374,7 @@
     "xpSources": {
       "story": "Story answers",
       "think": "Think cards",
+      "feedback": "Feedback from real people",
       "steps": "Steps done",
       "guesses": "Guesses checked",
       "fixes": "Fixes",

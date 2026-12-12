@@ -17,7 +17,7 @@ export const XP = {
   guessChecked: 10,
   /** Finishing a step after opening "Not working?" ("I fixed it!"). */
   fixed: 15,
-  /** Each Think card answered (Design missions). */
+  /** Each Think card answered (Design and Invent missions). */
   thinkCard: 10,
   /** Finishing the reflection before the quiz. */
   reflection: 20,
@@ -27,6 +27,9 @@ export const XP = {
   upgradeDone: 30,
   /** Ticking every item on a Design mission's checklist. */
   designChecklist: 40,
-  /** Recording "Does it help?" feedback in an Invent mission (later). */
+  /**
+   * Recording what a real person said in an Invent mission: a rating tapped
+   * on the "Does it help?" (helps) card. On top of its thinkCard XP.
+   */
   inventFeedback: 40,
 } as const;

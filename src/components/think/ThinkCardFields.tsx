@@ -1,6 +1,6 @@
 "use client";
 
-import { Star } from "lucide-react";
+import { HeartHandshake, Star } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Chip } from "@/components/ui/Chip";
 import { PhotoPicker } from "@/components/ui/PhotoPicker";
@@ -30,7 +30,8 @@ type Props = {
 //
 // An "ask" card (Invent "Does it help?") records what a real person said: a
 // tap rating, their words, and maybe a photo of them with the robot, which
-// the learner only takes if the person says yes.
+// the learner only takes if the person says yes. The rating earns extra XP
+// (and the Helper badge), because asking a real person takes courage.
 export function ThinkCardFields({ projectId, card, answer, onAnswer, onPhoto, size = "page" }: Props) {
   const t = useTranslations("Think");
   const tPhoto = useTranslations("Photo");
@@ -100,10 +101,15 @@ export function ThinkCardFields({ projectId, card, answer, onAnswer, onPhoto, si
       )}
 
       {/* aria-live: the XP is read out when it appears. */}
-      <p aria-live="polite" className="mt-3 min-h-6">
+      <p aria-live="polite" className="mt-3 flex min-h-6 flex-wrap gap-2">
         {answer && (
           <Chip tone="xp" icon={<Star />}>
             {t("xpEarned", { xp: XP.thinkCard })}
+          </Chip>
+        )}
+        {isAsk && choice !== undefined && (
+          <Chip tone="xp" icon={<HeartHandshake />}>
+            {t("feedbackXp", { xp: XP.inventFeedback })}
           </Chip>
         )}
       </p>
