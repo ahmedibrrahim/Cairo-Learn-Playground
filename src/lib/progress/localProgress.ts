@@ -35,7 +35,7 @@ export type ProjectProgress = {
   startedAt?: string;
   /** The story's tap question: which option was chosen, and when. */
   story?: { answer: number; at: string };
-  /** Think cards (Design missions), by card id. Skipped cards are not in here. */
+  /** Think cards (Design and Invent missions), by card id. Skipped cards are not in here. */
   think: Record<string, ThinkAnswer>;
   /** "My guess" cards, by step id: the guess, the "Was your guess right?" answer, and when. */
   guesses: Record<string, { guess: number; check?: GuessCheck; at: string }>;
@@ -44,11 +44,12 @@ export type ProjectProgress = {
   /** Steps finished after opening "Not working?" ("I fixed it!"). */
   fixed: string[];
   /**
-   * The checklist (Design missions): the ids of the ticked items, and
-   * whether every item was ticked. `complete` is saved too, because the XP
-   * rules can't see how many items a checklist has.
+   * The checklist (Design and Invent missions): the ids of the ticked items,
+   * and whether every item was ticked. `complete` is saved too, because the
+   * XP rules can't see how many items a checklist has. Invent checklists also
+   * have a self-review rubric: the chosen level (0 = first) by criterion id.
    */
-  checklist?: { ticked: string[]; complete: boolean };
+  checklist?: { ticked: string[]; complete: boolean; rubric?: Record<string, number> };
   /** Reflection answers by question id (an option position, or a short text), and when. */
   reflection?: { answers: Record<string, number | string>; at: string };
 };
@@ -254,7 +255,21 @@ export function useProjectProgress(projectId: string) {
       update(projectId, (p) => {
         const before = p.checklist?.ticked ?? [];
         const ticked = itemIds.filter((id) => (id === itemId ? isTicked : before.includes(id)));
-        return { ...p, checklist: { ticked, complete: ticked.length === itemIds.length } };
+        // "...p.checklist" keeps the rubric.
+        return { ...p, checklist: { ...p.checklist, ticked, complete: ticked.length === itemIds.length } };
+      }),
+    [projectId],
+  );
+
+  /** The learner chose a level on the rubric (Invent), or took it away (undefined). */
+  const setRubricLevel = useCallback(
+    (criterionId: string, level: number | undefined) =>
+      update(projectId, (p) => {
+        const rubric = { ...p.checklist?.rubric };
+        if (level === undefined) delete rubric[criterionId];
+        else rubric[criterionId] = level;
+        const { ticked = [], complete = false } = p.checklist ?? {};
+        return { ...p, checklist: { ticked, complete, rubric } };
       }),
     [projectId],
   );
@@ -293,6 +308,7 @@ export function useProjectProgress(projectId: string) {
     checkGuess,
     markHelpOpened,
     setChecklistItem,
+    setRubricLevel,
     saveReflection,
   };
 }

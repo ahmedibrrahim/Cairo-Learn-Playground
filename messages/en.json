@@ -259,9 +259,11 @@
   },
   "Checklist": {
     "title": "Design checklist",
+    "titleInvent": "Invent checklist",
     "intro": "Tick everything that's ready. Something missing? You can go back and add it, or carry on.",
     "progress": "{done} of {total} ready",
     "allReady": "Your design is ready!",
+    "allReadyInvent": "Your invention is ready!",
     "xpEarned": "+{xp} XP"
   },
   "Reflect": {
@@ -378,7 +380,7 @@
       "steps": "Steps done",
       "guesses": "Guesses checked",
       "fixes": "Fixes",
-      "checklist": "Design checklists",
+      "checklist": "Checklists",
       "reflection": "Reflections",
       "quiz": "Quizzes passed",
       "upgrade": "Bonus challenges"

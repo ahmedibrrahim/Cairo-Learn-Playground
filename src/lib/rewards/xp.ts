@@ -41,7 +41,7 @@ export function missionXpBySource(progress: ProjectProgress): Record<XpSource, n
     steps: progress.steps.length * XP.stepDone,
     guesses: checkedGuesses * XP.guessChecked,
     fixes: progress.fixed.length * XP.fixed,
-    checklist: progress.checklist?.complete ? XP.designChecklist : 0,
+    checklist: progress.checklist?.complete ? XP.checklistComplete : 0,
     reflection: progress.reflection ? XP.reflection : 0,
     quiz: progress.quizPassed ? XP.quizPassed : 0,
     upgrade: progress.upgradeDone ? XP.upgradeDone : 0,

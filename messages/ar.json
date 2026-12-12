@@ -259,9 +259,11 @@
   },
   "Checklist": {
     "title": "قائمة التحقّق",
+    "titleInvent": "قائمة تحقّق الاختراع",
     "intro": "ضع علامة على كل ما هو جاهز. هل ينقص شيء؟ يمكنك العودة لإضافته، أو المتابعة.",
     "progress": "الجاهز: {done} من {total}",
     "allReady": "التصميم جاهز!",
+    "allReadyInvent": "الاختراع جاهز!",
     "xpEarned": "{xp, plural, few {{xp} نقاط خبرة} other {{xp} نقطة خبرة}}"
   },
   "Reflect": {

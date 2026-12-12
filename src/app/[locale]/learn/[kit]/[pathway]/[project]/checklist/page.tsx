@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { currentLocale } from "@/i18n/currentLocale";
-import { DesignChecklist } from "@/components/checklist/DesignChecklist";
+import { MissionChecklist } from "@/components/checklist/MissionChecklist";
+import { SelfReviewRubric } from "@/components/checklist/SelfReviewRubric";
 import { StepNav } from "@/components/lesson/StepNav";
 import { cardClasses } from "@/components/ui/cardClasses";
 import { PhotoPicker } from "@/components/ui/PhotoPicker";
@@ -16,15 +17,20 @@ export function generateStaticParams() {
     .map(({ kitId, pathwayId, projectId }) => ({ kit: kitId, pathway: pathwayId, project: projectId }));
 }
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/learn/[kit]/[pathway]/[project]/checklist">): Promise<Metadata> {
+  const { kit, pathway, project } = await params;
   const t = await getTranslations("Checklist");
-  return { title: t("title") };
+  const isInvent = getProject(kit, pathway, project)?.project.category === "invent";
+  return { title: isInvent ? t("titleInvent") : t("title") };
 }
 
 // Checking the finished robot against what the mission asks for, after the
 // Upgrade and before the reflection (docs/LEARNING-DESIGN.md section 5.5).
-// This part runs on the server and reads checklist.json; DesignChecklist
-// runs in the browser to save the ticks.
+// Invent missions add a self-review rubric under the items.
+// This part runs on the server and reads checklist.json; MissionChecklist
+// and SelfReviewRubric run in the browser to save the learner's taps.
 export default async function ChecklistPage({
   params,
 }: PageProps<"/[locale]/learn/[kit]/[pathway]/[project]/checklist">) {
@@ -39,16 +45,21 @@ export default async function ChecklistPage({
   const tPhoto = await getTranslations("Photo");
   const intro = getLessonPage(loaded.ref, locale, "intro");
   const { previous, next } = getNeighbours(getFlow(kit, pathway, loaded.project), "checklist");
+  const { category } = loaded.project;
 
   return (
     <main className="flex-1">
       <div className="mx-auto max-w-reading px-4 py-10 sm:px-6">
         {/* The mission's name, then the page title and a muted intro line. */}
         <p className="font-semibold text-brand-700">{intro.title}</p>
-        <h1 className="mt-1 text-h1-mobile font-bold sm:text-h1">{t("title")}</h1>
+        <h1 className="mt-1 text-h1-mobile font-bold sm:text-h1">
+          {category === "invent" ? t("titleInvent") : t("title")}
+        </h1>
         <p className="mt-2 mb-8 text-lg text-muted">{t("intro")}</p>
 
-        <DesignChecklist projectId={loaded.project.id} items={checklist.items} />
+        <MissionChecklist projectId={loaded.project.id} items={checklist.items} category={category} />
+
+        {checklist.rubric && <SelfReviewRubric projectId={loaded.project.id} rubric={checklist.rubric} />}
 
         {/* One photo of the finished robot. It is optional and earns no XP. */}
         {checklist.photo && (

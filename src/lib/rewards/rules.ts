@@ -25,8 +25,8 @@ export const XP = {
   quizPassed: 30,
   /** Finishing the Upgrade (bonus) challenge. */
   upgradeDone: 30,
-  /** Ticking every item on a Design mission's checklist. */
-  designChecklist: 40,
+  /** Ticking every item on a mission's checklist (Design and Invent). */
+  checklistComplete: 40,
   /**
    * Recording what a real person said in an Invent mission: a rating tapped
    * on the "Does it help?" (helps) card. On top of its thinkCard XP.
