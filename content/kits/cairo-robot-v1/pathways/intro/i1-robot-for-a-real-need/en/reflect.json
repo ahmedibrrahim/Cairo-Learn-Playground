@@ -1,0 +1,42 @@
+{
+  "questions": [
+    {
+      "id": "feel",
+      "type": "emoji",
+      "prompt": "How did this mission feel?",
+      "options": [
+        "😄",
+        "🙂",
+        "😕"
+      ]
+    },
+    {
+      "id": "helped",
+      "type": "choice",
+      "prompt": "Did your robot help your person?",
+      "options": [
+        "Yes!",
+        "A little",
+        "Not yet"
+      ]
+    },
+    {
+      "id": "changed",
+      "type": "choice",
+      "prompt": "What did you change after testing?",
+      "options": [
+        "How it moves",
+        "What it senses",
+        "How it looks",
+        "Its lights or sounds"
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "prompt": "Who would you like to invent for next? (optional)",
+      "maxChars": 150,
+      "optional": true
+    }
+  ]
+}

@@ -61,6 +61,10 @@ learned while helping Mostafa.
 | `fit` | Does it work? If not, what happened? | (Test it) | (checklist) | ✓ |
 | `helps` | Does it help? Ask them! | (reflect) | (reflect) | ✓ |
 
+In Invent, `fit` and `helps` can only be answered once the robot exists, so they are shown
+**inside the steps** where they happen (`showIn`, section 5.3): `fit` after the learner's own
+test, `helps` after the test with the real person. The other five come before building.
+
 ## 5. Content files
 
 These files sit next to the existing ones in each mission folder, with one copy per
@@ -133,9 +137,14 @@ the reflection looks back at it, e.g. "Did your show make your audience happy?"
 ```
 
 Card `type`: `choice` (tap one, optional extra line if `allowText`), `text` (one short
-line, `maxChars`), `photo` (camera/upload), `ask` (Invent `helps` card: the learner records
-what the real person said, as a tap rating + one line). `choice` and `text` work today;
-`photo` and `ask` come with the Invent mission.
+line, `maxChars`), `ask` (Invent `helps` card only: the learner records what the real
+person said, as a tap rating + one line). There is no separate photo type: any card can
+take a photo with `allowPhoto`.
+
+Invent cards can also have:
+- `showIn`: a step id, e.g. `"step-4"`. The card is shown inside that step, under the
+  "Test it" box, instead of on the Think page. It is the same card and the same saved answer.
+- `textPrompt`: the label of the short line, e.g. "What did they say?".
 
 The cards **guide, they never lock**: every card can be skipped, and the build steps are
 always open, like every other lesson page. An answer is a tap, a short line, a photo (if
@@ -156,6 +165,8 @@ answers, and the learner can change any of them at any time.
 
 ### 5.5 `checklist.json` (Design and Invent, after the last step and the Upgrade, before the reflection)
 
+Invent checklists also have a **rubric** for self-review (see the end of this section).
+
 ```json
 {
   "items": [
@@ -172,10 +183,29 @@ un-ticking one takes it back. The checklist never blocks the reflection. The
 ticks and the photo go to the Maker Journal. Same ids, same number of items and the same
 order in every language. `project.json` switches it on with `hasChecklist: true`.
 
-### 5.6 Hints in Design steps
+**Rubric (Invent only).** After the items, the learner rates their own work on a few
+criteria, each with three levels ("Getting there", "Done", "Above and beyond"):
+
+```json
+"rubric": {
+  "prompt": "Now check your own work. Be honest: this is just for you.",
+  "levels": ["Getting there", "Done", "Above and beyond"],
+  "criteria": [
+    { "id": "helps", "name": "It helps my person",
+      "levels": ["The idea is a little linked to my person", "It clearly helps my person",
+                 "My person says it helps, and used it more than once"] }
+  ]
+}
+```
+
+One tap per criterion, changeable, never required and never marked. It earns no XP: it is
+for the learner's own eyes, and goes to the Maker Journal.
+
+### 5.6 Hints in Design and Invent steps
 
 Design steps are semi-guided: they don't give every block, but each step can have
-**hints**. In a step file, every `## Hint` heading (Arabic `## تلميح`) starts one hint;
+**hints**. Invent steps have no block pictures at all: their hints only point back, with a
+link, to the earlier mission and step where the learner learned the idea. In a step file, every `## Hint` heading (Arabic `## تلميح`) starts one hint;
 its text runs to the next `##` heading. Hints come after the "Test it" paragraph and
 **before** `## Not working?`.
 
@@ -191,6 +221,13 @@ build. On every Design step, show a small **"My plan"** box with the learner's T
 answers (who, need, idea, guess), so they can design for their person while they build.
 Its "Change my plan" link opens the Think cards and leads straight back to the same step,
 so the learner keeps the blocks they were working on.
+
+### 5.8 Page order for the Invent mission
+
+story → Think cards (the 5 without `showIn`) → intro → step-1 ... step-6 (`fit` inside
+step 3, `helps` inside step 4) → upgrade → checklist + rubric → reflect → quiz.
+The steps follow the inventor's cycle: Plan → Prototype → Test with your person →
+Improve → Share. "My plan" on each step shows the 5 planning cards.
 
 ## 6. Rewards (hybrid model)
 
@@ -216,8 +253,8 @@ Inspired by Kite's care for thinking, with light game elements for learners at h
 | Reflection finished | 20 |
 | Quiz passed (first pass) | 30 |
 | Upgrade challenge done | 30 |
-| Design checklist complete | 40 |
-| Invent "Does it help?" feedback recorded | 40 |
+| Checklist complete (Design, Invent) | 40 |
+| Invent "Does it help?" feedback recorded (a rating on the `helps` card) | 40 |
 
 Each action rewards once per mission step or card.
 
@@ -234,7 +271,7 @@ Show a level-up celebration (BRAND-KIT: level colour, max ~1.2 s, reduced-motion
 | Good Guesser | 10 guesses made and checked |
 | Great Debugger | 5 "I fixed it!" moments |
 | Deep Thinker | Answering every Think card in a Design or Invent mission (no skips) |
-| Helper | Recording "Does it help?" feedback from a real person in Invent |
+| Helper | Recording "Does it help?" feedback from a real person in Invent (a rating on the `helps` card) |
 
 **Weekly streak:** learning on 2 or more days in a week; a missed week pauses it, never
 resets it to zero, and it is never shown to anyone else.
@@ -243,7 +280,8 @@ resets it to zero, and it is never shown to anyone else.
 
 A page that collects, automatically and in order, everything the learner thought and made:
 the friends they helped, story answers, guesses and whether they were right, Think cards,
-sketch and build photos, reflections, badges and finished missions. It grows across
+sketch and build photos, what their real person said (Invent), their self-review rubric,
+reflections, badges and finished missions. It grows across
 missions, themes and future kits (the robot arm uses the same journal).
 
 - Visible to the learner and their parent only. Private by default, never public.

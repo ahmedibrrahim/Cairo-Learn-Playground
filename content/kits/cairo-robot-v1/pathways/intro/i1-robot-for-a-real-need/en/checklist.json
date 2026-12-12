@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "id": "user",
+      "text": "My robot is for a person I named, and a problem they told me about."
+    },
+    {
+      "id": "inputs-outputs",
+      "text": "It uses at least one sensor (light or ultrasonic) and at least two outputs (motors, lights, servo or buzzer)."
+    },
+    {
+      "id": "code",
+      "text": "My code uses variables, at least one if / else and at least two My Blocks, and it keeps checking again and again."
+    },
+    {
+      "id": "plan",
+      "text": "I made a plan (sketch, port map and rules) before I built."
+    },
+    {
+      "id": "tested",
+      "text": "My person tested it, and I changed at least one thing because of what they said."
+    },
+    {
+      "id": "shared",
+      "text": "I shared my robot's story with photos or a short video."
+    }
+  ],
+  "rubric": {
+    "prompt": "Now check your own work. Be honest: this is just for you.",
+    "levels": [
+      "Getting there",
+      "Done",
+      "Above and beyond"
+    ],
+    "criteria": [
+      {
+        "id": "helps",
+        "name": "It helps my person",
+        "levels": [
+          "The idea is a little linked to my person",
+          "It clearly helps my person",
+          "My person says it helps, and used it more than once"
+        ]
+      },
+      {
+        "id": "reliable",
+        "name": "It works every time",
+        "levels": [
+          "It works sometimes, or needs my help",
+          "It works every time in its room",
+          "It works in different rooms and different light"
+        ]
+      },
+      {
+        "id": "code",
+        "name": "My code",
+        "levels": [
+          "One long program",
+          "My Blocks and clear variable names",
+          "Easy for a friend to read and change"
+        ]
+      },
+      {
+        "id": "improving",
+        "name": "Improving",
+        "levels": [
+          "No changes after testing",
+          "One change after testing",
+          "Many rounds of testing and changes"
+        ]
+      }
+    ]
+  },
+  "photo": {
+    "prompt": "Add a photo of your person using your robot, only if they say yes (optional)",
+    "optional": true
+  }
+}

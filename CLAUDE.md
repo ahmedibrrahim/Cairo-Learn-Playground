@@ -70,6 +70,7 @@ content/kits/<kit>/pathways/<pathway>/<project>/
     images/  starters/   block pictures, story pictures and .cairo starter programs
 docs/LEARNING-DESIGN.md  the learning approach, content files for it, and rewards
 docs/DESIGN-MISSIONS.md  the Design missions D1–D2 and the parts built for them
+docs/INVENT-MISSION.md   the Invent mission I1 and the parts it needs
 supabase/migrations/     every database change, as SQL files
 scripts/                 small Node scripts such as content:sync
 ```
@@ -140,7 +141,9 @@ scripts/                 small Node scripts such as content:sync
   thinking in each category: Explore = a story with a friend + guess cards + guided steps;
   Design = 4 Think cards (Who, Need, Idea, My guess) before a semi-guided build with hints,
   then a checklist;
-  Invent = all 7 Think cards, including testing with a real person.
+  Invent = all 7 Think cards (5 before building, "Does it work?" and "Does it help?"
+  inside the test steps), no block pictures, testing with a real person, then a
+  checklist with a self-review rubric.
 - Learners tap more than they type: text is optional and one short line.
 - Rewards: XP and levels for steps, guesses, Think cards, reflections, fixing after a
   failed test, quizzes and upgrades; badges for categories and good habits (Good Guesser,
